@@ -35,3 +35,7 @@ Especificación, no despliegue creado. Ver Documentación/ARQUITECTURA.md. Desar
 infra/compose.test.yml y api.yml de CI proporcionan PostgreSQL/PostGIS desechable de pruebas; no son despliegue del piloto. Dockerfile de API y configuración de alojamiento siguen pendientes. Elegir región y planes tras medir memoria y latencia; no introducir un blueprint que apunte a servicios inexistentes.
 
 Presupuestar en conjunto API, trabajador, DB, almacenamiento, egreso y respaldo. No multiplicar costos de una misma API por cada cliente. Los secretos del servidor no se distribuyen a Flutter o Vite.
+
+## Portal web y API del portal
+
+CAM-2026-017. apps/admin-web: React 18, TypeScript estricto y Vite 5; Node 20.19 o superior; npm ci, npm run dev (puerto 5173), npm run typecheck, npm run lint, npm test. Usa datos simulados salvo que .env.local defina VITE_USE_MOCKS=false. services/admin-api: FastAPI con psycopg 3 y scripts SQL en db; python -m app.cli init-db, python -m uvicorn app.main:app --port 8000 y python -m pytest con TEST_DATABASE_URL. Probada con Python 3.11. Es un servicio distinto de services/api y no implementa los contratos; detalle en services/admin-api/README.md.

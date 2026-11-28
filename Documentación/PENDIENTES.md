@@ -74,3 +74,14 @@ La instalación y ejecución local ya no están pendientes. ADB no detectó tel�
 28/11/2026 · Seguimiento CAM-2026-015. El usuario confirma que el Redmi mostró Cuenta creada al registrar los datos sintéticos indicados. Una consulta de solo lectura a kora_test_mobile verificó una cuenta coincidente, credencial con hash Argon2id, únicamente rol pasajera, aceptación positiva de test-mobile-account-v1 y un recibo de idempotencia. Teléfono normalizado coincidente. No se publican hash, contraseña o identificador de cuenta.
 
 La carga del consentimiento y el alta válida desde el teléfono quedan comprobadas mediante reporte del usuario más persistencia verificada; no se presenta como automatización de UI Android. Duplicados, desconexión/reintento y cambio de consentimiento en teléfono siguen pendientes, aunque cuenten con pruebas automatizadas separadas. No acredita sesión, habilitación de conductora, datos reales o cierre de fase. Evidencia: APP03_REGISTRO_FISICO_2026-11-28.json.
+
+## Base única y convergencia de APIs
+
+28/11/2026 · CAM-2026-017. P12, por acordar entre Julian y John:
+
+- Confirmar por escrito que la base del portal es la compartida de desarrollo y qué ocurre con kora_dev. Verificar desde el equipo de Julian migrate current en 0002. No es un entorno de piloto: sigue vigente separar entorno y secretos antes de personas reales.
+- Crear en esa base un rol de ejecución con permisos mínimos como en DB01; hoy ambas APIs usan el propietario.
+- Convergencia de services/admin-api hacia services/api o permanencia como servicio separado; estados de viaje y alerta, eventos e idempotencia siguen sin conciliar. Retirar /api/v1/mobile.
+- Identidad administrativa: el portal usa admin_users en public; kora.account_roles ya prevé el rol admin. Sustituir los cuatro usuarios sintéticos antes de cualquier despliegue.
+- Reparto de accounts:view por rol y resto de permisos del portal, sin respaldo del SRS.
+- CI para apps/admin-web y services/admin-api; el verificador local falla si existe apps/admin-web/node_modules porque recorre sus README. Actualizar Word.
