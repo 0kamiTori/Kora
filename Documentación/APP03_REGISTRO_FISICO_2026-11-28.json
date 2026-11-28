@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-28",
+  "environment": "local synthetic integration",
+  "user_report": "Cuenta creada shown on Redmi",
+  "match_basis": "suggested synthetic phone and passenger intention",
+  "matching_accounts": 1,
+  "checks": [
+    {
+      "argon2id_hash": true,
+      "roles": [
+        "passenger"
+      ],
+      "consent_receipts": 1,
+      "idempotency_receipts": 1,
+      "normalized_phone_matches": true,
+      "onboarding_intent": "passenger"
+    }
+  ],
+  "method": "User phone report and read-only database verification; not an automated Android UI test",
+  "remaining_physical_cases": [
+    "duplicate contact",
+    "response lost and retry",
+    "consent change"
+  ],
+  "phase_closed": false
+}

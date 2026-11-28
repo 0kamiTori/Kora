@@ -2,6 +2,8 @@
 
 ## 0.15 — 2026-11-28 — CAM-2026-015
 
+- Alta válida en Redmi reportada como Cuenta creada y persistencia verificada: una cuenta, Argon2id, rol pasajera, consentimiento y recibo. Duplicados y desconexión físicos pendientes.
+
 - Seguimiento USB: Redmi autorizado, puerto 8000 redirigido y APK 0.3.0 iniciada; registro desde la interfaz física pendiente.
 
 - Docker Desktop 4.100.1 instalado con éxito; WSL 3.0.5/VirtualMachinePlatform e hipervisor activos, motor Linux 29.9.3 verificado.

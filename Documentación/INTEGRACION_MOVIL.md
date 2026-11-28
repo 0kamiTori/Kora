@@ -122,3 +122,9 @@ scripts/integration.ps1 Start creó el entorno local, aplicó 0001/0002 y compro
 La instalación y ejecución local ya no están pendientes. ADB no detectó teléfono: falta conectar/autorizar el Redmi y probar la APK física. La guía usa ahora +57 3115550100, válido y libre al comprobar, porque +57 3015550100 quedó utilizado por el smoke local. No enviar SMS ni usar datos reales. El registro real, inicio de sesión, aprobación, canal administrativo y PERF01 continúan pendientes. No se cierra fase ni se atribuye revisión de John. Evidencia: APP03_EVIDENCIA_LOCAL_2026-11-28.json.
 
 28/11/2026 · Seguimiento CAM-2026-015: teléfono autorizado por ADB, redirección USB tcp:8000 configurada y APK dev.kora.kora_mobile.integration 0.3.0-integration iniciada con proceso activo. Android 16, código de modelo 25100RA69G; no se guarda número de serie. API local responde 200 preparada. Falta comprobar la carga del consentimiento y el registro desde la interfaz del teléfono; no se atribuye todavía prueba física del alta completa.
+
+## Alta válida reportada desde Redmi
+
+28/11/2026 · Seguimiento CAM-2026-015. El usuario confirma que el Redmi mostró Cuenta creada al registrar los datos sintéticos indicados. Una consulta de solo lectura a kora_test_mobile verificó una cuenta coincidente, credencial con hash Argon2id, únicamente rol pasajera, aceptación positiva de test-mobile-account-v1 y un recibo de idempotencia. Teléfono normalizado coincidente. No se publican hash, contraseña o identificador de cuenta.
+
+La carga del consentimiento y el alta válida desde el teléfono quedan comprobadas mediante reporte del usuario más persistencia verificada; no se presenta como automatización de UI Android. Duplicados, desconexión/reintento y cambio de consentimiento en teléfono siguen pendientes, aunque cuenten con pruebas automatizadas separadas. No acredita sesión, habilitación de conductora, datos reales o cierre de fase. Evidencia: APP03_REGISTRO_FISICO_2026-11-28.json.

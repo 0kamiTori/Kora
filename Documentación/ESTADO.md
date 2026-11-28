@@ -126,3 +126,9 @@ La instalación y ejecución local ya no están pendientes. ADB no detectó tel�
 Registro Word CAM015 preparado en .qa/local-app03/03_Registro_control_cambios-CAM015-pendiente-revision.docx. El renderizador sigue sin LibreOffice, por lo que se conserva el Word publicado anterior hasta inspeccionar el candidato. Este pendiente documental no invalida la prueba local de Docker/API, y no se declara sincronización Word completada.
 
 28/11/2026 · Seguimiento CAM-2026-015: teléfono autorizado por ADB, redirección USB tcp:8000 configurada y APK dev.kora.kora_mobile.integration 0.3.0-integration iniciada con proceso activo. Android 16, código de modelo 25100RA69G; no se guarda número de serie. API local responde 200 preparada. Falta comprobar la carga del consentimiento y el registro desde la interfaz del teléfono; no se atribuye todavía prueba física del alta completa.
+
+## Alta válida reportada desde Redmi
+
+28/11/2026 · Seguimiento CAM-2026-015. El usuario confirma que el Redmi mostró Cuenta creada al registrar los datos sintéticos indicados. Una consulta de solo lectura a kora_test_mobile verificó una cuenta coincidente, credencial con hash Argon2id, únicamente rol pasajera, aceptación positiva de test-mobile-account-v1 y un recibo de idempotencia. Teléfono normalizado coincidente. No se publican hash, contraseña o identificador de cuenta.
+
+La carga del consentimiento y el alta válida desde el teléfono quedan comprobadas mediante reporte del usuario más persistencia verificada; no se presenta como automatización de UI Android. Duplicados, desconexión/reintento y cambio de consentimiento en teléfono siguen pendientes, aunque cuenten con pruebas automatizadas separadas. No acredita sesión, habilitación de conductora, datos reales o cierre de fase. Evidencia: APP03_REGISTRO_FISICO_2026-11-28.json.

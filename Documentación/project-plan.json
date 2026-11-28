@@ -395,7 +395,7 @@
     "backend_local_passed": 57,
     "backend_postgres_skipped": 32,
     "local_prerequisites": "WSL 3.0.5, Docker Desktop 4.100.1 and adb installed; database/API local verified",
-    "physical_device_test": "USB authorized and APK launched; UI consent and registration pending",
+    "physical_device_test": "valid signup user-reported and database verified; duplicate/disconnection/consent-change cases pending",
     "real_registration_enabled": false,
     "reviewer": "John Ortiz",
     "review_status": "pending",
@@ -407,6 +407,7 @@
     "artifact_id": 15243721476,
     "evidence": "Documentación/APP03_EVIDENCIA_INTEGRACION.json",
     "local_http_smoke": "passed",
-    "local_evidence": "Documentación/APP03_EVIDENCIA_LOCAL_2026-11-28.json"
+    "local_evidence": "Documentación/APP03_EVIDENCIA_LOCAL_2026-11-28.json",
+    "physical_signup_evidence": "Documentación/APP03_REGISTRO_FISICO_2026-11-28.json"
   }
 }
