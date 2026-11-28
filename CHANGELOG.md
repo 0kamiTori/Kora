@@ -2,6 +2,8 @@
 
 ## 0.15 — 2026-11-28 — CAM-2026-015
 
+- Julian confirma bloqueo de campos durante el envío incierto en Redmi; evidencia y planificación actualizadas. Queda pendiente cambio de versión de consentimiento físico, sin cierre de RF01/F2.
+
 - Prueba física controlada de respuesta 201 perdida y reintento: misma clave/cuerpo y respuesta, una cuenta/credencial/consentimiento/recibo verificados en base local; USB normal restaurado. Validaciones manuales de la APK corregida registradas, sin cierre de fase ni uso de Neon.
 
 - Entrega local actualizada con APK del commit 28b1ba6, compilación Android 46176695557 aprobada e integración HTTP 46176695521 aprobada. ZIP y APK verificados; copia anterior preservada en Descargas/Kora_Pruebas_0.3.0/Anterior_e8751da. La firma debug difiere: instalar requiere desinstalar únicamente Köra pruebas; se pierden preferencias locales y envíos pendientes en memoria. Datos de servidor se conservan. Prueba física del arreglo pendiente.

@@ -395,7 +395,7 @@
     "backend_local_passed": 57,
     "backend_postgres_skipped": 32,
     "local_prerequisites": "WSL 3.0.5, Docker Desktop 4.100.1 and adb installed; database/API local verified",
-    "physical_device_test": "Valid signup and lost-response same-key replay user-reported and persistence verified; manual validation checks passed; consent-version change and explicit field-lock confirmation pending",
+    "physical_device_test": "Valid signup and lost-response same-key replay user-reported and persistence verified; locked fields and manual validation checks user-confirmed; consent-version change pending",
     "real_registration_enabled": false,
     "reviewer": "John Ortiz",
     "review_status": "pending",

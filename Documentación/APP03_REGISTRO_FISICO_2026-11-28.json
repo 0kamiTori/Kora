@@ -18,8 +18,7 @@
   ],
   "method": "User phone report and read-only database verification; not an automated Android UI test",
   "remaining_physical_cases": [
-    "consent version change",
-    "explicit confirmation of locked fields during uncertain submission"
+    "consent version change"
   ],
   "phase_closed": false,
   "duplicate_contact_physical": {
@@ -60,7 +59,8 @@
     ],
     "ordinary_usb_route_restored": true,
     "neon_used": false,
-    "phase_closed": false
+    "phase_closed": false,
+    "fields_locked_user_confirmed": true
   },
   "updated_apk_manual_reports": {
     "source_commit": "28b1ba6cfd7f56bc531a1f25f5c9c26c9d84b5a2",
