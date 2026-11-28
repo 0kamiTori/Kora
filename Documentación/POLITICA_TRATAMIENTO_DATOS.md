@@ -1,12 +1,12 @@
 # Política de tratamiento de datos de cuenta de Köra
 
-28/11/2026 · CAM-2026-016 · Candidato v1 para completar y revisar. **No vigente ni aprobado para datos reales.** Vigencia: pendiente de publicación. Esta política acompaña la autorización de CONSENTIMIENTO_CUENTA_BORRADOR.md; no sustituye la implementación de sus procedimientos.
+28/11/2026 · CAM-2026-016 · Candidato v1 para revisar; datos del responsable completos. **No vigente ni aprobado para datos reales.** Vigencia: pendiente de publicación. Esta política acompaña la autorización de CONSENTIMIENTO_CUENTA_BORRADOR.md; no sustituye la implementación de sus procedimientos.
 
 ## Responsable y atención
 
 Julian Hernando Perez Villamizar es el responsable declarado del tratamiento. Se encuentra pendiente confirmar su alcance institucional; no se atribuye responsabilidad a la universidad ni aprobación institucional. Julian atiende las peticiones de datos del proyecto; John desarrolla la web y participa en backend, sin convertirse por ello en otro responsable.
 
-Contactos autorizados por Julian para publicación el 28/11/2026: correo y dirección electrónica **julianhernandoperezv@gmail.com**; teléfono **+57 3212632815**. Domicilio (ciudad y departamento): pendiente de indicar. El correo recibirá consultas y reclamos; no se requiere publicar una dirección residencial. Falta comprobar recepción y seguimiento del canal, sin enviar mensajes a terceros automáticamente.
+Contactos autorizados por Julian para publicación el 28/11/2026: correo y dirección electrónica **julianhernandoperezv@gmail.com**; teléfono **+57 3212632815**. Domicilio: **Bucaramanga, Santander, Colombia**, confirmado por Julian. El correo recibirá consultas y reclamos; no se requiere publicar una dirección residencial. Falta comprobar recepción y seguimiento del canal, sin enviar mensajes a terceros automáticamente.
 
 ## Alcance de esta versión
 

@@ -1,12 +1,12 @@
 # Borrador de consentimiento para crear una cuenta en Köra
 
-Actualizado 28/11/2026 · CAM-2026-016 · Versión candidata draft-account-consent-v1. Texto de cuenta para piloto académico cerrado; no vigente ni instalado en Neon. Pendientes: domicilio del responsable y preparación operativa indicada al final. La política completa se encuentra en POLITICA_TRATAMIENTO_DATOS.md.
+Actualizado 28/11/2026 · CAM-2026-016 · Versión candidata draft-account-consent-v1. Texto de cuenta para piloto académico cerrado; no vigente ni instalado en Neon. Datos de identificación y contacto del responsable completos. Preparación operativa y publicación pendientes, según el apartado final. La política completa se encuentra en POLITICA_TRATAMIENTO_DATOS.md.
 
 ## Responsable y alcance propuestos
 
 Responsable declarado por el usuario: **Julian Hernando Perez Villamizar**. Debe confirmarse el alcance institucional de esa responsabilidad antes de captar datos reales. No se atribuye aprobación del director o de la institución, ni se designa automáticamente a John como responsable o encargado.
 
-Correo y dirección electrónica de contacto autorizados para publicación: **julianhernandoperezv@gmail.com**. Teléfono: **+57 3212632815**. Domicilio (ciudad y departamento): pendiente de indicar. Julian atiende consultas y reclamos de datos por ese correo; asunto recomendado «Datos personales Köra». Debe comprobarse recepción y seguimiento antes de participantes. No se enviarán mensajes de prueba a terceros automáticamente.
+Correo y dirección electrónica de contacto autorizados para publicación: **julianhernandoperezv@gmail.com**. Teléfono: **+57 3212632815**. Domicilio: **Bucaramanga, Santander, Colombia**, confirmado por Julian. Julian atiende consultas y reclamos de datos por ese correo; asunto recomendado «Datos personales Köra». Debe comprobarse recepción y seguimiento antes de participantes. No se enviarán mensajes de prueba a terceros automáticamente.
 
 ## Texto propuesto para lectura antes del registro
 
@@ -34,9 +34,9 @@ La casilla no se marca automáticamente y debe permitir consultar el texto compl
 
 ## Antes de aprobar y habilitar
 
-Actualización 28/11/2026 · CAM-2026-016: la política completa candidata está en [POLITICA_TRATAMIENTO_DATOS.md](POLITICA_TRATAMIENTO_DATOS.md) y la preparación remota en [CONSENTIMIENTO_NEON_PREPARACION.md](CONSENTIMIENTO_NEON_PREPARACION.md). Julian autorizó publicar correo y teléfono, aceptó los plazos de conservación y confirmó piloto académico cerrado. Falta indicar ciudad/departamento y completar la preparación operativa. La política de prueba no se convierte en consentimiento real ni se importa a Neon.
+Actualización 28/11/2026 · CAM-2026-016: la política completa candidata está en [POLITICA_TRATAMIENTO_DATOS.md](POLITICA_TRATAMIENTO_DATOS.md) y la preparación remota en [CONSENTIMIENTO_NEON_PREPARACION.md](CONSENTIMIENTO_NEON_PREPARACION.md). Julian autorizó publicar correo y teléfono, aceptó los plazos de conservación y confirmó piloto académico cerrado. Julian confirmó domicilio en Bucaramanga, Santander, Colombia. Falta completar la preparación operativa y revisar el texto final antes de publicarlo. La política de prueba no se convierte en consentimiento real ni se importa a Neon.
 
-Completar domicilio del responsable y poner en operación el procedimiento de derechos; implementar los plazos acordados y definir la limpieza de recibos técnicos; documentar proveedores, regiones y condiciones del alojamiento, incluidos los que se seleccionen para API y Neon; revisar accesos del equipo y el alcance institucional. Precisar la política de atención y sus tiempos aplicables. No se inventan plazos o compromisos operativos en este borrador.
+Poner en operación el procedimiento de derechos; implementar los plazos acordados y definir la limpieza de recibos técnicos; documentar proveedores, regiones y condiciones del alojamiento, incluidos los que se seleccionen para API y Neon; revisar accesos del equipo y el alcance institucional. Precisar la política de atención y sus tiempos aplicables. No se inventan plazos o compromisos operativos en este borrador.
 
 La revisión debe confirmar que el texto coincide con lo que el sistema realmente hace. Hasta entonces, la política del servicio mantendrá registration_enabled=false y consent=null para personas reales. Los ejemplos habilitados con versión test-account-consent-v1 solo se usarán en pruebas aisladas; no son una aprobación de este borrador.
 

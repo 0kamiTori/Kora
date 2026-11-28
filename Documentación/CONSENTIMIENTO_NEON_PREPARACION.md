@@ -6,7 +6,7 @@
 
 La autorización de cuenta está en CONSENTIMIENTO_CUENTA_BORRADOR.md y su política completa en POLITICA_TRATAMIENTO_DATOS.md. La API ya tiene versiones de consentimiento, huella y constancia de aceptación. APP03 muestra el texto del servidor y no incorpora una política ficticia para aprobar personas reales.
 
-Julian autorizó correo y teléfono para publicación, aceptó los plazos y eligió piloto cerrado por invitación. Falta su ciudad/departamento; el correo autorizado sirve como dirección electrónica. Para publicar faltan además proveedor/país de API y respaldos, condiciones aplicables de Neon, canal de derechos probado y ejecución de conservación/eliminación. No inferir contactos de commits ni aprobación académica. La preparación Word queda sujeta a render e inspección visual; no afirmar actualización de los Word publicados.
+Julian autorizó correo y teléfono para publicación, aceptó los plazos y eligió piloto cerrado por invitación. Confirmó domicilio en Bucaramanga, Santander, Colombia; el correo autorizado sirve como dirección electrónica. Los datos de identificación y contacto están completos. Para publicar faltan además proveedor/país de API y respaldos, condiciones aplicables de Neon, canal de derechos probado y ejecución de conservación/eliminación. No inferir contactos de commits ni aprobación académica. La preparación Word queda sujeta a render e inspección visual; no afirmar actualización de los Word publicados.
 
 ## Ruta técnica para una historia posterior
 
