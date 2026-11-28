@@ -1,7 +1,7 @@
 {
   "project_name": "Köra",
-  "version": "0.14",
-  "updated": "2026-11-27",
+  "version": "0.15",
+  "updated": "2026-11-28",
   "planning_mode": "full_system_partial_weeks",
   "start": "2026-11-24",
   "end": "2027-01-14",
@@ -386,7 +386,7 @@
   "mobile_registration_integration": {
     "story": "APP03",
     "version": "0.3.0+3",
-    "status": "implemented_ci_passed_local_runtime_blocked_prerequisites",
+    "status": "implemented_ci_and_local_http_passed_physical_pending",
     "api": "/api/v2",
     "http_dependency": "dio 5.11.1",
     "debug_application_id": "dev.kora.kora_mobile.integration",
@@ -394,8 +394,8 @@
     "local_capture_skipped": 2,
     "backend_local_passed": 57,
     "backend_postgres_skipped": 32,
-    "local_prerequisites": "VirtualMachinePlatform/WSL require administrator; Docker installation refused until enabled; adb installed",
-    "physical_device_test": "pending",
+    "local_prerequisites": "WSL 3.0.5, Docker Desktop 4.100.1 and adb installed; database/API local verified",
+    "physical_device_test": "pending USB authorization and APK test",
     "real_registration_enabled": false,
     "reviewer": "John Ortiz",
     "review_status": "pending",
@@ -405,6 +405,8 @@
     "real_http_ci_run": 46097071717,
     "backend_ci_run": 46097071773,
     "artifact_id": 15243721476,
-    "evidence": "Documentación/APP03_EVIDENCIA_INTEGRACION.json"
+    "evidence": "Documentación/APP03_EVIDENCIA_INTEGRACION.json",
+    "local_http_smoke": "passed",
+    "local_evidence": "Documentación/APP03_EVIDENCIA_LOCAL_2026-11-28.json"
   }
 }

@@ -1,9 +1,9 @@
 # Estado del proyecto
-27/11/2026 · revisión documental 0.14 · CAM-2026-014. Las actualizaciones DB01/API02/APP03 al final recogen el estado vigente; los apartados anteriores conservan antecedentes.
+28/11/2026 · revisión documental 0.15 · CAM-2026-015. Las actualizaciones DB01/API02/APP03 al final recogen el estado vigente; los apartados anteriores conservan antecedentes.
 
 ## Estado vigente de APP03
 
-Registro móvil HTTP v2 implementado para entorno sintético, con APK 0.3.0+3 descargada en Descargas/Kora_Pruebas_0.3.0. CI: 33 pruebas Flutter y APK, HTTP real con rol limitado y 89 pruebas backend aprobadas. Neon migrado a 0002, cero cuentas y registro real cerrado. ADB 37.0.3 instalado; Docker no se instaló porque VirtualMachinePlatform está deshabilitada. WSL requiere administrador y posible reinicio manual. Ejecución local y prueba Redmi pendientes; no hay sesión o aprobación de conductora, revisión de John o cierre de fase. Guía INTEGRACION_MOVIL.md y evidencias APP03_EVIDENCIA_INTEGRACION.json/APP03_APK_PROCEDENCIA.json. Word candidatos no publicados por falta de LibreOffice para render.
+Registro móvil HTTP v2 implementado para entorno sintético, con APK 0.3.0+3 descargada en Descargas/Kora_Pruebas_0.3.0. CI: 33 pruebas Flutter y APK, HTTP real con rol limitado y 89 pruebas backend aprobadas. Neon migrado a 0002, cero cuentas y registro real cerrado. WSL 3.0.5 y Docker Desktop 4.100.1 instalados; base, API y transporte Dart verificados localmente. ADB 37.0.3 instalado; falta prueba Redmi por USB; no hay sesión o aprobación de conductora, revisión de John o cierre de fase. Guía INTEGRACION_MOVIL.md y evidencias APP03_EVIDENCIA_INTEGRACION.json/APP03_APK_PROCEDENCIA.json. Word candidatos no publicados por falta de LibreOffice para render.
 
 ## Antecedentes de implementación
 
@@ -114,3 +114,13 @@ Neon se actualizó de forma no destructiva a 0002_consent_guard y pasó check si
 En Windows se instaló Platform Tools 37.0.3 y se verificó adb; no hay teléfono conectado. Docker 4.100.1 se descargó, comprobó SHA256 y pasó WinVerifyTrust (0), pero su instalación por usuario terminó con código 1 porque VirtualMachinePlatform está deshabilitada. WSL rechazó la instalación sin administrador y las elevaciones desde Codex no iniciaron el proceso. Se necesita ejecutar el preparador en una terminal administradora y reiniciar si Windows lo requiere; no se reinició el equipo. El entorno no está ejecutándose localmente y no hay prueba física nueva.
 
 Tres capturas de widgets con dobles sintéticos se revisaron visualmente; no son capturas del Redmi ni cuentas de participantes. La prueba física, revisión de John, consentimiento/contactos finales, canal administrativo y PERF01 siguen pendientes. No se cierra RF01/F2. Evidencias en APP03_EVIDENCIA_INTEGRACION.json y APP03_APK_PROCEDENCIA.json. Word CAM014 candidatos locales sin publicación hasta render e inspección.
+
+## Entorno local verificado el 28 de noviembre
+
+28/11/2026 · CAM-2026-015 · Seguimiento local de APP03. WSL 3.0.5 y VirtualMachinePlatform ya están habilitados, con hipervisor activo. Se reinstaló Docker Desktop 4.100.1 por usuario con código 0 y se verificó motor Linux 29.9.3. La sesión anterior no encontraba docker-credential-desktop; Find-Docker ahora añade el directorio del ejecutable al PATH de su propio proceso, sin cambiar PATH global.
+
+scripts/integration.ps1 Start creó el entorno local, aplicó 0001/0002 y comprobó ausencia de deriva. API en 127.0.0.1:8000 y base kora_test_mobile listas, con credencial limitada y consentimiento test-mobile-account-v1. El transporte Dart/Dio ejecutó HTTP real en Windows: alta sintética, mismo UUID al reintentar y rechazo del contacto duplicado. Se conserva una cuenta ficticia y un recibo, solo rol pasajera y catálogo de consentimiento sin UPDATE. No se usó Neon para esta comprobación.
+
+La instalación y ejecución local ya no están pendientes. ADB no detectó teléfono: falta conectar/autorizar el Redmi y probar la APK física. La guía usa ahora +57 3115550100, válido y libre al comprobar, porque +57 3015550100 quedó utilizado por el smoke local. No enviar SMS ni usar datos reales. El registro real, inicio de sesión, aprobación, canal administrativo y PERF01 continúan pendientes. No se cierra fase ni se atribuye revisión de John. Evidencia: APP03_EVIDENCIA_LOCAL_2026-11-28.json.
+
+Registro Word CAM015 preparado en .qa/local-app03/03_Registro_control_cambios-CAM015-pendiente-revision.docx. El renderizador sigue sin LibreOffice, por lo que se conserva el Word publicado anterior hasta inspeccionar el candidato. Este pendiente documental no invalida la prueba local de Docker/API, y no se declara sincronización Word completada.

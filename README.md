@@ -3,7 +3,7 @@
 Base Neon de desarrollo preparada: [guía DB01](Documentación/NEON_DESARROLLO.md). Conexión y migración verificadas, registro todavía cerrado.
 Sistema académico de movilidad segura para mujeres: aplicación Android con perfiles de pasajera y conductora, web administrativa y backend compartido. Repositorio [0kamiTori/Kora](https://github.com/0kamiTori/Kora).
 
-**Estado al 27/11/2026:** Flutter Android premium con APP03 de registro HTTP en entorno sintético; FastAPI compartida con alta transaccional y Neon migrado a 0002, manteniendo cerrado el registro real. CI verificó cliente/API/PostgreSQL y APK; ejecución local pendiente de VirtualMachinePlatform/WSL/Docker y prueba física por USB. Web sin inicializar. **Entrega tentativa del sistema completo: 14/01/2027.** Julian desarrolla móvil, John Ortiz web y ambos backend, unas 30 h semanales por persona; no es plazo institucional certificado.
+**Estado al 28/11/2026:** Flutter Android premium con APP03 de registro HTTP en entorno sintético; FastAPI compartida con alta transaccional y Neon migrado a 0002, manteniendo cerrado el registro real. CI verificó cliente/API/PostgreSQL y APK; ejecución local verificada con WSL/Docker, base, API y transporte Dart; falta prueba física por USB. Web sin inicializar. **Entrega tentativa del sistema completo: 14/01/2027.** Julian desarrolla móvil, John Ortiz web y ambos backend, unas 30 h semanales por persona; no es plazo institucional certificado.
 
 Toda la documentación técnica y planificadora está en **[Documentación](Documentación/README.md)**. Empezar por [visión](Documentación/VISION.md), [plan](Documentación/PLAN_MOVIL.md), [estado](Documentación/ESTADO.md) y [guía de Codex](Documentación/GUIA_CODEX.md). Word de revisión y registro de cambios en esa misma carpeta. Versiones anteriores en Historial, sin vigencia operativa.
 
@@ -19,4 +19,4 @@ Base compartida: [API01 y migraciones](Documentación/BASE_API.md). Ejecutable s
 
 Registro transaccional de pruebas implementado en [API02](Documentación/REGISTRO_BACKEND.md). Sigue cerrado para datos reales; APP03 consume este contrato en integración sintética.
 
-[APP03 conecta el registro móvil al entorno sintético](Documentación/INTEGRACION_MOVIL.md). HTTP/Android verificados en CI; faltan requisitos Windows y prueba física. Registro real cerrado y sin sesión.
+[APP03 conecta el registro móvil al entorno sintético](Documentación/INTEGRACION_MOVIL.md). HTTP/Android verificados en CI y HTTP real también en Windows; falta prueba física. Registro real cerrado y sin sesión.

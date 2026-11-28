@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 0.15 — 2026-11-28 — CAM-2026-015
+
+- Docker Desktop 4.100.1 instalado con éxito; WSL 3.0.5/VirtualMachinePlatform e hipervisor activos, motor Linux 29.9.3 verificado.
+- Corregida detección del auxiliar de credenciales tras instalación: PATH del proceso de integración incluye el directorio Docker, sin modificar PATH global.
+- Base/API de integración iniciadas en Windows y smoke Dart por HTTP real aprobado: cuenta ficticia, reintento sin duplicar y contacto ocupado rechazado. Datos únicamente en kora_test_mobile; sin utilizar Neon.
+- Evidencia local y guía actualizadas; falta teléfono autorizado por USB, revisión humana y funciones pendientes. Sin APK nueva, pruebas destructivas, cambios de alcance o cierre de fase.
+
 ## 0.14 — 2026-11-27 — CAM-2026-014
 
 - APP03: formulario móvil conectado a política y alta v2, consentimiento recibido del servidor, respuesta confirmada, errores por campo y reintentos con igual clave/cuerpo en memoria.

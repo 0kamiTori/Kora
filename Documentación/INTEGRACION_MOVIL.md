@@ -62,7 +62,7 @@ rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File scripts/integratio
 ```
 
 4. Mantén abierto Docker Desktop, la API y el cable conectado. En Köra pruebas abre Perfil → Crear mi cuenta. El registro habilitado debe mostrar el texto ficticio completo del servidor.
-5. Usa, por ejemplo, registro01@kora.example.invalid, PruebaMovil2026!, María Prueba, 01/01/2000, +57 y 3015550100. Son valores sintéticos: no enviar SMS o llamadas y no usar esa contraseña en cuentas reales. Acepta explícitamente el texto y envía.
+5. Usa, por ejemplo, registro01@kora.example.invalid, PruebaMovil2026!, María Prueba, 01/01/2000, +57 y 3115550100. Son valores sintéticos: no enviar SMS o llamadas y no usar esa contraseña en cuentas reales. Acepta explícitamente el texto y envía.
 6. Comprueba Cuenta creada; volver a usar los mismos contactos con otra clave debe indicar que no están disponibles. Cambia correo y número válido para crear otra cuenta. Elegir Quiero conducir no debe conceder aprobación.
 7. Para probar desconexión, interrumpe el enlace o detén la API durante un envío. Debe mostrar estado incierto y permitir el mismo envío al restablecerse, sin una segunda cuenta. No cambiar datos o clave durante ese reintento. Anota pantalla, versión y resultado sin datos reales.
 
@@ -112,3 +112,11 @@ Neon se actualizó de forma no destructiva a 0002_consent_guard y pasó check si
 En Windows se instaló Platform Tools 37.0.3 y se verificó adb; no hay teléfono conectado. Docker 4.100.1 se descargó, comprobó SHA256 y pasó WinVerifyTrust (0), pero su instalación por usuario terminó con código 1 porque VirtualMachinePlatform está deshabilitada. WSL rechazó la instalación sin administrador y las elevaciones desde Codex no iniciaron el proceso. Se necesita ejecutar el preparador en una terminal administradora y reiniciar si Windows lo requiere; no se reinició el equipo. El entorno no está ejecutándose localmente y no hay prueba física nueva.
 
 Tres capturas de widgets con dobles sintéticos se revisaron visualmente; no son capturas del Redmi ni cuentas de participantes. La prueba física, revisión de John, consentimiento/contactos finales, canal administrativo y PERF01 siguen pendientes. No se cierra RF01/F2. Evidencias en APP03_EVIDENCIA_INTEGRACION.json y APP03_APK_PROCEDENCIA.json. Word CAM014 candidatos locales sin publicación hasta render e inspección.
+
+## Entorno local verificado el 28 de noviembre
+
+28/11/2026 · CAM-2026-015 · Seguimiento local de APP03. WSL 3.0.5 y VirtualMachinePlatform ya están habilitados, con hipervisor activo. Se reinstaló Docker Desktop 4.100.1 por usuario con código 0 y se verificó motor Linux 29.9.3. La sesión anterior no encontraba docker-credential-desktop; Find-Docker ahora añade el directorio del ejecutable al PATH de su propio proceso, sin cambiar PATH global.
+
+scripts/integration.ps1 Start creó el entorno local, aplicó 0001/0002 y comprobó ausencia de deriva. API en 127.0.0.1:8000 y base kora_test_mobile listas, con credencial limitada y consentimiento test-mobile-account-v1. El transporte Dart/Dio ejecutó HTTP real en Windows: alta sintética, mismo UUID al reintentar y rechazo del contacto duplicado. Se conserva una cuenta ficticia y un recibo, solo rol pasajera y catálogo de consentimiento sin UPDATE. No se usó Neon para esta comprobación.
+
+La instalación y ejecución local ya no están pendientes. ADB no detectó teléfono: falta conectar/autorizar el Redmi y probar la APK física. La guía usa ahora +57 3115550100, válido y libre al comprobar, porque +57 3015550100 quedó utilizado por el smoke local. No enviar SMS ni usar datos reales. El registro real, inicio de sesión, aprobación, canal administrativo y PERF01 continúan pendientes. No se cierra fase ni se atribuye revisión de John. Evidencia: APP03_EVIDENCIA_LOCAL_2026-11-28.json.
