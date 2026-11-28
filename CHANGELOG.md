@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## 0.16 — 2026-11-28 — CAM-2026-016
+
+- Política candidata de datos de cuenta y ruta de preparación para Neon: responsable, finalidades, derechos, atención, conservación propuesta y proveedores. Julian autorizó publicar correo/teléfono, aceptó plazos y confirmó piloto cerrado. Ciudad/departamento y preparación operativa pendientes; no se declara vigente el texto.
+- Se distingue consentimiento documental de habilitación remota: API sigue limitada a pruebas locales, sin cambios de código, contrato, datos o permisos de Neon. No se implementan todavía borrado, autenticación o registro remoto. Word y revisión pendientes.
+
 ## 0.15 — 2026-11-28 — CAM-2026-015
 
 - Julian confirma bloqueo de campos durante el envío incierto en Redmi; evidencia y planificación actualizadas. Queda pendiente cambio de versión de consentimiento físico, sin cierre de RF01/F2.

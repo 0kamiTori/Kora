@@ -1,4 +1,6 @@
 # Documentación vigente de Köra
+
+Preparación de datos de cuenta CAM-2026-016: [política candidata](POLITICA_TRATAMIENTO_DATOS.md), [autorización propuesta](CONSENTIMIENTO_CUENTA_BORRADOR.md) y [pasos para el consentimiento remoto con Neon](CONSENTIMIENTO_NEON_PREPARACION.md). No aprobadas para uso con datos reales; correo/teléfono, plazos y piloto cerrado confirmados, con domicilio y preparación operativa pendientes.
 Revisión documental 0.11 · 27/11/2026. Punto de entrada para contexto técnico y planificación. Fecha tentativa 14/01/2027; sistema académico completo. Flutter tiene pantallas sin conexión y FastAPI una base con registro cerrado y migraciones; web y alta funcional pendientes. Los Word anteriores se preservan mientras se resuelve su renderizado.
 
 - [Visión](VISION.md) y [Word para revisión](01_Documento_vision.docx).

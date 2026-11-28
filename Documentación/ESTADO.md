@@ -1,5 +1,11 @@
 # Estado del proyecto
-28/11/2026 · revisión documental 0.15 · CAM-2026-015. Las actualizaciones DB01/API02/APP03 al final recogen el estado vigente; los apartados anteriores conservan antecedentes.
+28/11/2026 · revisión documental 0.16 · CAM-2026-016. Las actualizaciones DB01/API02/APP03 recogen sus evidencias; los apartados anteriores conservan antecedentes.
+
+## Preparación de consentimiento de cuenta para Neon
+
+Se preparó POLITICA_TRATAMIENTO_DATOS.md como candidato no vigente y CONSENTIMIENTO_NEON_PREPARACION.md con criterios de publicación y ruta técnica. Se revisaron fuentes oficiales de Colombia y documentación de Neon. Julian sigue como responsable declarado. Julian autorizó correo y teléfono, aceptó conservación propuesta y confirmó piloto académico cerrado. Falta ciudad/departamento, solicitados aparte; se usa el correo como dirección electrónica. Borrado/backups requieren implementación y verificación.
+
+El texto no está aprobado ni instalado en Neon. API mantiene disabled/synthetic_test y no admite alta real por cambiar solo una variable o insertar una política. Activación remota requiere otra historia verificable, API HTTPS y operación de derechos/incidentes. No se modifican base, permisos, contrato, APK, fechas o presupuesto. La actualización del registro Word sigue pendiente: el renderizador volvió a fallar porque no encuentra soffice.exe; se conserva el documento publicado y no se entrega una versión sin inspección visual; no se declara listo el consentimiento mientras falten datos y publicación.
 
 ## Aclaración del mensaje de nombre y pruebas manuales
 

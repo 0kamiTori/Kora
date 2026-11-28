@@ -1,0 +1,71 @@
+# Política de tratamiento de datos de cuenta de Köra
+
+28/11/2026 · CAM-2026-016 · Candidato v1 para completar y revisar. **No vigente ni aprobado para datos reales.** Vigencia: pendiente de publicación. Esta política acompaña la autorización de CONSENTIMIENTO_CUENTA_BORRADOR.md; no sustituye la implementación de sus procedimientos.
+
+## Responsable y atención
+
+Julian Hernando Perez Villamizar es el responsable declarado del tratamiento. Se encuentra pendiente confirmar su alcance institucional; no se atribuye responsabilidad a la universidad ni aprobación institucional. Julian atiende las peticiones de datos del proyecto; John desarrolla la web y participa en backend, sin convertirse por ello en otro responsable.
+
+Contactos autorizados por Julian para publicación el 28/11/2026: correo y dirección electrónica **julianhernandoperezv@gmail.com**; teléfono **+57 3212632815**. Domicilio (ciudad y departamento): pendiente de indicar. El correo recibirá consultas y reclamos; no se requiere publicar una dirección residencial. Falta comprobar recepción y seguimiento del canal, sin enviar mensajes a terceros automáticamente.
+
+## Alcance de esta versión
+
+Cuenta de pasajera y expresión de intención de solicitar habilitación como conductora, para personas de 18 años cumplidos o más en Colombia. Julian confirma un **piloto académico cerrado con personas invitadas**, sin registro público. Esta política no afirma que el registro real, acceso, eliminación de cuenta o atención de solicitudes estén disponibles hoy. La versión vigente del producto se mantiene en pruebas sintéticas; el control de invitaciones está pendiente de implementación.
+
+No se ofrece un servicio operativo de viajes por aceptar esta autorización. Las solicitudes documentales de conductora y su revisión tendrán información específica cuando se integren. Elegir conductora no otorga aprobación.
+
+## Datos y finalidades
+
+Se solicitarán correo, contraseña, nombre de usuario, fecha de nacimiento, celular con código de país, intención de perfil y aceptación expresa. Correo y teléfono identifican una sola cuenta; el nombre puede repetirse. La fecha comprueba el requisito de edad. Estos datos se destinan a crear y administrar la cuenta, validar requisitos, prevenir duplicados y atender gestiones de la cuenta. El acceso se incluirá cuando esté implementado; no se presenta como funcionalidad ya disponible.
+
+La contraseña se transforma mediante Argon2id: no se almacena como texto legible ni se ofrece para consulta administrativa. Se guardan el identificador de cuenta, rol, fechas y constancia de autorización. La política aceptada se identifica mediante versión, texto íntegro y huella de integridad; la aceptación conserva su fecha. El recibo técnico de reintento evita duplicar el alta y tiene vigencia de 24 horas; el vencimiento no implica borrado automático de ese recibo en la implementación actual.
+
+Se generan identificadores y categorías técnicas de incidente para diagnosticar fallos. No se incluirán contraseñas, cuerpos del formulario, credenciales de Neon o contenido de documentos en registros de diagnóstico. Esta política no habilita publicidad, venta de datos o publicación de cuentas identificables en GitHub. Los resultados académicos que se divulguen deberán ser agregados o anonimizados, sin publicar contactos individuales.
+
+Esta versión no autoriza rostros, biometría, documentos de identidad, licencia, fotos del vehículo, GPS, rutas o viajes. Su integración necesita información y controles propios; no se interpretará la casilla de cuenta como autorización global para funciones futuras.
+
+## Autorización y derechos
+
+La autorización de registro será previa, expresa, informada y consultable. La casilla comienza desmarcada; no aceptar impide crear la cuenta. Se conserva prueba de aceptación. Puede conocerse, actualizarse y rectificarse la información, pedir prueba de autorización y explicación de su uso, acceder gratuitamente, reclamar y solicitar revocación o supresión cuando proceda. Puede acudirse a la SIC después del trámite previo aplicable ante el responsable. [Ley 1581, arts. 8, 9, 12 y 16](https://jurinfo.jep.gov.co/normograma/compilacion/docs/ley_1581_2012.htm).
+
+## Consultas, reclamos y eliminación
+
+Las consultas y reclamos se dirigirán a **julianhernandoperezv@gmail.com**, indicando como asunto «Datos personales Köra»; el teléfono de contacto es **+57 3212632815**. La solicitud indicará una forma segura de respuesta y los datos mínimos para localizar la cuenta y entender la petición. Se verificará la identidad proporcionalmente; no se pedirá por defecto contraseña, biometría o foto de cédula por correo. Cada solicitud tendrá radicado, responsable de atención y seguimiento. El procedimiento debe ponerse en operación antes de participantes.
+
+Consultas: hasta 10 días hábiles desde su recibo; prórroga motivada informada hasta 5 días hábiles adicionales. Reclamos: hasta 15 días hábiles desde el día siguiente al recibo; prórroga motivada informada hasta 8 días hábiles adicionales. Se aplicarán además las reglas de subsanación, traslado y anotación del reclamo de la ley. No se exigirán pagos para ejercer estos derechos. [Ley 1581, arts. 14 y 15](https://jurinfo.jep.gov.co/normograma/compilacion/docs/ley_1581_2012.htm).
+
+Se explicará la procedencia de la eliminación, las excepciones justificadas y su ejecución. El plazo técnico propuesto de eliminación no ampliará los términos legales de atención ni diferirá indebidamente una supresión procedente. Debe existir un procedimiento probado, aunque inicialmente sea operado de forma manual por personal autorizado; no se prometerá una función automática aún inexistente.
+
+## Conservación acordada para implementar
+
+Julian aceptó los siguientes plazos el 28/11/2026. Son decisiones del proyecto, no plazos impuestos automáticamente por la ley ni capacidades ya comprobadas. No publicar esta política como vigente hasta verificar su cumplimiento, incluidos límites efectivos de copias del proveedor:
+
+| Categoría | Plazo acordado | Condición pendiente |
+|---|---|---|
+| Datos y credencial de cuenta | Mientras la cuenta esté activa; supresión o anonimización dentro de 30 días de aprobar la eliminación | Definir también cierre del piloto/inactividad y ejecutar dentro de los términos aplicables |
+| Prueba mínima de autorización | Hasta 2 años después del cierre | Validar necesidad y fundamento; acceso restringido, sin guardar contraseña |
+| Diagnóstico saneado | Hasta 90 días | Implementar rotación, borrado y acceso limitado |
+| Copias de respaldo | Hasta 30 días | Confirmar plan real de Neon y de los demás almacenes; documentar excepciones justificadas |
+| Recibos de idempotencia | Vigencia funcional de 24 horas | Definir limpieza, separación de prueba de autorización y tratamiento tras cierre |
+
+No mantener datos indefinidamente por omisión. Cualquier conservación excepcional debe tener motivo, alcance, plazo y acceso restringido. Tras restaurar una copia deberán reaplicarse las eliminaciones pendientes antes de volver a operar. Los plazos acordados se publicarán cuando exista evidencia de cumplimiento. Debe fijarse además cómo se cerrarán las cuentas al terminar el piloto para evitar conservación indefinida.
+
+## Proveedores y acceso desde otros países
+
+Se prevé Neon como proveedor de base PostgreSQL. Su DPA describe tratamiento por cuenta del cliente; ese documento no demuestra por sí solo la aceptación contractual ni la adecuación del proyecto al régimen colombiano. Se comprobarán términos aplicables, subencargados, responsabilidades y medidas antes de datos reales. [DPA publicado por Neon](https://neon.com/pdf/DPA.pdf).
+
+La conexión de desarrollo recibida identifica us-east-2: se infiere Ohio, Estados Unidos, conforme a la nomenclatura oficial. Debe confirmarse la región del entorno que realmente reciba participantes; kora_dev no es el entorno de piloto. La región de la base no demuestra que todos los procesos auxiliares se limiten a ella. [Regiones de Neon](https://neon.com/docs/introduction/regions).
+
+Falta seleccionar el alojamiento real de la API, copias y diagnósticos, y documentar proveedor/país/accesos. Se determinará si cada operación es transmisión por encargo o transferencia y el instrumento aplicable antes de efectuarla. Aceptar una casilla no sustituye ese análisis ni los acuerdos con proveedores. No se añade una autorización genérica para cualquier país o finalidad futura.
+
+## Seguridad y responsabilidades operativas
+
+La arquitectura exige que Android y web consuman la API mediante HTTPS; ninguna recibirá credenciales PostgreSQL. La API usará un rol limitado separado del operador de migraciones. Los accesos de Julian y John deberán ser nominativos, mínimos, revocables y registrados, con deber de confidencialidad. La preparación actual no acredita todos esos controles en un despliegue remoto.
+
+Antes de participantes deben verificarse canal de incidentes, atención de derechos, restauración/borrado, permisos y separación del piloto. Las migraciones preservarán las autorizaciones históricas. La política y la prueba de consentimiento no se modificarán retroactivamente para ampliar finalidades.
+
+## Publicación y cambios
+
+La política completa debe poder consultarse antes de aceptar y después desde la app o un enlace estable. Se comunicará cualquier modificación sustancial antes de aplicarla y se obtendrá nueva autorización cuando corresponda. Cambiar de base de datos no modifica por sí mismo la finalidad aceptada. Se publicarán versión y fecha efectiva al cerrar los pendientes.
+
+La estructura considera los contenidos mínimos de política y aviso descritos por la SIC; no constituye certificación de cumplimiento ni aprobación institucional. [Orientación oficial sobre política y aviso](https://sedeelectronica.sic.gov.co/publicaciones/boletin-juridico/concepto/politicas-de-tratamiento-de-datos-personales).
