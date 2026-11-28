@@ -2,6 +2,8 @@
 
 ## 0.15 — 2026-11-28 — CAM-2026-015
 
+- Duplicado combinado de correo/celular rechazado en Redmi, sin aumento de cuentas verificado. Casos de unicidad individuales y recuperación física pendientes.
+
 - Alta válida en Redmi reportada como Cuenta creada y persistencia verificada: una cuenta, Argon2id, rol pasajera, consentimiento y recibo. Duplicados y desconexión físicos pendientes.
 
 - Seguimiento USB: Redmi autorizado, puerto 8000 redirigido y APK 0.3.0 iniciada; registro desde la interfaz física pendiente.

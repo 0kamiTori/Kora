@@ -18,9 +18,19 @@
   ],
   "method": "User phone report and read-only database verification; not an automated Android UI test",
   "remaining_physical_cases": [
-    "duplicate contact",
+    "duplicate email with different phone",
+    "duplicate phone with different email",
     "response lost and retry",
     "consent change"
   ],
-  "phase_closed": false
+  "phase_closed": false,
+  "duplicate_contact_physical": {
+    "user_report": "Este correo o número no está disponible",
+    "input": "same original email and phone",
+    "accounts_before": 2,
+    "accounts_after": 2,
+    "matching_original_phone_accounts": 1,
+    "result": "rejected_without_account_count_increase",
+    "scope": "combined contact duplicate; individual email and phone cases still pending"
+  }
 }
