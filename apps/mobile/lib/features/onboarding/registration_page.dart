@@ -171,6 +171,9 @@ class _RegistrationPageState extends ConsumerState<RegistrationPage> {
             ),
           Form(
             key: _form,
+            autovalidateMode: _attempted
+                ? AutovalidateMode.onUserInteraction
+                : AutovalidateMode.disabled,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [

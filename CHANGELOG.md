@@ -2,6 +2,8 @@
 
 ## 0.15 — 2026-11-28 — CAM-2026-015
 
+- El formulario revalida los campos al editarlos después del primer intento, eliminando el error del nombre al corregirlo. Prueba de regresión reproduce el error persistente al editar antes del arreglo y comprueba corrección con tildes/ñ y consentimiento aún obligatorio. Pendiente nueva APK y validación en Redmi; no cambia el contrato ni se envía una cuenta al corregir.
+
 - Aclarado el error de nombre de usuario: permite letras con tildes y ñ, números y espacios; prohíbe explícitamente símbolos y caracteres especiales. Sin cambios de validación, API o datos. Pendiente incorporar a una APK posterior y comprobar el texto en teléfono.
 - Pruebas físicas adicionales reportadas por Julian: bloqueo de celular repetido con otro correo, falta de consentimiento/nombre, menor de edad, contraseña sin categorías o demasiado corta y contactos inválidos. Mensajes de contraseña y contactos confirmados; el texto de nombre con símbolos motivó la aclaración anterior. Son reportes manuales, no automatización ni cierre de fase.
 

@@ -3,6 +3,10 @@
 
 ## Aclaración del mensaje de nombre y pruebas manuales
 
+Verificación local del ajuste: flutter test completo aprobó 34 pruebas, con dos capturas opcionales omitidas; flutter analyze sin incidencias, formato Dart correcto y git diff --check sin incidencias.
+
+Seguimiento: Julian informa que el error de nombre persiste incluso tras corregir y volver a pulsar con consentimiento desmarcado. La prueba automatizada reproduce la persistencia al editar, antes de reenviar. Se activa revalidación tras interacción únicamente después del primer intento; una prueba comprueba que María@Prueba falla, María Ñúñez 2 elimina el error al editar y al reenviar, y el consentimiento sigue siendo obligatorio. No se atribuye reproducción automatizada del caso de persistencia tras reenviar en la APK antigua ni prueba física de la corrección. Incorporación a APK y repetición en Redmi pendientes.
+
 Julian confirma en Redmi que el registro bloquea celular repetido con otro correo, ausencia de consentimiento o nombre, edad inferior a 18, contraseña sin categorías o con 11 caracteres y formatos inválidos de correo/celular. Confirma los mensajes de contraseña y contactos. Son reportes manuales; no se atribuye consulta de persistencia adicional ni cierre de RF01/F2.
 
 El caso María@Prueba muestra un error insuficientemente explícito. Se aclara RegistrationMessages.name: «Usa hasta 100 caracteres: letras (con tildes y ñ), números y espacios. No se permiten símbolos ni caracteres especiales.». Se reutiliza para validación local y DISPLAY_NAME_INVALID del servidor; reglas y contrato no cambian. El cambio de texto aún no está en la APK instalada: falta incorporarlo a la siguiente compilación y revisar legibilidad en teléfono. Se conserva el pendiente de consolidación Word y su inspección visual.
