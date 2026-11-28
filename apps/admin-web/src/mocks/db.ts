@@ -2,6 +2,7 @@
  * Datos de prueba en memoria del adaptador mock. Todo es ficticio.
  * Se reinician al recargar la página. No se usa cuando VITE_USE_MOCKS=false.
  */
+import type { AppAccount } from '../features/accounts/account.types';
 import { ROLE_PERMISSIONS, type AdminUser, type Role } from '../features/auth/auth.types';
 import type {
   DriverDetail,
@@ -815,7 +816,30 @@ const shareLinks: ShareLink[] = [
   },
 ];
 
+/** Cuentas sintéticas, con el contacto ya enmascarado como lo entrega el backend. */
+const appAccounts: AppAccount[] = [
+  {
+    id: 'A-3001',
+    displayName: 'María Prueba',
+    emailMasked: 're***@kora.example.invalid',
+    phoneMasked: '+57 *** 0100',
+    intent: 'passenger',
+    roles: ['passenger'],
+    createdAt: minutesAgo(35),
+  },
+  {
+    id: 'A-3002',
+    displayName: 'Lucía Ejemplo',
+    emailMasked: 're***@kora.example.invalid',
+    phoneMasked: '+57 *** 0101',
+    intent: 'driver',
+    roles: ['passenger'],
+    createdAt: minutesAgo(180),
+  },
+];
+
 export const db = {
+  appAccounts,
   users,
   systemActor,
   drivers,

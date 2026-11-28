@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
+import { AppAccountsPage } from '../features/accounts/AppAccountsPage';
 import { LoginPage } from '../features/auth/LoginPage';
 import type { Permission } from '../features/auth/auth.types';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
@@ -46,6 +47,7 @@ export const router = createBrowserRouter([
       { index: true, element: guarded('dashboard:view', <DashboardPage />) },
       { path: 'drivers', element: guarded('drivers:view', <DriversListPage />) },
       { path: 'drivers/:driverId', element: guarded('drivers:view', <DriverDetailPage />) },
+      { path: 'accounts', element: guarded('accounts:view', <AppAccountsPage />) },
       { path: 'trips', element: guarded('trips:monitor', <ActiveTripsPage />) },
       { path: 'trips/:tripId', element: guarded('trips:monitor', <TripDetailPage />) },
       { path: 'incidents', element: guarded('alerts:view', <IncidentsPage />) },

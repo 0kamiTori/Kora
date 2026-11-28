@@ -1,4 +1,4 @@
-"""Configuración leída del entorno (archivo .env en services/api)."""
+"""Configuración leída del entorno (archivo .env en services/admin-api)."""
 import os
 from pathlib import Path
 
@@ -40,7 +40,7 @@ class Settings:
     def require(self) -> None:
         """Falla al arrancar si falta configuración indispensable."""
         if not self.database_url:
-            raise RuntimeError("Falta DATABASE_URL en services/api/.env")
+            raise RuntimeError("Falta DATABASE_URL en services/admin-api/.env")
         if len(self.jwt_secret) < 32:
             raise RuntimeError(
                 "JWT_SECRET debe tener al menos 32 caracteres. Genera uno con: "

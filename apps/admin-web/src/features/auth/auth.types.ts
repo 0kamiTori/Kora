@@ -18,7 +18,8 @@ export type Permission =
   | 'audit:view'
   | 'parameters:view'
   | 'parameters:edit'
-  | 'privacy:manage';
+  | 'privacy:manage'
+  | 'accounts:view';
 
 export const ALL_PERMISSIONS: readonly Permission[] = [
   'dashboard:view',
@@ -33,6 +34,7 @@ export const ALL_PERMISSIONS: readonly Permission[] = [
   'parameters:view',
   'parameters:edit',
   'privacy:manage',
+  'accounts:view',
 ];
 
 /**
@@ -49,8 +51,15 @@ export const ROLE_PERMISSIONS: Readonly<Record<Role, readonly Permission[]>> = {
     'trips:history',
     'alerts:view',
     'alerts:attend',
+    'accounts:view',
   ],
-  verifier: ['dashboard:view', 'drivers:view', 'drivers:review', 'drivers:sensitive'],
+  verifier: [
+    'dashboard:view',
+    'drivers:view',
+    'drivers:review',
+    'drivers:sensitive',
+    'accounts:view',
+  ],
   auditor: ['dashboard:view', 'audit:view', 'parameters:view', 'privacy:manage'],
 };
 

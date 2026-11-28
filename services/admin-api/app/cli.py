@@ -1,4 +1,4 @@
-"""Comandos de administración. Se ejecutan desde services/api:
+"""Comandos de administración. Se ejecutan desde services/admin-api:
 
   python -m app.cli init-db        Aplica los scripts SQL pendientes de SQL_DIR.
   python -m app.cli create-admin   Crea una persona administradora del portal.
@@ -29,7 +29,7 @@ PILOT_USERS = (
 
 def _connect() -> psycopg.Connection:
     if not settings.database_url:
-        sys.exit("Falta DATABASE_URL en services/api/.env")
+        sys.exit("Falta DATABASE_URL en services/admin-api/.env")
     return psycopg.connect(settings.database_url, autocommit=True, row_factory=dict_row)
 
 

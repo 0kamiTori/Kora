@@ -1,7 +1,7 @@
 """Backend de la Plataforma de movilidad segura para mujeres (prototipo académico).
 
 Una sola API y una sola base de datos para el portal admin-web y la app móvil.
-Arranque:  uvicorn app.main:app --reload --port 8000   (desde la carpeta backend)
+Arranque:  uvicorn app.main:app --reload --port 8000   (desde services/admin-api)
 Documentación interactiva: http://localhost:8000/docs
 """
 import asyncio

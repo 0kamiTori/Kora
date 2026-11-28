@@ -97,6 +97,7 @@ Para conectar la API real:
 | Alertas                          | `src/features/incidents/alerts.api.ts`               | `GET /alerts`, `POST …/acknowledge`, `POST …/resolve`                           |
 | Parámetros                       | `src/features/governance/parameters.api.ts`          | `GET /parameters`, `GET …/versions`, `PUT /parameters/{key}`                    |
 | Auditoría y privacidad           | `src/features/governance/auditPrivacy.api.ts`        | `GET /audit-log`, `GET /privacy-requests`, `POST …/status`                      |
+| Cuentas de la app                | `src/features/accounts/accounts.api.ts`              | `GET /app-accounts`                                                             |
 | Vista pública                    | `src/features/public-tracking/publicTracking.api.ts` | `GET /public/track/{token}`                                                     |
 | WebSocket (conexión)             | `src/shared/api/wsClient.ts`                         | Mensaje `auth`, sobre `{ eventId, type, emittedAt, payload }`                   |
 | WebSocket (eventos)              | `src/app/providers/RealtimeProvider.tsx`             | `position.updated`, `alert.created`, `alert.updated`, `trip.updated`            |

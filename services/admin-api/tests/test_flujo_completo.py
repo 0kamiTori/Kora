@@ -103,7 +103,7 @@ def test_sesion_del_portal(client: TestClient):
     )
     assert login.status_code == 200
     body = login.json()
-    assert body["user"]["role"] == "super_admin" and len(body["user"]["permissions"]) == 12
+    assert body["user"]["role"] == "super_admin" and len(body["user"]["permissions"]) == 13
     assert "httponly" in login.headers["set-cookie"].lower()
 
     assert client.post(f"{API}/auth/refresh").json()["user"]["email"] == "admin@piloto.test"
@@ -478,3 +478,66 @@ def test_solicitud_de_datos_personales(client: TestClient):
     # La titular ve el resultado en la app, y ya no puede compartir su viaje.
     own = client.get(f"{API}/mobile/privacy-requests", headers=bearer(passenger)).json()
     assert own[0]["status"] == "completed"
+
+
+# Columnas de kora.accounts y kora.account_roles tal como las crea la migración
+# 0001_api_base de services/api. Aquí se recrean sin restricciones, solo para probar
+# la lectura del portal; el esquema real lo administra Alembic.
+KORA_FIXTURE = """
+CREATE SCHEMA kora;
+CREATE TABLE kora.accounts (
+    id uuid PRIMARY KEY, email_canonical varchar(254) NOT NULL, phone_e164 varchar(16) NOT NULL,
+    display_name varchar(100) NOT NULL, birth_date date NOT NULL,
+    onboarding_intent varchar(9) NOT NULL DEFAULT 'passenger',
+    created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE kora.account_roles (
+    account_id uuid NOT NULL REFERENCES kora.accounts(id), role varchar(9) NOT NULL,
+    PRIMARY KEY (account_id, role));
+"""
+
+
+def test_cuentas_de_la_app_por_rol(client: TestClient):
+    from app.db import tx
+
+    admin = admin_headers(client, "admin@piloto.test")
+    url = f"{API}/app-accounts"
+
+    # Sin las tablas de la API compartida, el portal lo informa en vez de fallar.
+    assert client.get(url, headers=admin).json() == {"connected": False, "scope": "none", "items": []}
+
+    passenger_id, driver_id = uuid.uuid4(), uuid.uuid4()
+    with tx() as cur:
+        cur.execute(KORA_FIXTURE)
+        for account_id, name, mail, phone, intent in (
+            (passenger_id, "María Prueba", "registro01@kora.example.invalid", "+573015550100", "passenger"),
+            (driver_id, "Lucía Ejemplo", "registro02@kora.example.invalid", "+573015550101", "driver"),
+        ):
+            cur.execute(
+                "INSERT INTO kora.accounts (id, email_canonical, phone_e164, display_name, birth_date,"
+                " onboarding_intent) VALUES (%s, %s, %s, %s, '2000-01-01', %s)",
+                (account_id, mail, phone, name, intent),
+            )
+            cur.execute("INSERT INTO kora.account_roles VALUES (%s, 'passenger')", (account_id,))
+
+    # Administración general: todas, con el contacto enmascarado.
+    full = client.get(url, headers=admin).json()
+    assert full["connected"] and full["scope"] == "all"
+    assert {item["id"] for item in full["items"]} == {str(passenger_id), str(driver_id)}
+    first = next(item for item in full["items"] if item["id"] == str(passenger_id))
+    assert first["emailMasked"] == "re***@kora.example.invalid"
+    assert first["phoneMasked"] == "+57 *** 0100"
+    assert first["roles"] == ["passenger"]
+    assert "registro01" not in str(full) and "3015550100" not in str(full)
+
+    # Verificación: solo quienes quieren conducir.
+    verifier = client.get(url, headers=admin_headers(client, "verificadora@piloto.test")).json()
+    assert verifier["scope"] == "drivers_only"
+    assert [item["id"] for item in verifier["items"]] == [str(driver_id)]
+
+    # Operación: todas, sin datos de contacto.
+    operator = client.get(url, headers=admin_headers(client, "operadora@piloto.test")).json()
+    assert len(operator["items"]) == 2
+    assert all(item["emailMasked"] is None and item["phoneMasked"] is None for item in operator["items"])
+
+    # Auditoría: sin permiso.
+    assert client.get(url, headers=admin_headers(client, "auditora@piloto.test")).status_code == 403

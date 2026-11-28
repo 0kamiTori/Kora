@@ -529,3 +529,65 @@ def update_privacy_request(
         )
         updated = one(cur, "SELECT * FROM privacy_requests WHERE id = %s", (key,))
         return serializers.privacy_request(cur, updated)
+
+
+# ------------------------------------------- Cuentas creadas en la app móvil
+
+def _mask_email(email: str) -> str:
+    local, _, domain = email.partition("@")
+    return f"{local[:2]}***@{domain}" if domain else "***"
+
+
+def _mask_phone(phone: str) -> str:
+    return f"{phone[:3]} *** {phone[-4:]}" if len(phone) >= 8 else "***"
+
+
+@router.get("/app-accounts")
+def list_app_accounts(
+    limit: int = Query(500, ge=1, le=2000),
+    offset: int = Query(0, ge=0),
+    admin: AdminIdentity = Depends(require_permission("accounts:view")),
+) -> dict:
+    """Cuentas que la app móvil registró mediante la API compartida (esquema kora).
+
+    Solo lectura. Lo que se devuelve depende del rol: verificación ve únicamente a
+    quienes quieren conducir; operación ve todas las cuentas sin datos de contacto.
+    El correo y el teléfono nunca salen completos.
+    """
+    with tx() as cur:
+        if one(cur, "SELECT to_regclass('kora.accounts') AS t")["t"] is None:
+            # La base todavía no tiene las tablas de la API compartida.
+            return {"connected": False, "scope": "none", "items": []}
+        only_drivers = admin.role == "verifier"
+        show_contact = admin.role in ("super_admin", "verifier")
+        rows = many(
+            cur,
+            """
+            SELECT a.id, a.display_name, a.email_canonical, a.phone_e164,
+                   a.onboarding_intent, a.created_at,
+                   COALESCE((SELECT array_agg(r.role::text ORDER BY r.role)
+                             FROM kora.account_roles r WHERE r.account_id = a.id),
+                            ARRAY[]::text[]) AS roles
+            FROM kora.accounts a
+            WHERE (%s OR a.onboarding_intent = 'driver')
+            ORDER BY a.created_at DESC
+            LIMIT %s OFFSET %s
+            """,
+            (not only_drivers, limit, offset),
+        )
+    return {
+        "connected": True,
+        "scope": "drivers_only" if only_drivers else "all",
+        "items": [
+            {
+                "id": str(row["id"]),
+                "displayName": row["display_name"],
+                "emailMasked": _mask_email(row["email_canonical"]) if show_contact else None,
+                "phoneMasked": _mask_phone(row["phone_e164"]) if show_contact else None,
+                "intent": row["onboarding_intent"],
+                "roles": row["roles"],
+                "createdAt": row["created_at"],
+            }
+            for row in rows
+        ],
+    }

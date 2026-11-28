@@ -1,7 +1,9 @@
-# API
+# API del portal
 
-Primera versión ejecutable del backend en FastAPI, construida para dar servicio al
-portal `apps/admin-web` sobre PostgreSQL. Prototipo académico con datos sintéticos.
+API en FastAPI que atiende al portal `apps/admin-web` sobre PostgreSQL. Es un servicio
+distinto de la API compartida de `services/api` (registro v2 de la app). Las dos usan la
+misma base: esta API guarda sus tablas en el esquema `public` y lee las cuentas de la app
+del esquema `kora`. Prototipo académico con datos sintéticos.
 
 ## Estado frente a los contratos del repositorio
 
@@ -10,7 +12,7 @@ cumplimiento. Diferencias conocidas, pendientes de revisión entre Julian y John
 
 | Tema | Contrato o documento | Esta API |
 | --- | --- | --- |
-| Registro | `POST /api/v2/accounts`, sin sesión, cuenta `passenger`, idempotencia, contraseña de 12+ caracteres ([contrato v2](../../Documentación/CONTRATO_REGISTRO.md)) | No implementado. Hay rutas provisionales `/api/v1/mobile/auth/register/*` con otros campos, que emiten sesión |
+| Registro | `POST /api/v2/accounts`, sin sesión, cuenta `passenger`, idempotencia, contraseña de 12+ caracteres ([contrato v2](../../Documentación/CONTRATO_REGISTRO.md)) | Lo implementa `services/api`, no este servicio. Aquí quedan rutas provisionales `/api/v1/mobile/auth/register/*` con otros campos, que emiten sesión |
 | Rutas REST | [openapi.json](../../Documentación/Contratos/openapi.json) (diseño v1) | Rutas propias del portal, descritas en `apps/admin-web/docs/api-contract-requests.md` |
 | Estados de viaje | `requested → accepted → ready → in_progress → completed` ([sincronización](../../Documentación/SINCRONIZACION.md)) | `requested → accepted → driver_arriving → in_progress → completed / cancelled` |
 | Estados de alerta | `created → dispatched → delivered → acknowledged → resolved` | `open → acknowledged → resolved`, con entregas por canal aparte |
@@ -29,7 +31,7 @@ punta a punta. **La app Flutter no debe integrarse contra ellas.**
 Requisitos: Python 3.11 o superior y PostgreSQL 13 o superior.
 
 ```powershell
-cd services\api
+cd services\admin-api
 
 # 1. Entorno y dependencias
 python -m venv .venv
@@ -69,7 +71,7 @@ y reinicia `npm run dev`. El origen del portal debe estar en `CORS_ORIGINS`. Usa
 | Ruta | Contenido |
 | --- | --- |
 | `app/main.py` | Arranque, CORS, WebSocket `/ws/admin` y revisión periódica de pérdida de señal |
-| `app/routers/admin.py` | Rutas del portal: sesión, conductoras, viajes, alertas, parámetros, auditoría, privacidad |
+| `app/routers/admin.py` | Rutas del portal: sesión, conductoras, cuentas de la app, viajes, alertas, parámetros, auditoría, privacidad |
 | `app/routers/public.py` | Seguimiento público por token y descarga de archivos con URL firmada |
 | `app/routers/mobile.py` | Rutas provisionales para generar datos (ver el aviso de arriba) |
 | `app/security.py` | Contraseñas (scrypt), tokens de acceso, sesiones de renovación y permisos por rol |
@@ -95,6 +97,8 @@ No cubren los casos REG01–REG11 del contrato de registro v2.
 
 ## Supuestos y límites
 
+- **Cuentas de la app:** `GET /api/v1/app-accounts` solo lee `kora.accounts`; si el esquema
+  `kora` no existe responde `connected: false`. Requiere que `services/api` haya migrado la misma base.
 - **Verificación simulada:** es un doble de prueba; solo se activa con `APP_ENV=test`.
 - **Índice de anomalía:** reglas sencillas con pesos y cortes supuestos. No es una
   probabilidad de delito.

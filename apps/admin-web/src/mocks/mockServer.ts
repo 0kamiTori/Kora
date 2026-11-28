@@ -3,6 +3,7 @@
  * docs/api-contract-requests.md, incluidos permisos (403), validaciones (422) y auditoría.
  * NO es el backend: sirve para desarrollar y probar el portal sin él.
  */
+import type { AppAccountsResponse } from '../features/accounts/account.types';
 import type { LoginResponse, Permission } from '../features/auth/auth.types';
 import type { SensitiveAsset } from '../features/drivers/driver.types';
 import {
@@ -398,6 +399,27 @@ const routes: Route[] = [
       parameter.updatedAt = now;
       parameter.updatedBy = actor;
       return parameter;
+    },
+  },
+
+  /* --- Cuentas de la app --- */
+  {
+    method: 'GET',
+    pattern: /^\/app-accounts$/,
+    permission: 'accounts:view',
+    handle: (context): AppAccountsResponse => {
+      const role = context.user?.role;
+      const driversOnly = role === 'verifier';
+      const showContact = role === 'super_admin' || role === 'verifier';
+      return {
+        connected: true,
+        scope: driversOnly ? 'drivers_only' : 'all',
+        items: db.appAccounts
+          .filter((account) => !driversOnly || account.intent === 'driver')
+          .map((account) =>
+            showContact ? account : { ...account, emailMasked: null, phoneMasked: null },
+          ),
+      };
     },
   },
 

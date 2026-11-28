@@ -20,6 +20,7 @@ const NAVIGATION: NavGroup[] = [
     items: [
       { to: '/', label: 'Panel', permission: 'dashboard:view', end: true },
       { to: '/drivers', label: 'Conductoras', permission: 'drivers:view' },
+      { to: '/accounts', label: 'Cuentas de la app', permission: 'accounts:view' },
       { to: '/trips', label: 'Viajes activos', permission: 'trips:monitor' },
       { to: '/incidents', label: 'Alertas e incidencias', permission: 'alerts:view' },
     ],
