@@ -1,6 +1,12 @@
 # Estado del proyecto
 28/11/2026 · revisión documental 0.15 · CAM-2026-015. Las actualizaciones DB01/API02/APP03 al final recogen el estado vigente; los apartados anteriores conservan antecedentes.
 
+## Aclaración del mensaje de nombre y pruebas manuales
+
+Julian confirma en Redmi que el registro bloquea celular repetido con otro correo, ausencia de consentimiento o nombre, edad inferior a 18, contraseña sin categorías o con 11 caracteres y formatos inválidos de correo/celular. Confirma los mensajes de contraseña y contactos. Son reportes manuales; no se atribuye consulta de persistencia adicional ni cierre de RF01/F2.
+
+El caso María@Prueba muestra un error insuficientemente explícito. Se aclara RegistrationMessages.name: «Usa hasta 100 caracteres: letras (con tildes y ñ), números y espacios. No se permiten símbolos ni caracteres especiales.». Se reutiliza para validación local y DISPLAY_NAME_INVALID del servidor; reglas y contrato no cambian. El cambio de texto aún no está en la APK instalada: falta incorporarlo a la siguiente compilación y revisar legibilidad en teléfono. Se conserva el pendiente de consolidación Word y su inspección visual.
+
 ## Estado vigente de APP03
 
 Registro móvil HTTP v2 implementado para entorno sintético, con APK 0.3.0+3 descargada en Descargas/Kora_Pruebas_0.3.0. CI: 33 pruebas Flutter y APK, HTTP real con rol limitado y 89 pruebas backend aprobadas. Neon migrado a 0002, cero cuentas y registro real cerrado. WSL 3.0.5 y Docker Desktop 4.100.1 instalados; base, API y transporte Dart verificados localmente. ADB 37.0.3 instalado; falta prueba Redmi por USB; no hay sesión o aprobación de conductora, revisión de John o cierre de fase. Guía INTEGRACION_MOVIL.md y evidencias APP03_EVIDENCIA_INTEGRACION.json/APP03_APK_PROCEDENCIA.json. Word candidatos no publicados por falta de LibreOffice para render.

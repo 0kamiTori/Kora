@@ -55,8 +55,8 @@ abstract final class RegistrationMessages {
   static const age = 'Debes tener al menos 18 años para crear una cuenta';
   static const internal =
       'Hubo un error para registrate, intentalo nuevamente más tarde';
-  // UI wording; final editorial approval of this additional message remains pending.
-  static const name = 'Usa hasta 100 caracteres: letras, números y espacios';
+  static const name =
+      'Usa hasta 100 caracteres: letras (con tildes y ñ), números y espacios. No se permiten símbolos ni caracteres especiales.';
 }
 
 DateTime? parseBirthDate(String value) {

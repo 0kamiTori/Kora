@@ -2,6 +2,9 @@
 
 ## 0.15 — 2026-11-28 — CAM-2026-015
 
+- Aclarado el error de nombre de usuario: permite letras con tildes y ñ, números y espacios; prohíbe explícitamente símbolos y caracteres especiales. Sin cambios de validación, API o datos. Pendiente incorporar a una APK posterior y comprobar el texto en teléfono.
+- Pruebas físicas adicionales reportadas por Julian: bloqueo de celular repetido con otro correo, falta de consentimiento/nombre, menor de edad, contraseña sin categorías o demasiado corta y contactos inválidos. Mensajes de contraseña y contactos confirmados; el texto de nombre con símbolos motivó la aclaración anterior. Son reportes manuales, no automatización ni cierre de fase.
+
 - Correo repetido con celular distinto rechazado en Redmi; cuentas sin aumento y celular alternativo aún libre, verificados en base local.
 
 - Duplicado combinado de correo/celular rechazado en Redmi, sin aumento de cuentas verificado. Casos de unicidad individuales y recuperación física pendientes.
