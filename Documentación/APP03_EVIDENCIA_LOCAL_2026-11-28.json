@@ -42,7 +42,17 @@
   "android": {
     "connected_device_count": 0,
     "device_states": [],
-    "physical_apk_test": "pending"
+    "physical_apk_test": "pending",
+    "usb_followup": {
+      "date": "2026-11-28",
+      "authorized": true,
+      "usb_forward_tcp_8000": true,
+      "model_code": "25100RA69G",
+      "android": "16",
+      "installed_version": "0.3.0-integration",
+      "app_process_running": true,
+      "registration_on_phone": "pending_user_test"
+    }
   },
   "neon_used_for_this_check": false,
   "real_registration_enabled": false,

@@ -395,7 +395,7 @@
     "backend_local_passed": 57,
     "backend_postgres_skipped": 32,
     "local_prerequisites": "WSL 3.0.5, Docker Desktop 4.100.1 and adb installed; database/API local verified",
-    "physical_device_test": "pending USB authorization and APK test",
+    "physical_device_test": "USB authorized and APK launched; UI consent and registration pending",
     "real_registration_enabled": false,
     "reviewer": "John Ortiz",
     "review_status": "pending",

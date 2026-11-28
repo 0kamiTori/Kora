@@ -2,6 +2,8 @@
 
 ## 0.15 — 2026-11-28 — CAM-2026-015
 
+- Seguimiento USB: Redmi autorizado, puerto 8000 redirigido y APK 0.3.0 iniciada; registro desde la interfaz física pendiente.
+
 - Docker Desktop 4.100.1 instalado con éxito; WSL 3.0.5/VirtualMachinePlatform e hipervisor activos, motor Linux 29.9.3 verificado.
 - Corregida detección del auxiliar de credenciales tras instalación: PATH del proceso de integración incluye el directorio Docker, sin modificar PATH global.
 - Base/API de integración iniciadas en Windows y smoke Dart por HTTP real aprobado: cuenta ficticia, reintento sin duplicar y contacto ocupado rechazado. Datos únicamente en kora_test_mobile; sin utilizar Neon.
