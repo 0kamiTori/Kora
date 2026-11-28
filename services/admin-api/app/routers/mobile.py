@@ -1,6 +1,10 @@
 """Rutas provisionales para clientes móviles, bajo /api/v1/mobile.
 
-AVISO: NO implementan el contrato de registro v2 del repositorio
+DOBLE DE PRUEBA: solo se montan con APP_ENV=test (ver app/main.py). Fuera de las pruebas
+no existen: las cuentas reales las crea únicamente el registro v2 de services/api, en
+kora.accounts. Estas rutas escriben en public.accounts y no deben usarse para personas.
+
+NO implementan el contrato de registro v2 del repositorio
 (Documentación/Contratos/registration-v2.openapi.json, POST /api/v2/accounts) ni
 el diseño v1 de Documentación/Contratos/openapi.json. Existen para poder generar
 datos sintéticos y probar el portal de punta a punta. La app Flutter no debe
@@ -25,7 +29,7 @@ from pydantic import BaseModel, Field
 
 from .. import biometrics, monitoring, serializers
 from ..common import add_business_days, clean
-from ..config import PASSWORD_MIN_LENGTH, REASON_MIN_LENGTH, settings
+from ..config import PASSWORD_RULE, REASON_MIN_LENGTH, password_is_valid, settings
 from ..db import many, one, tx
 from ..errors import fail, parse_uuid
 from ..geo import polyline_length_m
@@ -160,12 +164,8 @@ def _email(value: str) -> str:
 
 
 def _password(value: str) -> str:
-    if len(value) < PASSWORD_MIN_LENGTH:
-        fail(
-            422,
-            "weak_password",
-            f"La contraseña debe tener al menos {PASSWORD_MIN_LENGTH} caracteres.",
-        )
+    if not password_is_valid(value):
+        fail(422, "weak_password", PASSWORD_RULE)
     return value
 
 
@@ -214,11 +214,12 @@ def _create_account(cur, role: str, body: PassengerRegistration, scopes: list[st
         (role, alias, _email(body.email), hash_password(_password(body.password))),
     )
     account_id = cur.fetchone()["id"]
-    cur.execute(
-        "INSERT INTO consent_records (account_id, policy_version, scopes) "
-        "VALUES (%s, %s, %s::consent_scope[])",
-        (account_id, body.policyVersion, scopes),
-    )
+    if scopes:
+        cur.execute(
+            "INSERT INTO consent_records (account_id, policy_version, scopes) "
+            "VALUES (%s, %s, %s::consent_scope[])",
+            (account_id, body.policyVersion, scopes),
+        )
     return account_id
 
 
@@ -312,7 +313,9 @@ def _change_status(cur, trip: dict[str, Any], new_status: str, actor: str) -> No
 
 @router.post("/auth/register/passenger", status_code=201)
 def register_passenger(body: PassengerRegistration) -> dict[str, Any]:
-    scopes = _scopes(body.consentScopes, {"location"})
+    # Crear la cuenta no exige ubicación ni biometría: el consentimiento aprobado de cuenta
+    # las excluye. Cada una se pide aparte, cuando la función que la necesita se use.
+    scopes = _scopes(body.consentScopes, set())
     try:
         with tx() as cur:
             account_id = _create_account(cur, "passenger", body, scopes, _alias("Pasajera"))
@@ -324,7 +327,7 @@ def register_passenger(body: PassengerRegistration) -> dict[str, Any]:
 @router.post("/auth/register/driver", status_code=201)
 def register_driver(body: DriverRegistration) -> dict[str, Any]:
     """Inscripción de conductora. Queda en `pending_review` para el portal."""
-    scopes = _scopes(body.consentScopes, {"location", "biometric"})
+    scopes = _scopes(body.consentScopes, set())
     if body.documentType not in DOCUMENT_TYPES:
         fail(422, "invalid_document_type", "Tipo de documento no válido.")
     document_number = clean(body.documentNumber).replace(".", "").replace(" ", "")

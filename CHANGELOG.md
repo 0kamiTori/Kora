@@ -5,8 +5,9 @@
 - Incorporado el portal administrativo de John en apps/admin-web (React, TypeScript y Vite) y su API en services/admin-api (FastAPI con SQL directo), separada de la API compartida de services/api para que ambas convivan. Fusiona codex/consentimiento-cuenta-neon.
 - Nueva pantalla Cuentas de la app en el portal y GET /api/v1/app-accounts: lectura de kora.accounts con permiso accounts:view. Administración ve todo con contacto enmascarado, verificación solo quienes quieren conducir, operación sin contacto, auditoría sin acceso. Script 003_cuentas_app.sql.
 - Base única propuesta por John: 0001 y 0002 de services/api aplicadas, vacías, en la base Neon que ya usa el portal (proyecto distinto del que aloja kora_dev). Sin cuentas ni versiones de consentimiento; registro cerrado (política false, POST 503). John informa que Julian ya apunta su configuración a esa base; no verificado desde este equipo. Ver P12.
-- services/admin-api no implementa los contratos de Documentación/Contratos; sus rutas /api/v1/mobile son provisionales y Flutter no debe usarlas. Diferencias en services/admin-api/README.md.
-- Pruebas locales: 9 de admin-api en PostgreSQL 18 desechable; portal con typecheck, lint y 23 unitarias. No se ejecutaron las pruebas de services/api, Flutter ni E2E del portal. Sin CI para portal ni admin-api. Word no actualizados; ninguna fase cerrada.
+- services/admin-api no implementa los contratos de Documentación/Contratos. Diferencias en services/admin-api/README.md.
+- Corregidas tres incompatibilidades señaladas por Julian antes de unir a main: las rutas /api/v1/mobile pasan a ser doble de prueba montado solo con APP_ENV=test, de modo que el registro v2 y kora.accounts son la única fuente de cuentas; contraseñas administrativas y del doble con la regla acordada de 12 caracteres y cuatro tipos; el doble deja de exigir consentimiento de ubicación y biometría al crear la cuenta.
+- Pruebas locales: 11 de admin-api en PostgreSQL 18 desechable; portal con typecheck, lint y 23 unitarias. No se ejecutaron las pruebas de services/api, Flutter ni E2E del portal. Sin CI para portal ni admin-api. Word no actualizados; ninguna fase cerrada.
 
 ## 0.16 — 2026-11-28 — CAM-2026-016
 

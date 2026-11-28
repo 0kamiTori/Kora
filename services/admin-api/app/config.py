@@ -33,6 +33,9 @@ class Settings:
         self.biometric_mode = (
             "simulated" if requested_mode == "simulated" and self.app_env == "test" else "pending"
         )
+        # Las rutas /api/v1/mobile son un doble de prueba para generar datos sintéticos.
+        # Las cuentas reales las crea únicamente el registro v2 de services/api (kora.accounts).
+        self.mobile_test_routes = self.app_env == "test"
         self.access_token_minutes = int(os.environ.get("ACCESS_TOKEN_MINUTES", "15"))
         self.admin_session_hours = int(os.environ.get("ADMIN_SESSION_HOURS", "12"))
         self.mobile_session_days = int(os.environ.get("MOBILE_SESSION_DAYS", "30"))
@@ -54,4 +57,20 @@ API_PREFIX = "/api/v1"
 # Mismos mínimos que valida el portal (src/shared/utils/validators.ts).
 JUSTIFICATION_MIN_LENGTH = 15
 REASON_MIN_LENGTH = 10
-PASSWORD_MIN_LENGTH = 8
+# Misma regla que el registro v2 de services/api (Documentación/CONTRATO_REGISTRO.md).
+PASSWORD_MIN_LENGTH = 12
+PASSWORD_RULE = (
+    f"La contraseña debe tener mínimo {PASSWORD_MIN_LENGTH} caracteres e incluir una mayúscula, "
+    "una minúscula, un número y un carácter especial"
+)
+
+
+def password_is_valid(value: str) -> bool:
+    """Mínimo 12 caracteres con mayúscula, minúscula, número y símbolo que no sea espacio."""
+    return (
+        len(value) >= PASSWORD_MIN_LENGTH
+        and any(c.isupper() for c in value)
+        and any(c.islower() for c in value)
+        and any(c.isdigit() for c in value)
+        and any(not c.isalnum() and not c.isspace() for c in value)
+    )

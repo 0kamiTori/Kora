@@ -67,7 +67,9 @@ install_error_handlers(app)
 
 app.include_router(admin.router, prefix=API_PREFIX, tags=["Portal de administración"])
 app.include_router(public.router, prefix=API_PREFIX, tags=["Público"])
-app.include_router(mobile.router, prefix=API_PREFIX, tags=["App móvil"])
+if settings.mobile_test_routes:
+    # Doble de prueba: genera datos sintéticos para probar el portal. No existe fuera de APP_ENV=test.
+    app.include_router(mobile.router, prefix=API_PREFIX, tags=["Doble de prueba móvil"])
 
 
 @app.get("/health", tags=["Estado"])

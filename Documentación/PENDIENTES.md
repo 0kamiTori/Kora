@@ -81,7 +81,7 @@ La carga del consentimiento y el alta válida desde el teléfono quedan comproba
 
 - Confirmar por escrito que la base del portal es la compartida de desarrollo y qué ocurre con kora_dev. Verificar desde el equipo de Julian migrate current en 0002. No es un entorno de piloto: sigue vigente separar entorno y secretos antes de personas reales.
 - Crear en esa base un rol de ejecución con permisos mínimos como en DB01; hoy ambas APIs usan el propietario.
-- Convergencia de services/admin-api hacia services/api o permanencia como servicio separado; estados de viaje y alerta, eventos e idempotencia siguen sin conciliar. Retirar /api/v1/mobile.
+- Convergencia de services/admin-api hacia services/api o permanencia como servicio separado; estados de viaje y alerta, eventos e idempotencia siguen sin conciliar. /api/v1/mobile ya solo existe en pruebas; retirarlo al implementar solicitud de conductora y viajes en services/api, enlazando drivers y trips con kora.accounts.
 - Identidad administrativa: el portal usa admin_users en public; kora.account_roles ya prevé el rol admin. Sustituir los cuatro usuarios sintéticos antes de cualquier despliegue.
 - Reparto de accounts:view por rol y resto de permisos del portal, sin respaldo del SRS.
 - CI para apps/admin-web y services/admin-api; el verificador local falla si existe apps/admin-web/node_modules porque recorre sus README. Actualizar Word.

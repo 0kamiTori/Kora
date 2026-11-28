@@ -12,7 +12,7 @@ cumplimiento. Diferencias conocidas, pendientes de revisión entre Julian y John
 
 | Tema | Contrato o documento | Esta API |
 | --- | --- | --- |
-| Registro | `POST /api/v2/accounts`, sin sesión, cuenta `passenger`, idempotencia, contraseña de 12+ caracteres ([contrato v2](../../Documentación/CONTRATO_REGISTRO.md)) | Lo implementa `services/api`, no este servicio. Aquí quedan rutas provisionales `/api/v1/mobile/auth/register/*` con otros campos, que emiten sesión |
+| Registro | `POST /api/v2/accounts`, sin sesión, cuenta `passenger`, idempotencia, contraseña de 12+ caracteres ([contrato v2](../../Documentación/CONTRATO_REGISTRO.md)) | Lo implementa `services/api`, no este servicio. Aquí solo queda un doble de prueba en `/api/v1/mobile`, activo únicamente con `APP_ENV=test` |
 | Rutas REST | [openapi.json](../../Documentación/Contratos/openapi.json) (diseño v1) | Rutas propias del portal, descritas en `apps/admin-web/docs/api-contract-requests.md` |
 | Estados de viaje | `requested → accepted → ready → in_progress → completed` ([sincronización](../../Documentación/SINCRONIZACION.md)) | `requested → accepted → driver_arriving → in_progress → completed / cancelled` |
 | Estados de alerta | `created → dispatched → delivered → acknowledged → resolved` | `open → acknowledged → resolved`, con entregas por canal aparte |
@@ -23,8 +23,24 @@ cumplimiento. Diferencias conocidas, pendientes de revisión entre Julian y John
 | Biometría | Trabajador aislado | No existe. La verificación queda `pending` y ninguna conductora puede aprobarse |
 | Notificaciones | Bandeja de salida y FCM | No existen. Las alertas solo llegan al portal por WebSocket |
 
-Las rutas `/api/v1/mobile` existen para generar datos sintéticos y probar el portal de
-punta a punta. **La app Flutter no debe integrarse contra ellas.**
+## Una sola fuente de cuentas
+
+Las cuentas de pasajeras y conductoras las crea **únicamente** el registro v2 de
+`services/api`, en `kora.accounts`. Este servicio no registra personas:
+
+- Las rutas `/api/v1/mobile` son un doble de prueba. Solo se montan con `APP_ENV=test`, para
+  generar datos sintéticos con los que probar el portal; fuera de las pruebas no existen.
+  Escriben en `public.accounts`, que por eso permanece vacía en cualquier base real.
+  **La app Flutter no debe integrarse contra ellas.**
+- Contraseñas (usuarios administrativos y doble de prueba): la misma regla del registro v2,
+  mínimo 12 caracteres con mayúscula, minúscula, número y carácter especial.
+- Crear una cuenta no exige consentir ubicación ni biometría, igual que el consentimiento de
+  cuenta aprobado. La referencia biométrica y el enlace compartido siguen pidiendo su propio
+  consentimiento en el momento de usarse.
+
+Los módulos de conductoras, viajes y alertas del portal leen tablas de `public` que hoy solo
+puede llenar ese doble de prueba. Mostrarán datos reales cuando esas historias se implementen
+en `services/api` y sus tablas se enlacen con `kora.accounts`.
 
 ## Puesta en marcha (Windows, PowerShell)
 
@@ -42,7 +58,7 @@ Copy-Item .env.example .env
 
 # 3. Crea las tablas (aplica db/*.sql) y cuatro usuarios administrativos de prueba
 .\.venv\Scripts\python.exe -m app.cli init-db
-.\.venv\Scripts\python.exe -m app.cli seed-pilot --password "una-clave-local"
+.\.venv\Scripts\python.exe -m app.cli seed-pilot --password "Una-clave-local-2026"
 
 # 4. Arranca el servidor
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000

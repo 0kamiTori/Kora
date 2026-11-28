@@ -12,7 +12,7 @@ import sys
 import psycopg
 from psycopg.rows import dict_row
 
-from .config import PASSWORD_MIN_LENGTH, settings
+from .config import PASSWORD_RULE, password_is_valid, settings
 from .security import hash_password
 
 ROLES = ("super_admin", "operator", "verifier", "auditor")
@@ -72,9 +72,11 @@ def _upsert_admin(conn, full_name: str, email: str, role: str, password: str) ->
 
 def create_admin(full_name: str, email: str, role: str, password: str | None) -> None:
     generated = password is None
-    password = password or secrets.token_urlsafe(12)
-    if len(password) < PASSWORD_MIN_LENGTH:
-        sys.exit(f"La contraseña debe tener al menos {PASSWORD_MIN_LENGTH} caracteres.")
+    # La generada cumple la regla: letras y números aleatorios más un prefijo con mayúscula,
+    # minúscula, número y símbolo.
+    password = password or f"Kr7-{secrets.token_urlsafe(12)}"
+    if not password_is_valid(password):
+        sys.exit(PASSWORD_RULE + ".")
     with _connect() as conn:
         _upsert_admin(conn, full_name, email, role, password)
     print(f"Usuario listo: {email} ({role})")
@@ -84,10 +86,11 @@ def create_admin(full_name: str, email: str, role: str, password: str | None) ->
 
 def seed_pilot(password: str | None = None) -> None:
     password = password or os.environ.get("PILOT_PASSWORD", "")
-    if len(password) < PASSWORD_MIN_LENGTH:
+    if not password_is_valid(password):
         sys.exit(
-            "Indica la contraseña de los usuarios de prueba con --password o PILOT_PASSWORD "
-            f"(mínimo {PASSWORD_MIN_LENGTH} caracteres)."
+            "Indica la contraseña de los usuarios de prueba con --password o PILOT_PASSWORD. "
+            + PASSWORD_RULE
+            + "."
         )
     with _connect() as conn:
         for full_name, email, role in PILOT_USERS:

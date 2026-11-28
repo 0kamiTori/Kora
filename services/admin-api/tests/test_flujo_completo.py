@@ -33,7 +33,7 @@ def register_driver(client: TestClient) -> tuple[dict, dict]:
     digits = str(uuid.uuid4().int)[:10]
     form = {
         "email": f"{unique('conductora')}@prueba.test",
-        "password": "Clave-segura-1",
+        "password": "Clave-segura-de-prueba-1",
         "policyVersion": "v1.0",
         "consentScopes": ["location", "biometric", "notifications"],
         "fullName": "Laura Méndez Rojas",
@@ -52,7 +52,7 @@ def register_passenger(client: TestClient) -> dict:
         f"{API}/mobile/auth/register/passenger",
         json={
             "email": f"{unique('pasajera')}@prueba.test",
-            "password": "Clave-segura-1",
+            "password": "Clave-segura-de-prueba-1",
             "policyVersion": "v1.0",
             "consentScopes": ["location", "trusted_contact_sharing"],
         },
@@ -213,9 +213,43 @@ def test_datos_duplicados_en_la_inscripcion(client: TestClient):
     form, _ = register_driver(client)
     repeated = client.post(f"{API}/mobile/auth/register/driver", json=form)
     assert repeated.status_code == 409 and repeated.json()["code"] == "email_taken"
-    no_consent = {**form, "email": f"{unique('otra')}@prueba.test", "consentScopes": ["location"]}
-    response = client.post(f"{API}/mobile/auth/register/driver", json=no_consent)
-    assert response.status_code == 422 and response.json()["code"] == "consent_required"
+
+
+def test_reglas_de_cuenta_iguales_al_registro_v2(client: TestClient):
+    base = {
+        "email": f"{unique('regla')}@prueba.test",
+        "policyVersion": "2026-11",
+        "consentScopes": [],
+    }
+    # Contraseña: 12 caracteres con mayúscula, minúscula, número y símbolo.
+    for weak in ("Corta-1", "sin-mayuscula-123", "SinSimbolo12345", "Sin-numero-aqui"):
+        response = client.post(
+            f"{API}/mobile/auth/register/passenger", json={**base, "password": weak}
+        )
+        assert response.status_code == 422 and response.json()["code"] == "weak_password", weak
+    # Crear la cuenta no exige consentir ubicación ni biometría.
+    created = client.post(
+        f"{API}/mobile/auth/register/passenger",
+        json={**base, "password": "Clave-segura-de-prueba-1"},
+    )
+    assert created.status_code == 201
+
+
+def test_rutas_moviles_solo_en_pruebas():
+    """Fuera de APP_ENV=test el doble móvil no se monta: no hay otra fuente de cuentas."""
+    import os
+
+    from app import config, main
+
+    assert config.settings.mobile_test_routes is True
+    os.environ["APP_ENV"] = "local"
+    try:
+        outside_tests = config.Settings()
+    finally:
+        os.environ["APP_ENV"] = "test"
+    assert outside_tests.mobile_test_routes is False
+    assert outside_tests.biometric_mode == "pending"
+    assert any("/mobile/" in route.path for route in main.app.routes)
 
 
 # -------------------------------------------------------- Viaje y monitoreo

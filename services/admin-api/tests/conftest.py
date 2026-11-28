@@ -15,7 +15,7 @@ import tempfile
 import pytest
 
 # Contraseña de los usuarios administrativos sintéticos; solo existe en la base de pruebas.
-TEST_ADMIN_PASSWORD = "Solo-para-pruebas-automatizadas"
+TEST_ADMIN_PASSWORD = "Solo-para-pruebas-automatizadas-1"
 
 _url = os.environ.get("TEST_DATABASE_URL", "")
 if _url:
