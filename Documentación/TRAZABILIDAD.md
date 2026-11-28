@@ -54,3 +54,39 @@ APP02 implementa pantallas y validación local de RF01/RF02, con nueve pruebas n
 ## Contrato RF01 en CAM 2026 010
 
 Registro y política cuentan con diseño v2 separado, preservando v1. Detalle en [CONTRATO_REGISTRO.md](CONTRATO_REGISTRO.md), migración y casos REG01–REG11 de integración aún pendientes. 49 ejemplos JSON Schema validados; no prueban edad del servidor, unicidad, transacciones, idempotencia o alertas reales. RF01 sigue sin implementar. Reporte general de APP02 correcto con tirones en [PRUEBA_APP02.md](PRUEBA_APP02.md); no cierra RNF05 ni rendimiento.
+
+## Evidencia acotada de API01
+
+API01 aporta infraestructura para RF01 y RNF08: salud, preparación, migración y tablas compartidas. Las pruebas PostgreSQL verificarán restricciones, concurrencia de contactos y protección de consentimiento/recibos; no validan todavía el flujo REG01–REG11 de alta. RF01, autenticación, incidentes administrativos y revisión siguen pendientes. Local sin DB: 13 aprobadas y 15 omitidas con motivo; CI real pendiente de registrar. Ningún RF o fase se cierra por inicializar esta base.
+
+## Evidencia PostgreSQL confirmada
+
+La [ejecución 46066007419](https://github.com/0kamiTori/Kora/actions/runs/46066007419) del commit 54dcb4fca50f98ead7bd8cda3ed90e5a823dba46 terminó correctamente. El job postgres aprobó sincronización del lock, análisis, formato y **28 pruebas sin omisiones**, incluidas las 15 de PostgreSQL/PostGIS real. La suite ejecutó el ciclo de migración y comprobación de deriva, salud preparada, concurrencia de contactos y protección de consentimiento/recibos. La [comprobación documental 46066007221](https://github.com/0kamiTori/Kora/actions/runs/46066007221) también aprobó.
+
+[Procedencia de la evidencia](API01_EVIDENCIA_CI.json). Esto verifica API01 sobre una base efímera de CI, no una conexión a Neon ni el alta funcional REG01–REG11. Las menciones anteriores a CI pendiente describen la preparación previa a este resultado. La revisión humana, consentimiento y Word siguen pendientes; no se cierra F2.
+
+## Alta de pruebas API02
+
+27/11/2026 · API02 · CAM-2026-013. Alta transaccional v2 implementada para pruebas sintéticas en PostgreSQL local kora_test_*, con validaciones, Argon2id, rol pasajera, consentimiento aprobado de prueba, contactos únicos y reintento HMAC/UUID. Respuesta 201 solo después de confirmar la transacción; clave en curso/conflictiva/vencida controlada y reproducción antes de política nueva. Sin cambio de esquema o datos Neon; aplicación y entornos no sintéticos mantienen registro cerrado. 51 pruebas locales aprobadas y 32 PostgreSQL previstas (31 omitidas en ejecución local anterior; un caso de bloqueo añadido después); CI pendiente. Incidentes saneados en bandeja local independiente de base, aviso real pendiente de canal. No hay sesiones, APK conectada, aprobación funcional o cierre de RF01/F2. Implementación asistida para Julian; revisión de John pendiente. Guía REGISTRO_BACKEND.md. Word candidatos locales pendientes de render; PERF01, consentimiento/contactos y entrega administrativa siguen pendientes.
+
+## Evidencia de API02 confirmada
+
+La [ejecución 46085546369](https://github.com/0kamiTori/Kora/actions/runs/46085546369), commit 3144c0cf42850ab6b0951cb87b734103e4d13398, aprobó sincronización del lock, Ruff y **83 pruebas sin omisiones**: 51 sin PostgreSQL y 32 de PostgreSQL/PostGIS. De estas últimas, 17 verifican el alta, incluyendo REG01–REG11 y los doce escenarios SYN. Foundation 46085546378 también aprobó. [Evidencia](API02_EVIDENCIA_CI.json).
+
+Comprobación posterior con la configuración local de Neon: seis tablas conservadas, cero cuentas, preparación 200, política cerrada y POST 503; no se escribieron datos de prueba. La evidencia funcional de alta corresponde al contenedor de CI, no a un registro habilitado en Neon o a una APK conectada. No hay envío administrativo real: la bandeja sigue pendiente de canal. Revisión de John, consentimiento/contactos y Word pendientes. Los Word CAM013 se prepararon localmente, pero el renderizador confirmó que falta LibreOffice; se conservan los vigentes sin publicar candidatos. No se cierra fase.
+
+## Integración móvil APP03
+
+27/11/2026 · APP03 · CAM-2026-014. Android 0.3.0+3 conecta política y alta v2 mediante Dio 5.11.1, con consentimiento explícito del servidor, errores saneados, doble pulsación controlada y envío incierto conservado solo en memoria para reintentar con igual clave. Cuenta creada únicamente tras 201 válido. Se conserva premium/color y no se concede sesión o aprobación de conductora. Configuración y preparador local separan kora_test_mobile de Neon y requieren los controles sintéticos de API02; sin cambios al contrato o esquema. Guía INTEGRACION_MOVIL.md. Pruebas locales: 33 Flutter aprobadas y dos capturas omitidas; backend 57 aprobadas y 32 PostgreSQL omitidas. CI de HTTP real, backend y APK pendiente. No hay prueba física nueva o cierre de fase. Implementación asistida para Julian; revisión de John pendiente. Word candidatos sujetos a render; PERF01, consentimiento real y entrega de incidentes siguen pendientes.
+
+## Evidencia confirmada y límite local de APP03
+
+La [compilación Android 46096349372](https://github.com/0kamiTori/Kora/actions/runs/46096349372) del cliente e8751da93874ca9fd29ec9a12bc433650eed1a7d aprobó análisis, 33 pruebas y APK debug, con dos capturas opcionales omitidas. Artefacto 15243721476 descargado y SHA256 del ZIP verificado contra GitHub; manifiesto compilado comprobado: dev.kora.kora_mobile.integration, versión 0.3.0-integration código 3, Köra pruebas, actividad correcta, Internet y HTTP global deshabilitado. Archivo en Descargas/Kora_Pruebas_0.3.0.
+
+La [integración HTTP 46097071717](https://github.com/0kamiTori/Kora/actions/runs/46097071717) y [backend 46097071773](https://github.com/0kamiTori/Kora/actions/runs/46097071773), código 0aee48be6890cdd5835b2e6a8b34adc845ce721c, aprobaron comunicación Dart/Dio con FastAPI y PostgreSQL real usando rol limitado y 89 pruebas sin omisiones. El alta confirmó, el reintento recuperó el mismo UUID y contactos duplicados fueron rechazados. El cliente Dart no cambia respecto de la APK citada; la corrección posterior afecta el trigger del servidor. Foundation 46097071723 aprobó.
+
+Neon se actualizó de forma no destructiva a 0002_consent_guard y pasó check sin deriva. Conserva cero cuentas y registro cerrado (política false, POST 503, salud preparada 200). Se verificaron función definidora con search_path fijo y EXECUTE concedido al rol existente, sin UPDATE del catálogo. No se insertaron políticas o cuentas ficticias en Neon. Los textos previos sobre revisión 0001 o migración pendiente son antecedentes de esta corrección.
+
+En Windows se instaló Platform Tools 37.0.3 y se verificó adb; no hay teléfono conectado. Docker 4.100.1 se descargó, comprobó SHA256 y pasó WinVerifyTrust (0), pero su instalación por usuario terminó con código 1 porque VirtualMachinePlatform está deshabilitada. WSL rechazó la instalación sin administrador y las elevaciones desde Codex no iniciaron el proceso. Se necesita ejecutar el preparador en una terminal administradora y reiniciar si Windows lo requiere; no se reinició el equipo. El entorno no está ejecutándose localmente y no hay prueba física nueva.
+
+Tres capturas de widgets con dobles sintéticos se revisaron visualmente; no son capturas del Redmi ni cuentas de participantes. La prueba física, revisión de John, consentimiento/contactos finales, canal administrativo y PERF01 siguen pendientes. No se cierra RF01/F2. Evidencias en APP03_EVIDENCIA_INTEGRACION.json y APP03_APK_PROCEDENCIA.json. Word CAM014 candidatos locales sin publicación hasta render e inspección.

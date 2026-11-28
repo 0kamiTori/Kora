@@ -1,5 +1,38 @@
 # Historial de cambios
 
+## 0.14 — 2026-11-27 — CAM-2026-014
+
+- APP03: formulario móvil conectado a política y alta v2, consentimiento recibido del servidor, respuesta confirmada, errores por campo y reintentos con igual clave/cuerpo en memoria.
+- Migración 0002_consent_guard corrige el trigger bajo rol limitado mediante SECURITY DEFINER con search_path fijo, EXECUTE público revocado y función sin escrituras de catálogo. Neon actualizado y verificado en 0002, sin cuentas o consentimiento sintéticos.
+- Corregidos conflicto de etiqueta debug del manifiesto y lectura de consentimiento que requería UPDATE por FOR SHARE; el catálogo conserva permisos de solo lectura y el trigger verifica aprobación. CI se repite.
+- Dio 5.11.1 fijado; protección de URL y ausencia de logs de formulario. Android 0.3.0+3 debug Köra pruebas con identificador separado y HTTP solo en loopback.
+- Configuración, Compose y preparador sintético local separados de Neon; credenciales de operador/ejecución distintas, consentimiento de prueba explícito y sin cuentas de arranque. Script Windows para iniciar/parar y conexión USB.
+- CI Android 46096349372 aprobó 33 pruebas y APK; HTTP real 46097071717 aprobó alta/reintento/duplicado con rol limitado; backend 46097071773 aprobó 89 sin omisiones. APK descargada, ZIP y manifiesto verificados; capturas de widgets revisadas.
+- Usuario autoriza instalación de Docker/WSL; elevación Windows requerida, sin reinicio automático. Documentación y Word candidatos preparados; revisión visual pendiente. Sin datos reales, sesión, aprobación, corrección de PERF01 o cierre de fase.
+
+## 0.13 — 2026-11-27 — CAM-2026-013
+
+- API02: registro transaccional v2 solo en pruebas sintéticas aisladas; validaciones, Argon2id, consentimiento, rol pasajera y contactos únicos.
+- Reintentos con HMAC, bloqueo transaccional, TTL y reproducción de éxito anterior a nueva política; sin migración nueva o cambios en Neon.
+- Errores de protocolo controlados, límite inicial por proceso y bandeja de incidentes fuera de base sin secretos. Canal de entrega administrativa pendiente.
+- CI 46085546369 aprobó las 83 pruebas sin omisiones: 51 sin PostgreSQL y 32 de PostgreSQL, con REG01–REG11 y doce escenarios sintéticos. Foundation 46085546378 también aprobó. Neon conserva cero cuentas y registro cerrado.
+- Estado, decisiones y guía actualizados; Word candidatos locales pendientes de render. Sin APK nueva, sesiones, datos reales o cierre de fase.
+
+## 0.12 — 2026-11-27 — CAM-2026-012
+
+- DB01: kora_dev creada en Neon, migración 0001_api_base y seis tablas vacías con PostGIS; neondb sin cambios de tablas.
+- Rol de ejecución nuevo y conexiones de aplicación/migración separadas en .env ignorado; TLS cliente y permisos comprobados. Seguimiento: usuario informa rotación de propietario; conexión directa actual y ejecución separada verificadas. Revocación de credencial anterior no probada.
+- Migración actual y sin deriva; salud preparada 200 y registro cerrado 503 en comprobaciones HTTP locales con Neon real. PostgreSQL 18.7/PostGIS 3.6.4 observados; no equivale a repetir las 28 pruebas de CI PostgreSQL 16.
+- Guía, evidencia, decisiones, estado y plan actualizados. Word candidatos locales pendientes de render; sin cambios de APK, contratos o despliegue ni cierre de fase.
+
+## 0.11 — 2026-11-27 — CAM-2026-011
+
+- API01: base FastAPI con salud, preparación PostgreSQL/PostGIS y política/puerta de registro cerradas; sin alta o sesiones simuladas.
+- Seis tablas compartidas en esquema kora y migración Alembic; unicidad de contactos, integridad y protección de versiones y recibos. Sin datos de arranque o aprobación sintética en aplicación.
+- Python 3.12.16 y dependencias fijadas con uv.lock; entorno aislado y conexiones de servicio/migración sin secretos en Git.
+- 13 pruebas locales aprobadas, 15 PostgreSQL omitidas por falta de servidor local. CI 46066007419 aprobó las 28 sin omisiones sobre PostGIS real, incluyendo ciclo de migración y restricciones. Compose desechable e imagen con digest fijado.
+- Documentación, decisiones y estado actualizados; Word candidatos locales por fallo de render conocido. Sin cambios móviles, despliegue, conexión Neon o cierre de fase.
+
 ## 0.10 — 2026-11-26 — CAM-2026-010
 
 - Preparado contrato v2 de política y registro con campos obligatorios, consentimiento explícito, roles seguros, errores, reintentos e idempotencia; v1 conservado con plan de migración.

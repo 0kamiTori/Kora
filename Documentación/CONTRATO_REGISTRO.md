@@ -80,7 +80,7 @@ También se preparan [12 escenarios sintéticos](DATOS_PRUEBA_REGISTRO.md) con d
 
 Ejecutar python scripts/validate_registration_contract.py después de instalar scripts/requirements-contracts.txt en un entorno de herramientas. Valida esquemas JSON Schema 2020-12, referencias internas, ejemplos y resguardos del contrato, no todo OpenAPI ni un backend. Foundation conserva su comprobación previa y CI añade este control independiente. No son dependencias de FastAPI.
 
-La siguiente historia será la base API y persistencia de registro con migraciones y pruebas reales: éxito, consentimiento ausente/cambiado, edad, duplicados simultáneos, reintento, privilegios y caída de base con incidente. Julian y John deben asignar implementador y revisor de esa historia antes de código compartido. No crear otra base de cuentas en Android o web.
+API01 ya aporta la base y migración; la siguiente historia será el alta transaccional con éxito, consentimiento ausente/cambiado, edad, duplicados simultáneos, reintento, privilegios y caída de base con incidente. Julian y John deben asignar implementador y revisor de esa historia antes de código compartido. No reinicializar FastAPI ni crear otra base de cuentas en Android o web.
 
 | Caso de integración pendiente | Resultado exigido |
 |---|---|
@@ -101,3 +101,17 @@ Estos casos no se ejecutan en el verificador de esquemas ni se marcan aprobados 
 Fuentes técnicas: [OpenAPI 3.1.1](https://spec.openapis.org/oas/v3.1.1.html) y [jsonschema 4.26.0](https://pypi.org/project/jsonschema/). Son referencias del formato y herramientas, no evidencia de implementación.
 
 Comprobación remota: [Foundation checks 45941147338](https://github.com/0kamiTori/Kora/actions/runs/45941147338), commit ba5c7bd984fe9cf6e702b58d125a3dee9b91b440, terminó correctamente con la verificación inicial, 49 fixtures, forma de 12 escenarios sintéticos y sintaxis YAML. No ejecutó registro o base de datos.
+
+## Implementación parcial API01
+
+API01 implementa GET /api/v2/registration-policy en modo cerrado y una puerta POST /api/v2/accounts que siempre responde 503 REGISTRATION_DISABLED sin interpretar credenciales ni escribir datos. No implementa todavía validación y alta REG01–REG11. Su OpenAPI automático muestra solo lo disponible; no reemplaza el contrato objetivo. Se inicializan tablas y migraciones como preparación, descritas en [BASE_API.md](BASE_API.md). No hay cambios incompatibles en los cuerpos del contrato v2 ni cambios al v1.
+
+## Alta de pruebas API02
+
+27/11/2026 · API02 · CAM-2026-013. Alta transaccional v2 implementada para pruebas sintéticas en PostgreSQL local kora_test_*, con validaciones, Argon2id, rol pasajera, consentimiento aprobado de prueba, contactos únicos y reintento HMAC/UUID. Respuesta 201 solo después de confirmar la transacción; clave en curso/conflictiva/vencida controlada y reproducción antes de política nueva. Sin cambio de esquema o datos Neon; aplicación y entornos no sintéticos mantienen registro cerrado. 51 pruebas locales aprobadas y 32 PostgreSQL previstas (31 omitidas en ejecución local anterior; un caso de bloqueo añadido después); CI pendiente. Incidentes saneados en bandeja local independiente de base, aviso real pendiente de canal. No hay sesiones, APK conectada, aprobación funcional o cierre de RF01/F2. Implementación asistida para Julian; revisión de John pendiente. Guía REGISTRO_BACKEND.md. Word candidatos locales pendientes de render; PERF01, consentimiento/contactos y entrega administrativa siguen pendientes.
+
+## Evidencia de API02 confirmada
+
+La [ejecución 46085546369](https://github.com/0kamiTori/Kora/actions/runs/46085546369), commit 3144c0cf42850ab6b0951cb87b734103e4d13398, aprobó sincronización del lock, Ruff y **83 pruebas sin omisiones**: 51 sin PostgreSQL y 32 de PostgreSQL/PostGIS. De estas últimas, 17 verifican el alta, incluyendo REG01–REG11 y los doce escenarios SYN. Foundation 46085546378 también aprobó. [Evidencia](API02_EVIDENCIA_CI.json).
+
+Comprobación posterior con la configuración local de Neon: seis tablas conservadas, cero cuentas, preparación 200, política cerrada y POST 503; no se escribieron datos de prueba. La evidencia funcional de alta corresponde al contenedor de CI, no a un registro habilitado en Neon o a una APK conectada. No hay envío administrativo real: la bandeja sigue pendiente de canal. Revisión de John, consentimiento/contactos y Word pendientes. Los Word CAM013 se prepararon localmente, pero el renderizador confirmó que falta LibreOffice; se conservan los vigentes sin publicar candidatos. No se cierra fase.
