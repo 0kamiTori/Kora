@@ -3,6 +3,8 @@
 
 ## Aclaración del mensaje de nombre y pruebas manuales
 
+Entrega posterior preparada: Android 46176695557 e integración HTTP 46176695521 aprobaron el commit 28b1ba6cfd7f56bc531a1f25f5c9c26c9d84b5a2. Se reemplazaron APK/ZIP y procedencia en Descargas/Kora_Pruebas_0.3.0, preservando la entrega previa en Anterior_e8751da. SHA256 del ZIP verificado contra GitHub y manifiesto compilado comprobado; APK SHA256 1ea715a928f70318a1e70fd6cac361333c2f030397b6a12631341d06a8ecaa8c. Conserva versión 0.3.0-integration código 3, pero su certificado debug es distinto al previo, según bloques de firma APK v2. Guía local indica desinstalar solo Köra pruebas antes de instalar (se pierden preferencias y envío en memoria, no cuentas del servidor). No se desinstaló ni instaló desde Codex. La corrección aún requiere prueba física, no pendiente de compilación.
+
 Verificación local del ajuste: flutter test completo aprobó 34 pruebas, con dos capturas opcionales omitidas; flutter analyze sin incidencias, formato Dart correcto y git diff --check sin incidencias.
 
 Seguimiento: Julian informa que el error de nombre persiste incluso tras corregir y volver a pulsar con consentimiento desmarcado. La prueba automatizada reproduce la persistencia al editar, antes de reenviar. Se activa revalidación tras interacción únicamente después del primer intento; una prueba comprueba que María@Prueba falla, María Ñúñez 2 elimina el error al editar y al reenviar, y el consentimiento sigue siendo obligatorio. No se atribuye reproducción automatizada del caso de persistencia tras reenviar en la APK antigua ni prueba física de la corrección. Incorporación a APK y repetición en Redmi pendientes.
