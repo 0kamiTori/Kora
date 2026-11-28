@@ -2,15 +2,15 @@
 
 28/11/2026 · CAM-2026-016. Preparación documental solicitada por Julian. No habilita cuentas reales, no modifica Neon, no cambia v2 ni los permisos del catálogo.
 
-## Qué está preparado y qué falta
+## Contenido aprobado y pendientes para publicar
 
 La autorización de cuenta está en CONSENTIMIENTO_CUENTA_BORRADOR.md y su política completa en POLITICA_TRATAMIENTO_DATOS.md. La API ya tiene versiones de consentimiento, huella y constancia de aceptación. APP03 muestra el texto del servidor y no incorpora una política ficticia para aprobar personas reales.
 
-Julian autorizó correo y teléfono para publicación, aceptó los plazos y eligió piloto cerrado por invitación. Confirmó domicilio en Bucaramanga, Santander, Colombia; el correo autorizado sirve como dirección electrónica. Los datos de identificación y contacto están completos. Para publicar faltan además proveedor/país de API y respaldos, condiciones aplicables de Neon, canal de derechos probado y ejecución de conservación/eliminación. No inferir contactos de commits ni aprobación académica. La preparación Word queda sujeta a render e inspección visual; no afirmar actualización de los Word publicados.
+Julian autorizó correo y teléfono para publicación, aceptó los plazos y eligió piloto cerrado por invitación. Confirmó domicilio en Bucaramanga, Santander, Colombia; el correo autorizado sirve como dirección electrónica. Los datos de identificación y contacto están completos. Julian aprobó expresamente el contenido de ambos documentos el 28/11/2026, sujeto a completar pendientes técnicos antes de datos reales; evidencia en CONSENTIMIENTO_APROBACION.json. Para publicar faltan además proveedor/país de API y respaldos, condiciones aplicables de Neon, canal de derechos probado y ejecución de conservación/eliminación. No inferir contactos de commits ni aprobación académica. La preparación Word queda sujeta a render e inspección visual; no afirmar actualización de los Word publicados.
 
 ## Ruta técnica para una historia posterior
 
-1. Finalizar política y aviso sin campos pendientes, fijar contacto operativo y aprobar texto exacto y alcance. Publicar política en dirección estable accesible desde Android y web. Preparar Word de revisión con la misma redacción y registro de cambios.
+1. Conservar la aprobación de contenido registrada; completar información operativa y de proveedores sin alterar silenciosamente el alcance aprobado. Revisar cualquier cambio material del texto. Publicar política en dirección estable accesible desde Android y web. Preparar Word de revisión con la misma redacción y registro de cambios.
 2. Seleccionar y separar entorno remoto de piloto, sus secretos y proveedores; no reutilizar kora_dev como si ya fuese producción. Registrar región, tratamiento internacional, retención de backups y condiciones del proveedor. No trasladar las cuentas sintéticas al piloto.
 3. Diseñar una historia explícita de alta remota: hoy REGISTRATION_MODE solo acepta disabled o synthetic_test, y este último exige PostgreSQL local y correos .invalid. Añadir una política real aprobada a Neon no habilita el alta. No quitar estas guardas para forzar la conexión.
 4. Implementar y probar una activación deliberada de piloto, con autorización de entorno, controles de abuso, despliegue HTTPS, acceso administrativo mínimo y atención de incidentes. Revisar cómo validar invitaciones si se escoge piloto cerrado. No inventar variables de activación todavía inexistentes.
@@ -26,7 +26,7 @@ Julian autorizó correo y teléfono para publicación, aceptó los plazos y elig
 - Conservación elegida y procedimientos asignados; no se confunde idempotencia de 24 h con borrado automático.
 - Proveedores, países y condiciones de tratamiento documentados; no afirmar cumplimiento colombiano por un certificado o DPA genérico.
 - Texto íntegro y versión visibles, casilla desmarcada y aceptación persistida con fecha; historial conservado.
-- Evidencia de publicación y revisión registrada. Sin ello el estado sigue pendiente y no se presenta como consentimiento definitivo.
+- Aprobación del contenido registrada por Julian. La publicación y el cumplimiento operativo siguen pendientes; no se confunde esa aprobación con autorización de participantes ni activación remota.
 
 ## Evidencia de prueba física de cambio de consentimiento
 

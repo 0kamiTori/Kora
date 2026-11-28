@@ -1,6 +1,6 @@
 # Política de tratamiento de datos de cuenta de Köra
 
-28/11/2026 · CAM-2026-016 · Candidato v1 para revisar; datos del responsable completos. **No vigente ni aprobado para datos reales.** Vigencia: pendiente de publicación. Esta política acompaña la autorización de CONSENTIMIENTO_CUENTA_BORRADOR.md; no sustituye la implementación de sus procedimientos.
+28/11/2026 · CAM-2026-016 · **Contenido v1 aprobado por Julian el 28/11/2026 para el piloto académico cerrado, condicionado a completar pendientes técnicos antes de datos reales. No vigente ni habilitado para participantes.** Evidencia y revisión de origen en CONSENTIMIENTO_APROBACION.json. Vigencia: pendiente de publicación. Esta política acompaña la autorización de CONSENTIMIENTO_CUENTA_BORRADOR.md; no sustituye la implementación de sus procedimientos.
 
 ## Responsable y atención
 

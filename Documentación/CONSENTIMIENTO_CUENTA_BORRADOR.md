@@ -1,14 +1,14 @@
-# Borrador de consentimiento para crear una cuenta en Köra
+# Consentimiento para crear una cuenta en Köra
 
-Actualizado 28/11/2026 · CAM-2026-016 · Versión candidata draft-account-consent-v1. Texto de cuenta para piloto académico cerrado; no vigente ni instalado en Neon. Datos de identificación y contacto del responsable completos. Preparación operativa y publicación pendientes, según el apartado final. La política completa se encuentra en POLITICA_TRATAMIENTO_DATOS.md.
+Actualizado 28/11/2026 · CAM-2026-016 · Contenido de draft-account-consent-v1 aprobado expresamente por Julian el 28/11/2026 para piloto académico cerrado, sujeto a completar los pendientes técnicos antes de datos reales. No vigente ni instalado en Neon. Evidencia y revisión de origen en CONSENTIMIENTO_APROBACION.json. Se conserva el nombre de archivo por compatibilidad. Datos de identificación y contacto del responsable completos. Preparación operativa y publicación pendientes, según el apartado final. La política completa se encuentra en POLITICA_TRATAMIENTO_DATOS.md.
 
-## Responsable y alcance propuestos
+## Responsable y alcance
 
 Responsable declarado por el usuario: **Julian Hernando Perez Villamizar**. Debe confirmarse el alcance institucional de esa responsabilidad antes de captar datos reales. No se atribuye aprobación del director o de la institución, ni se designa automáticamente a John como responsable o encargado.
 
 Correo y dirección electrónica de contacto autorizados para publicación: **julianhernandoperezv@gmail.com**. Teléfono: **+57 3212632815**. Domicilio: **Bucaramanga, Santander, Colombia**, confirmado por Julian. Julian atiende consultas y reclamos de datos por ese correo; asunto recomendado «Datos personales Köra». Debe comprobarse recepción y seguimiento antes de participantes. No se enviarán mensajes de prueba a terceros automáticamente.
 
-## Texto propuesto para lectura antes del registro
+## Texto aprobado para lectura antes del registro
 
 Köra es un proyecto académico de una aplicación de movilidad para mujeres. Participaré en un piloto cerrado por invitación, dirigido a personas de 18 años cumplidos o más en Colombia. Esta autorización cubre el registro de cuenta y no implica que se ofrezca un servicio operativo de viajes.
 
@@ -26,18 +26,18 @@ Puedo conocer, actualizar y rectificar mis datos; solicitar prueba de mi autoriz
 
 La aceptación será expresa mediante una casilla inicialmente desmarcada. Si no autorizo el tratamiento necesario para crear la cuenta, esta no se creará. La negativa no deberá producir capturas biométricas ni otra recolección adicional. La aplicación está dirigida a personas de 18 años cumplidos o más.
 
-## Casilla propuesta
+## Casilla aprobada
 
 “He leído la información sobre el tratamiento de mis datos y autorizo su uso para crear y administrar mi cuenta en Köra, según la versión indicada.”
 
 La casilla no se marca automáticamente y debe permitir consultar el texto completo. Mantener el mensaje acordado cuando falte aceptación: **!OJO! Confirma tu consentimiento para crear la cuenta**. Un cambio de versión requiere mostrar el texto nuevo y obtener la aceptación correspondiente para un registro nuevo; no reescribir autorizaciones anteriores.
 
-## Antes de aprobar y habilitar
+## Antes de publicar y habilitar
 
-Actualización 28/11/2026 · CAM-2026-016: la política completa candidata está en [POLITICA_TRATAMIENTO_DATOS.md](POLITICA_TRATAMIENTO_DATOS.md) y la preparación remota en [CONSENTIMIENTO_NEON_PREPARACION.md](CONSENTIMIENTO_NEON_PREPARACION.md). Julian autorizó publicar correo y teléfono, aceptó los plazos de conservación y confirmó piloto académico cerrado. Julian confirmó domicilio en Bucaramanga, Santander, Colombia. Falta completar la preparación operativa y revisar el texto final antes de publicarlo. La política de prueba no se convierte en consentimiento real ni se importa a Neon.
+Actualización 28/11/2026 · CAM-2026-016: la política completa candidata está en [POLITICA_TRATAMIENTO_DATOS.md](POLITICA_TRATAMIENTO_DATOS.md) y la preparación remota en [CONSENTIMIENTO_NEON_PREPARACION.md](CONSENTIMIENTO_NEON_PREPARACION.md). Julian autorizó publicar correo y teléfono, aceptó los plazos de conservación y confirmó piloto académico cerrado. Julian confirmó domicilio en Bucaramanga, Santander, Colombia. Julian aprobó expresamente el contenido; falta completar la preparación operativa y la información de proveedores antes de publicarlo. Cualquier cambio material posterior requiere revisión de la nueva redacción. La política de prueba no se convierte en consentimiento real ni se importa a Neon.
 
 Poner en operación el procedimiento de derechos; implementar los plazos acordados y definir la limpieza de recibos técnicos; documentar proveedores, regiones y condiciones del alojamiento, incluidos los que se seleccionen para API y Neon; revisar accesos del equipo y el alcance institucional. Precisar la política de atención y sus tiempos aplicables. No se inventan plazos o compromisos operativos en este borrador.
 
-La revisión debe confirmar que el texto coincide con lo que el sistema realmente hace. Hasta entonces, la política del servicio mantendrá registration_enabled=false y consent=null para personas reales. Los ejemplos habilitados con versión test-account-consent-v1 solo se usarán en pruebas aisladas; no son una aprobación de este borrador.
+La revisión debe confirmar que el texto coincide con lo que el sistema realmente hace. Hasta entonces, la política del servicio mantendrá registration_enabled=false y consent=null para personas reales. Los ejemplos habilitados con versión test-account-consent-v1 solo se usarán en pruebas aisladas; no son autorización para usar el consentimiento de prueba con participantes.
 
 Referencia para revisión: [Ley 1581 de 2012, artículos 8, 9, 12 y 14 a 17](https://cancilleria.gov.co/normograma/compilacion/docs/ley_1581_2012.htm). Se consultan para derechos, información y prueba de autorización, sin afirmar que el borrador cubra todas las obligaciones del proyecto.

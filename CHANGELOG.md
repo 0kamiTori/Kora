@@ -2,6 +2,8 @@
 
 ## 0.16 — 2026-11-28 — CAM-2026-016
 
+- Julian aprobó expresamente el contenido del consentimiento y la política para el piloto cerrado, sujeto a completar pendientes técnicos antes de datos reales. Evidencia con declaración, revisión de origen y hashes en CONSENTIMIENTO_APROBACION.json; actualizado el estado documental sin habilitar registro remoto ni modificar Neon.
+
 - Completado el domicilio del responsable en consentimiento y política: Bucaramanga, Santander, Colombia. Identificación/contacto completos; preparación operativa, revisión y publicación pendientes, sin habilitar datos reales o modificar Neon.
 
 - Política candidata de datos de cuenta y ruta de preparación para Neon: responsable, finalidades, derechos, atención, conservación propuesta y proveedores. Julian autorizó publicar correo/teléfono, aceptó plazos y confirmó piloto cerrado. Domicilio confirmado en Bucaramanga, Santander, Colombia; preparación operativa pendiente; no se declara vigente el texto.
