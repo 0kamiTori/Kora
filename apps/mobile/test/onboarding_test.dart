@@ -163,6 +163,34 @@ void main() {
   );
 
   testWidgets(
+    'correcting a rejected name clears its error while consent stays required',
+    (tester) async {
+      await launch(tester, const RegistrationPage());
+      final name = find.byKey(const Key('register-name'));
+      await reveal(tester, name);
+      await tester.enterText(name, 'María@Prueba');
+      await tester.pumpAndSettle();
+      expect(find.text(RegistrationMessages.name), findsNothing);
+      await reveal(tester, find.byKey(const Key('register-submit')));
+      await tester.tap(find.byKey(const Key('register-submit')));
+      await tester.pumpAndSettle();
+      expect(find.text(RegistrationMessages.name), findsOneWidget);
+
+      await reveal(tester, name);
+      await tester.enterText(name, 'María Ñúñez 2');
+      await tester.pumpAndSettle();
+      expect(find.text(RegistrationMessages.name), findsNothing);
+      await reveal(tester, find.byKey(const Key('register-submit')));
+      await tester.tap(find.byKey(const Key('register-submit')));
+      await tester.pumpAndSettle();
+      expect(find.text(RegistrationMessages.name), findsNothing);
+      expect(find.text(RegistrationMessages.consent), findsOneWidget);
+      expect(find.text('Cuenta creada'), findsNothing);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
     'valid form does not falsely create an account or approve driver',
     (tester) async {
       await launch(tester, const RegistrationPage());

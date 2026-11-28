@@ -15,9 +15,20 @@ function Invoke-Checked {
 
 function Find-Docker {
     $command = Get-Command docker -ErrorAction SilentlyContinue
-    if ($command) { return $command.Source }
-    foreach ($candidate in @((Join-Path $env:LOCALAPPDATA 'Programs/DockerDesktop/resources/bin/docker.exe'),'C:/Program Files/Docker/Docker/resources/bin/docker.exe')) {
-        if (Test-Path -LiteralPath $candidate) { return $candidate }
+    $candidates = @()
+    if ($command) { $candidates += $command.Source }
+    $candidates += @((Join-Path $env:LOCALAPPDATA 'Programs/DockerDesktop/resources/bin/docker.exe'),'C:/Program Files/Docker/Docker/resources/bin/docker.exe')
+    foreach ($candidate in $candidates) {
+        if (Test-Path -LiteralPath $candidate) {
+            # A session opened before installation has a stale PATH. Docker
+            # also resolves its credential helper from PATH, even when the
+            # main executable was located explicitly. Change this process only.
+            $directory = Split-Path -Parent $candidate
+            if (($env:PATH -split ';') -notcontains $directory) {
+                $env:PATH = $directory + [IO.Path]::PathSeparator + $env:PATH
+            }
+            return $candidate
+        }
     }
     throw 'Install Docker Desktop with WSL 2, restart if requested and open Docker Desktop. Neon was not changed.'
 }

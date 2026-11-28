@@ -1,4 +1,8 @@
 # Decisiones vigentes
+
+## Consentimiento de cuenta CAM 2026 016
+
+DEC65 · Julian solicita dejar preparado el consentimiento para un futuro registro con Neon. Se prepara política de datos de cuenta y ruta de publicación, conservando su responsabilidad declarada y excluyendo biometría/documentos/viajes. Julian autorizó publicar julianhernandoperezv@gmail.com y +57 3212632815, aceptó los plazos propuestos y confirmó piloto académico cerrado. Domicilio confirmado en Bucaramanga, Santander, Colombia; identificación/contacto completos y puesta en operación pendiente; Julian aprobó posteriormente y de forma expresa el contenido de consentimiento y política, condicionado a completar pendientes técnicos antes de datos reales; evidencia en CONSENTIMIENTO_APROBACION.json. No se atribuye aprobación institucional ni autorización de participantes. API y Neon mantienen sus guardas actuales. La activación remota requiere historia posterior, no una excepción al modo sintético. Fuentes y criterios en POLITICA_TRATAMIENTO_DATOS.md y CONSENTIMIENTO_NEON_PREPARACION.md. Fechas y presupuesto sin cambios.
 24/11/2026 · CAM-2026-005. Los registros DEC01 a DEC18 anteriores se conservan íntegros en Historial/2026-11-18/docs/DECISIONES.md. Las decisiones siguientes prevalecen sobre fechas, capacidad, alcance de primera entrega y presupuestos alternativos de esos registros.
 
 | ID | Decisión | Estado |

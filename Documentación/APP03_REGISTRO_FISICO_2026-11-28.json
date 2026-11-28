@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-28",
+  "environment": "local synthetic integration",
+  "user_report": "Cuenta creada shown on Redmi",
+  "match_basis": "suggested synthetic phone and passenger intention",
+  "matching_accounts": 1,
+  "checks": [
+    {
+      "argon2id_hash": true,
+      "roles": [
+        "passenger"
+      ],
+      "consent_receipts": 1,
+      "idempotency_receipts": 1,
+      "normalized_phone_matches": true,
+      "onboarding_intent": "passenger"
+    }
+  ],
+  "method": "User phone report and read-only database verification; not an automated Android UI test",
+  "remaining_physical_cases": [
+    "consent version change"
+  ],
+  "phase_closed": false,
+  "duplicate_contact_physical": {
+    "user_report": "Este correo o número no está disponible",
+    "input": "same original email and phone",
+    "accounts_before": 2,
+    "accounts_after": 2,
+    "matching_original_phone_accounts": 1,
+    "result": "rejected_without_account_count_increase",
+    "scope": "combined contact duplicate; individual email and phone cases still pending"
+  },
+  "duplicate_email_isolated_physical": {
+    "user_report": "duplicate contact message displayed",
+    "input": "original registered email and different valid unregistered phone",
+    "accounts_before": 2,
+    "accounts_after": 2,
+    "alternate_phone_accounts_after": 0,
+    "result": "rejected_without_account_count_increase",
+    "method": "user report plus read-only persistence check"
+  },
+  "response_lost_and_retry_physical": {
+    "date": "2026-11-28",
+    "method": "User reports from physical Android UI, loopback synthetic response-loss harness and read-only local persistence query; not automated Android UI",
+    "first_response": 201,
+    "first_response_dropped_before_phone": true,
+    "user_report": "Pending warning and retry button shown, then Cuenta creada after retry",
+    "retry_response": 201,
+    "same_key_and_body": true,
+    "same_response_including_account": true,
+    "accounts_before": 2,
+    "accounts_after": 3,
+    "matching_accounts": 1,
+    "credentials": 1,
+    "consent_receipts": 1,
+    "idempotency_receipts": 1,
+    "roles": [
+      "passenger"
+    ],
+    "ordinary_usb_route_restored": true,
+    "neon_used": false,
+    "phase_closed": false,
+    "fields_locked_user_confirmed": true
+  },
+  "updated_apk_manual_reports": {
+    "source_commit": "28b1ba6cfd7f56bc531a1f25f5c9c26c9d84b5a2",
+    "method": "User reports, no automated physical UI or per-case persistence query",
+    "passed": [
+      "Corrected accented name clears error without resubmission",
+      "Future and impossible birth dates rejected with date message",
+      "Age boundary: 29/11/2008 rejected and 28/11/2008 accepted on 28/11/2026",
+      "101-character name rejected; 100 accepted",
+      "Whitespace-only name treated as missing",
+      "12-character password with all four categories accepted",
+      "Missing digit, uppercase, lowercase and symbol rejected separately",
+      "Password, email, phone and country-code errors clear after correction",
+      "Consent error clears on acceptance without creating account",
+      "Connection fails before policy preflight: fields editable, no pending submission"
+    ],
+    "duplicate_phone_with_other_email": "Previously reported rejected by user; no separate query at that time"
+  }
+}

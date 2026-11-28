@@ -1,4 +1,6 @@
 # Decisiones pendientes y recomendaciones
+
+28/11/2026 · CAM-2026-016. Julian confirmó domicilio en Bucaramanga, Santander, Colombia. Identificación/contacto del responsable completos, correo y teléfono autorizados para publicación, conservación propuesta aceptada y piloto académico cerrado confirmado; no volver a preguntarlos. Contenido de consentimiento y política aprobado expresamente por Julian, sujeto a completar pendientes técnicos antes de datos reales; no volver a solicitar la misma aprobación salvo cambios materiales. Evidencia en CONSENTIMIENTO_APROBACION.json y ruta técnica en CONSENTIMIENTO_NEON_PREPARACION.md. Falta además confirmar proveedores/países, condiciones del tratamiento internacional, atención de derechos, borrado y copias. No se ha habilitado registro remoto ni publicado consentimiento definitivo. Ver el estado vigente de APP03 en ESTADO.md; los pendientes históricos siguientes no sustituyen las evidencias posteriores.
 24/11/2026. Los responsables de coordinación son Julian y John; donde se requiere director, institución o responsable de datos, se debe obtener su revisión real.
 
 | ID | Decisión | Recomendación y evidencia | Momento límite |
@@ -58,3 +60,17 @@ La implementación del alta y los casos REG01–REG11 ya existen para pruebas si
 Cliente HTTP v2, controlador de registro y preparador local ya implementados. Falta verificar workflows de HTTP real/Android, completar Docker Desktop/WSL en este Windows y autorizar el Redmi por USB para la prueba física. No sustituir base local por Neon para evitar esos requisitos. La variante debug Köra pruebas usa applicationId dev.kora.kora_mobile.integration y puede coexistir con la anterior. Confirmación de registro no equivale a sesión. Seguimiento y pasos en INTEGRACION_MOVIL.md.
 
 APP03 verificado: CI HTTP real, Android y 89 pruebas backend aprobados; Neon migrado a 0002 y cerrado. Ya no falta implementar o verificar esos workflows. Falta habilitar VirtualMachinePlatform/WSL como administrador, completar Docker y autorizar el Redmi por USB. ADB está instalado; scripts/integration.ps1 Init se ejecutó correctamente preservando configuración. Instalador verificado y guía en Descargas/Kora_Herramientas.
+
+## Entorno local verificado el 28 de noviembre
+
+28/11/2026 · CAM-2026-015 · Seguimiento local de APP03. WSL 3.0.5 y VirtualMachinePlatform ya están habilitados, con hipervisor activo. Se reinstaló Docker Desktop 4.100.1 por usuario con código 0 y se verificó motor Linux 29.9.3. La sesión anterior no encontraba docker-credential-desktop; Find-Docker ahora añade el directorio del ejecutable al PATH de su propio proceso, sin cambiar PATH global.
+
+scripts/integration.ps1 Start creó el entorno local, aplicó 0001/0002 y comprobó ausencia de deriva. API en 127.0.0.1:8000 y base kora_test_mobile listas, con credencial limitada y consentimiento test-mobile-account-v1. El transporte Dart/Dio ejecutó HTTP real en Windows: alta sintética, mismo UUID al reintentar y rechazo del contacto duplicado. Se conserva una cuenta ficticia y un recibo, solo rol pasajera y catálogo de consentimiento sin UPDATE. No se usó Neon para esta comprobación.
+
+La instalación y ejecución local ya no están pendientes. ADB no detectó teléfono: falta conectar/autorizar el Redmi y probar la APK física. La guía usa ahora +57 3115550100, válido y libre al comprobar, porque +57 3015550100 quedó utilizado por el smoke local. No enviar SMS ni usar datos reales. El registro real, inicio de sesión, aprobación, canal administrativo y PERF01 continúan pendientes. No se cierra fase ni se atribuye revisión de John. Evidencia: APP03_EVIDENCIA_LOCAL_2026-11-28.json.
+
+## Alta válida reportada desde Redmi
+
+28/11/2026 · Seguimiento CAM-2026-015. El usuario confirma que el Redmi mostró Cuenta creada al registrar los datos sintéticos indicados. Una consulta de solo lectura a kora_test_mobile verificó una cuenta coincidente, credencial con hash Argon2id, únicamente rol pasajera, aceptación positiva de test-mobile-account-v1 y un recibo de idempotencia. Teléfono normalizado coincidente. No se publican hash, contraseña o identificador de cuenta.
+
+La carga del consentimiento y el alta válida desde el teléfono quedan comprobadas mediante reporte del usuario más persistencia verificada; no se presenta como automatización de UI Android. Duplicados, desconexión/reintento y cambio de consentimiento en teléfono siguen pendientes, aunque cuenten con pruebas automatizadas separadas. No acredita sesión, habilitación de conductora, datos reales o cierre de fase. Evidencia: APP03_REGISTRO_FISICO_2026-11-28.json.

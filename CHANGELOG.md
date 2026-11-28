@@ -1,5 +1,40 @@
 # Historial de cambios
 
+## 0.16 — 2026-11-28 — CAM-2026-016
+
+- Julian aprobó expresamente el contenido del consentimiento y la política para el piloto cerrado, sujeto a completar pendientes técnicos antes de datos reales. Evidencia con declaración, revisión de origen y hashes en CONSENTIMIENTO_APROBACION.json; actualizado el estado documental sin habilitar registro remoto ni modificar Neon.
+
+- Completado el domicilio del responsable en consentimiento y política: Bucaramanga, Santander, Colombia. Identificación/contacto completos; preparación operativa, revisión y publicación pendientes, sin habilitar datos reales o modificar Neon.
+
+- Política candidata de datos de cuenta y ruta de preparación para Neon: responsable, finalidades, derechos, atención, conservación propuesta y proveedores. Julian autorizó publicar correo/teléfono, aceptó plazos y confirmó piloto cerrado. Domicilio confirmado en Bucaramanga, Santander, Colombia; preparación operativa pendiente; no se declara vigente el texto.
+- Se distingue consentimiento documental de habilitación remota: API sigue limitada a pruebas locales, sin cambios de código, contrato, datos o permisos de Neon. No se implementan todavía borrado, autenticación o registro remoto. Word y revisión pendientes.
+
+## 0.15 — 2026-11-28 — CAM-2026-015
+
+- Julian confirma bloqueo de campos durante el envío incierto en Redmi; evidencia y planificación actualizadas. Queda pendiente cambio de versión de consentimiento físico, sin cierre de RF01/F2.
+
+- Prueba física controlada de respuesta 201 perdida y reintento: misma clave/cuerpo y respuesta, una cuenta/credencial/consentimiento/recibo verificados en base local; USB normal restaurado. Validaciones manuales de la APK corregida registradas, sin cierre de fase ni uso de Neon.
+
+- Entrega local actualizada con APK del commit 28b1ba6, compilación Android 46176695557 aprobada e integración HTTP 46176695521 aprobada. ZIP y APK verificados; copia anterior preservada en Descargas/Kora_Pruebas_0.3.0/Anterior_e8751da. La firma debug difiere: instalar requiere desinstalar únicamente Köra pruebas; se pierden preferencias locales y envíos pendientes en memoria. Datos de servidor se conservan. Prueba física del arreglo pendiente.
+
+- El formulario revalida los campos al editarlos después del primer intento, eliminando el error del nombre al corregirlo. Prueba de regresión reproduce el error persistente al editar antes del arreglo y comprueba corrección con tildes/ñ y consentimiento aún obligatorio. Pendiente nueva APK y validación en Redmi; no cambia el contrato ni se envía una cuenta al corregir.
+
+- Aclarado el error de nombre de usuario: permite letras con tildes y ñ, números y espacios; prohíbe explícitamente símbolos y caracteres especiales. Sin cambios de validación, API o datos. Pendiente incorporar a una APK posterior y comprobar el texto en teléfono.
+- Pruebas físicas adicionales reportadas por Julian: bloqueo de celular repetido con otro correo, falta de consentimiento/nombre, menor de edad, contraseña sin categorías o demasiado corta y contactos inválidos. Mensajes de contraseña y contactos confirmados; el texto de nombre con símbolos motivó la aclaración anterior. Son reportes manuales, no automatización ni cierre de fase.
+
+- Correo repetido con celular distinto rechazado en Redmi; cuentas sin aumento y celular alternativo aún libre, verificados en base local.
+
+- Duplicado combinado de correo/celular rechazado en Redmi, sin aumento de cuentas verificado. Casos de unicidad individuales y recuperación física pendientes.
+
+- Alta válida en Redmi reportada como Cuenta creada y persistencia verificada: una cuenta, Argon2id, rol pasajera, consentimiento y recibo. Duplicados y desconexión físicos pendientes.
+
+- Seguimiento USB: Redmi autorizado, puerto 8000 redirigido y APK 0.3.0 iniciada; registro desde la interfaz física pendiente.
+
+- Docker Desktop 4.100.1 instalado con éxito; WSL 3.0.5/VirtualMachinePlatform e hipervisor activos, motor Linux 29.9.3 verificado.
+- Corregida detección del auxiliar de credenciales tras instalación: PATH del proceso de integración incluye el directorio Docker, sin modificar PATH global.
+- Base/API de integración iniciadas en Windows y smoke Dart por HTTP real aprobado: cuenta ficticia, reintento sin duplicar y contacto ocupado rechazado. Datos únicamente en kora_test_mobile; sin utilizar Neon.
+- Evidencia local y guía actualizadas; falta teléfono autorizado por USB, revisión humana y funciones pendientes. Sin APK nueva, pruebas destructivas, cambios de alcance o cierre de fase.
+
 ## 0.14 — 2026-11-27 — CAM-2026-014
 
 - APP03: formulario móvil conectado a política y alta v2, consentimiento recibido del servidor, respuesta confirmada, errores por campo y reintentos con igual clave/cuerpo en memoria.

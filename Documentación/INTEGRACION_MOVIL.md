@@ -29,9 +29,9 @@ El preparador rechaza otra base, host, puerto, roles, entorno o versión de cons
 
 ## Preparar Windows
 
-Se detectó Windows 11 Home, virtualización habilitada en firmware, sin Docker o WSL operativos ni SDK Android local. A petición del usuario se intenta instalar Docker Desktop y WSL desde fuentes oficiales. La primera instalación de WSL fue rechazada por falta de permisos administrativos; su instalación elevada y eventual reinicio se registrarán según el resultado real. No presentar una descarga como instalación o motor disponible, ni reiniciar automáticamente.
+Actualización del 28/11/2026: Windows 11 Home ya tiene WSL 3.0.5, VirtualMachinePlatform, hipervisor y Docker Desktop 4.100.1 operativos. ADB 37.0.3 está instalado. La base local, la API y la comunicación HTTP del cliente Dart fueron verificadas; falta conectar y autorizar el Redmi por USB para probar la APK física.
 
-Necesitas Docker Desktop con backend WSL 2 operativo y Android SDK Platform Tools (adb). No necesitas contratar servicios o abrir el puerto de PostgreSQL a la red. El consentimiento de participantes sigue pendiente y este entorno admite solo datos ficticios.
+Con las herramientas instaladas, usa los comandos siguientes para iniciar y comprobar el entorno después de apagarlo. El registro se mantiene limitado a datos ficticios; consentimiento y contactos para participantes siguen pendientes.
 
 Desde la raíz del repositorio, en PowerShell:
 
@@ -62,7 +62,7 @@ rtk proxy powershell -NoProfile -ExecutionPolicy Bypass -File scripts/integratio
 ```
 
 4. Mantén abierto Docker Desktop, la API y el cable conectado. En Köra pruebas abre Perfil → Crear mi cuenta. El registro habilitado debe mostrar el texto ficticio completo del servidor.
-5. Usa, por ejemplo, registro01@kora.example.invalid, PruebaMovil2026!, María Prueba, 01/01/2000, +57 y 3015550100. Son valores sintéticos: no enviar SMS o llamadas y no usar esa contraseña en cuentas reales. Acepta explícitamente el texto y envía.
+5. Usa, por ejemplo, registro01@kora.example.invalid, PruebaMovil2026!, María Prueba, 01/01/2000, +57 y 3115550100. Son valores sintéticos: no enviar SMS o llamadas y no usar esa contraseña en cuentas reales. Acepta explícitamente el texto y envía.
 6. Comprueba Cuenta creada; volver a usar los mismos contactos con otra clave debe indicar que no están disponibles. Cambia correo y número válido para crear otra cuenta. Elegir Quiero conducir no debe conceder aprobación.
 7. Para probar desconexión, interrumpe el enlace o detén la API durante un envío. Debe mostrar estado incierto y permitir el mismo envío al restablecerse, sin una segunda cuenta. No cambiar datos o clave durante ese reintento. Anota pantalla, versión y resultado sin datos reales.
 
@@ -112,3 +112,31 @@ Neon se actualizó de forma no destructiva a 0002_consent_guard y pasó check si
 En Windows se instaló Platform Tools 37.0.3 y se verificó adb; no hay teléfono conectado. Docker 4.100.1 se descargó, comprobó SHA256 y pasó WinVerifyTrust (0), pero su instalación por usuario terminó con código 1 porque VirtualMachinePlatform está deshabilitada. WSL rechazó la instalación sin administrador y las elevaciones desde Codex no iniciaron el proceso. Se necesita ejecutar el preparador en una terminal administradora y reiniciar si Windows lo requiere; no se reinició el equipo. El entorno no está ejecutándose localmente y no hay prueba física nueva.
 
 Tres capturas de widgets con dobles sintéticos se revisaron visualmente; no son capturas del Redmi ni cuentas de participantes. La prueba física, revisión de John, consentimiento/contactos finales, canal administrativo y PERF01 siguen pendientes. No se cierra RF01/F2. Evidencias en APP03_EVIDENCIA_INTEGRACION.json y APP03_APK_PROCEDENCIA.json. Word CAM014 candidatos locales sin publicación hasta render e inspección.
+
+## Entorno local verificado el 28 de noviembre
+
+28/11/2026 · CAM-2026-015 · Seguimiento local de APP03. WSL 3.0.5 y VirtualMachinePlatform ya están habilitados, con hipervisor activo. Se reinstaló Docker Desktop 4.100.1 por usuario con código 0 y se verificó motor Linux 29.9.3. La sesión anterior no encontraba docker-credential-desktop; Find-Docker ahora añade el directorio del ejecutable al PATH de su propio proceso, sin cambiar PATH global.
+
+scripts/integration.ps1 Start creó el entorno local, aplicó 0001/0002 y comprobó ausencia de deriva. API en 127.0.0.1:8000 y base kora_test_mobile listas, con credencial limitada y consentimiento test-mobile-account-v1. El transporte Dart/Dio ejecutó HTTP real en Windows: alta sintética, mismo UUID al reintentar y rechazo del contacto duplicado. Se conserva una cuenta ficticia y un recibo, solo rol pasajera y catálogo de consentimiento sin UPDATE. No se usó Neon para esta comprobación.
+
+La instalación y ejecución local ya no están pendientes. ADB no detectó teléfono: falta conectar/autorizar el Redmi y probar la APK física. La guía usa ahora +57 3115550100, válido y libre al comprobar, porque +57 3015550100 quedó utilizado por el smoke local. No enviar SMS ni usar datos reales. El registro real, inicio de sesión, aprobación, canal administrativo y PERF01 continúan pendientes. No se cierra fase ni se atribuye revisión de John. Evidencia: APP03_EVIDENCIA_LOCAL_2026-11-28.json.
+
+28/11/2026 · Seguimiento CAM-2026-015: teléfono autorizado por ADB, redirección USB tcp:8000 configurada y APK dev.kora.kora_mobile.integration 0.3.0-integration iniciada con proceso activo. Android 16, código de modelo 25100RA69G; no se guarda número de serie. API local responde 200 preparada. Falta comprobar la carga del consentimiento y el registro desde la interfaz del teléfono; no se atribuye todavía prueba física del alta completa.
+
+## Alta válida reportada desde Redmi
+
+28/11/2026 · Seguimiento CAM-2026-015. El usuario confirma que el Redmi mostró Cuenta creada al registrar los datos sintéticos indicados. Una consulta de solo lectura a kora_test_mobile verificó una cuenta coincidente, credencial con hash Argon2id, únicamente rol pasajera, aceptación positiva de test-mobile-account-v1 y un recibo de idempotencia. Teléfono normalizado coincidente. No se publican hash, contraseña o identificador de cuenta.
+
+La carga del consentimiento y el alta válida desde el teléfono quedan comprobadas mediante reporte del usuario más persistencia verificada; no se presenta como automatización de UI Android. Duplicados, desconexión/reintento y cambio de consentimiento en teléfono siguen pendientes, aunque cuenten con pruebas automatizadas separadas. No acredita sesión, habilitación de conductora, datos reales o cierre de fase. Evidencia: APP03_REGISTRO_FISICO_2026-11-28.json.
+
+28/11/2026 · El usuario confirma rechazo de contactos repetidos con el mensaje literal Este correo o número no está disponible. Se verificó que la base local conserva dos cuentas en total (smoke y prueba física) y una sola con el teléfono original. No aumentó el número de cuentas. El caso repitió correo y celular juntos; aún no demuestra cada unicidad por separado. Se prepara la siguiente prueba con el mismo correo original y el teléfono ficticio +57 3205550100, válido por biblioteca y libre al comprobar. Sin datos reales o cierre de fase.
+
+28/11/2026 · Prueba física de correo único aislado: el usuario confirma el mensaje de contacto no disponible al conservar su correo registrado y cambiar el celular a uno válido y libre. La consulta local mantiene dos cuentas; el celular alternativo sigue sin cuenta asociada. Queda comprobado este caso por reporte del usuario y consulta de persistencia. Siguiente caso: correo nuevo registro02@kora.example.invalid (libre al comprobar) y teléfono original. Recuperación por desconexión y cambio de consentimiento físicos pendientes; sin cierre de fase.
+
+## Recuperación física tras respuesta perdida
+
+28/11/2026 · APP03 / CAM-2026-015. Julian confirma corrección dinámica de errores de nombre, contraseña, correo, celular/código y consentimiento; límites de 100 caracteres, solo espacios, fechas futuras/imposibles y edad exacta, contraseña válida de 12 caracteres y categorías faltantes separadas. Son reportes manuales en Redmi de la APK del commit 28b1ba6, sin atribuir consultas de persistencia a cada validación.
+
+Prueba controlada de respuesta perdida: un intermediario temporal en loopback, limitado a integración sintética local, recibió 201 del POST y cortó la primera respuesta. El teléfono mostró advertencia de resultado incierto y Reintentar el mismo envío. Julian confirmó Cuenta creada al reintentar. El intermediario verificó igual clave/cuerpo y misma respuesta 201, incluida la cuenta. Consulta de solo lectura: cuentas totales de 2 a 3, exactamente una cuenta coincidente con una credencial, un consentimiento y un recibo, únicamente rol pasajera. No hubo cuenta adicional por el reintento. El intermediario terminó y restauró USB tcp:8000 a API 8000; no se usó Neon ni se registraron cuerpos, claves o contraseña.
+
+No confundir con la desconexión anterior: falló el GET previo de política, antes de preparar el POST, por lo que los campos editables y el botón original eran esperables. La prueba física actual acredita respuesta perdida y recuperación; Julian confirmó posteriormente que los campos quedaron bloqueados durante el envío incierto. Cambio de versión de consentimiento, revisión humana y pendientes operativos continúan. No se cierra RF01/F2 ni se acredita sesión, aprobación o datos reales. Evidencia en APP03_REGISTRO_FISICO_2026-11-28.json; consolidación Word e inspección visual siguen pendientes.

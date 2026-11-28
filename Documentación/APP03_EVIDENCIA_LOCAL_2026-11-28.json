@@ -1,0 +1,61 @@
+{
+  "story": "APP03_local_followup",
+  "change": "CAM-2026-015",
+  "date": "2026-11-28",
+  "windows": {
+    "wsl": "3.0.5.0",
+    "virtual_machine_platform_enabled": true,
+    "hypervisor_present": true,
+    "docker_desktop": "4.100.1",
+    "docker_installer_exit": 0,
+    "docker_engine": "29.9.3",
+    "platform_tools": "37.0.3",
+    "global_path_modified_by_fix": false,
+    "automatic_restart": false
+  },
+  "database": {
+    "name": "kora_test_mobile",
+    "runtime_role": "kora_test_mobile_app",
+    "postgres": "16.16 (Debian 16.16-1.pgdg13+1)",
+    "postgis": "3.7.0",
+    "revision": "0002_consent_guard",
+    "account_count": 1,
+    "idempotency_receipt_count": 1,
+    "nonpassenger_roles": 0,
+    "runtime_catalog_update": false
+  },
+  "http": {
+    "ready_status": 200,
+    "policy_status": 200,
+    "synthetic_registration_enabled": true,
+    "consent_version": "test-mobile-account-v1",
+    "bind": "127.0.0.1:8000"
+  },
+  "dart_http_smoke": {
+    "conclusion": "passed",
+    "real_local_http": true,
+    "same_account_replayed": true,
+    "duplicate_rejected": true,
+    "data": "synthetic only",
+    "accounts_created_by_check": 1
+  },
+  "android": {
+    "connected_device_count": 0,
+    "device_states": [],
+    "physical_apk_test": "pending",
+    "usb_followup": {
+      "date": "2026-11-28",
+      "authorized": true,
+      "usb_forward_tcp_8000": true,
+      "model_code": "25100RA69G",
+      "android": "16",
+      "installed_version": "0.3.0-integration",
+      "app_process_running": true,
+      "registration_on_phone": "pending_user_test"
+    }
+  },
+  "neon_used_for_this_check": false,
+  "real_registration_enabled": false,
+  "human_review": "pending John Ortiz",
+  "phase_closed": false
+}

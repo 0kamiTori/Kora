@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-28",
+  "timezone": "America/Bogota",
+  "approved_by": "Julian Hernando Perez Villamizar",
+  "source": "Explicit user message in project conversation",
+  "statement_verbatim": "Apruebo el contenido del consentimiento y la politica para el piloto académico cerrado de Kora, sujeto a completar los pendientes técnicos antes de utilizar datos reales",
+  "status": "content_approved_pending_operational_validation_and_publication",
+  "scope": "Account data consent and policy for closed academic pilot by invitation",
+  "approved_source_documents": [
+    {
+      "path": "Documentación/CONSENTIMIENTO_CUENTA_BORRADOR.md",
+      "source_commit": "f7dce32386bdd0b05bb6793252aec4c196df8804",
+      "source_file_sha256": "510d09dc8b89b3561a516508f620c0ee85c6e3dbe3478179843f09810de61026"
+    },
+    {
+      "path": "Documentación/POLITICA_TRATAMIENTO_DATOS.md",
+      "source_commit": "f7dce32386bdd0b05bb6793252aec4c196df8804",
+      "source_file_sha256": "728767cd50c801ae1c99c403ee95188f12234d69116ee4f54b840ef8db5deae5"
+    }
+  ],
+  "conditions": [
+    "Complete technical and operational prerequisites before real personal data",
+    "Publish complete applicable information before participant acceptance"
+  ],
+  "not_granted": [
+    "Institutional approval",
+    "Participant consent",
+    "Authorization to enable real registration now",
+    "Biometrics, identity documents, location or trips"
+  ],
+  "remote_registration_enabled": false,
+  "note": "Source hashes identify the reviewed repository documents before approval metadata updates; they are not an approved consent row in Neon or participant receipts."
+}
