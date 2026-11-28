@@ -29,9 +29,9 @@ El preparador rechaza otra base, host, puerto, roles, entorno o versión de cons
 
 ## Preparar Windows
 
-Se detectó Windows 11 Home, virtualización habilitada en firmware, sin Docker o WSL operativos ni SDK Android local. A petición del usuario se intenta instalar Docker Desktop y WSL desde fuentes oficiales. La primera instalación de WSL fue rechazada por falta de permisos administrativos; su instalación elevada y eventual reinicio se registrarán según el resultado real. No presentar una descarga como instalación o motor disponible, ni reiniciar automáticamente.
+Actualización del 28/11/2026: Windows 11 Home ya tiene WSL 3.0.5, VirtualMachinePlatform, hipervisor y Docker Desktop 4.100.1 operativos. ADB 37.0.3 está instalado. La base local, la API y la comunicación HTTP del cliente Dart fueron verificadas; falta conectar y autorizar el Redmi por USB para probar la APK física.
 
-Necesitas Docker Desktop con backend WSL 2 operativo y Android SDK Platform Tools (adb). No necesitas contratar servicios o abrir el puerto de PostgreSQL a la red. El consentimiento de participantes sigue pendiente y este entorno admite solo datos ficticios.
+Con las herramientas instaladas, usa los comandos siguientes para iniciar y comprobar el entorno después de apagarlo. El registro se mantiene limitado a datos ficticios; consentimiento y contactos para participantes siguen pendientes.
 
 Desde la raíz del repositorio, en PowerShell:
 
