@@ -2,7 +2,8 @@
 
   python -m app.cli init-db        Aplica los scripts SQL pendientes de SQL_DIR.
   python -m app.cli create-admin   Crea una persona administradora del portal.
-  python -m app.cli seed-pilot     Crea 4 usuarios de prueba (uno por rol).
+  python -m app.cli seed-pilot     Crea 4 usuarios de prueba (uno por rol); solo en una base local.
+  python -m app.cli retire-pilot   Desactiva esos usuarios de prueba y cierra sus sesiones.
 """
 import argparse
 import os
@@ -10,6 +11,7 @@ import secrets
 import sys
 
 import psycopg
+from psycopg.conninfo import conninfo_to_dict
 from psycopg.rows import dict_row
 
 from .config import PASSWORD_RULE, password_is_valid, settings
@@ -84,7 +86,39 @@ def create_admin(full_name: str, email: str, role: str, password: str | None) ->
         print(f"Contraseña generada (guárdala, no se vuelve a mostrar): {password}")
 
 
+def _is_local_database() -> bool:
+    host = conninfo_to_dict(settings.database_url).get("host") or ""
+    return host in {"localhost", "127.0.0.1", "::1"}
+
+
+def retire_pilot() -> None:
+    """Desactiva los usuarios de prueba, invalida su contraseña y cierra sus sesiones.
+
+    No se borran: la bitácora y las revisiones conservan quién hizo cada acción.
+    """
+    emails = [email for _, email, _ in PILOT_USERS]
+    with _connect() as conn, conn.transaction():
+        retired = conn.execute(
+            "UPDATE admin_users SET is_active = false, password_hash = %s "
+            "WHERE email = ANY(%s) RETURNING id, email",
+            (hash_password(f"Kr7-{secrets.token_urlsafe(32)}"), emails),
+        ).fetchall()
+        conn.execute(
+            "UPDATE auth_sessions SET revoked_at = now() "
+            "WHERE admin_user_id = ANY(%s) AND revoked_at IS NULL",
+            ([row["id"] for row in retired],),
+        )
+    for row in retired:
+        print(f"  retirado: {row['email']}")
+    print(f"Usuarios de prueba retirados: {len(retired)}.")
+
+
 def seed_pilot(password: str | None = None) -> None:
+    if not _is_local_database():
+        sys.exit(
+            "seed-pilot solo se permite en una base local. En una base compartida o desplegada "
+            "usa create-admin, que genera una contraseña por persona."
+        )
     password = password or os.environ.get("PILOT_PASSWORD", "")
     if not password_is_valid(password):
         sys.exit(
@@ -105,6 +139,7 @@ def main() -> None:
     commands.add_parser("init-db", help="Aplica los scripts SQL pendientes")
     pilot = commands.add_parser("seed-pilot", help="Crea 4 usuarios de prueba (uno por rol)")
     pilot.add_argument("--password", help="Si se omite, se lee PILOT_PASSWORD")
+    commands.add_parser("retire-pilot", help="Desactiva los usuarios de prueba y cierra sus sesiones")
     admin = commands.add_parser("create-admin", help="Crea una persona administradora")
     admin.add_argument("--name", required=True)
     admin.add_argument("--email", required=True)
@@ -116,6 +151,8 @@ def main() -> None:
         init_db()
     elif args.command == "seed-pilot":
         seed_pilot(args.password)
+    elif args.command == "retire-pilot":
+        retire_pilot()
     else:
         create_admin(args.name, args.email, args.role, args.password)
 

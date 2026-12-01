@@ -18,7 +18,7 @@ Registro de riesgos, supuestos, incidencias y dependencias al 30/11/2026. Respon
 | ID | Incidencia o brecha actual | Criterio para resolver | Responsable / estado |
 | --- | --- | --- | --- |
 | I1 | Portal tiene flujos que aún consumen dobles de prueba | Vincular datos canónicos e integrar permisos y estados según la decisión de arquitectura. | John y backend / abierto |
-| I2 | Alta real cerrada y la base del portal fue verificada con rol propietario | Preparar rol mínimo, comprobar privilegios y pasar las puertas operativas de consentimiento sin tocar datos reales. | Ambos / abierto. 01/12/2026: rol de lectura del portal propuesto y probado en base desechable (WEB01); sin aplicar en Neon |
+| I2 | Alta real cerrada y la base del portal fue verificada con rol propietario | Preparar rol mínimo, comprobar privilegios y pasar las puertas operativas de consentimiento sin tocar datos reales. | Ambos / abierto. 01/12/2026: rol de lectura del portal aplicado en Neon con autorización de John; el portal aún se conecta con el propietario |
 | I3 | Tirones Android PERF01 | Medir en dispositivo físico en modo profile, registrar causa, corrección y comparación. | Julian / abierto |
 | I4 | Guías y Word con cortes distintos | Sincronizar con evidencia, mantener antecedentes y renderizar los Word actualizados. | Ambos / abierto |
 | I5 | No hay sesión móvil, aprobación integral, biometría ni alertas desde Android | Historias independientes con pruebas de backend, cliente y escenario realista en entorno de prueba. | Ambos / abierto |

@@ -56,7 +56,7 @@ python -m venv .venv
 # 2. Configuración: copia .env.example como .env y completa DATABASE_URL y JWT_SECRET
 Copy-Item .env.example .env
 
-# 3. Crea las tablas (aplica db/*.sql) y cuatro usuarios administrativos de prueba
+# 3. Crea las tablas (aplica db/*.sql) y, solo en una base local, cuatro usuarios de prueba
 .\.venv\Scripts\python.exe -m app.cli init-db
 .\.venv\Scripts\python.exe -m app.cli seed-pilot --password "Una-clave-local-2026"
 
@@ -67,7 +67,11 @@ Copy-Item .env.example .env
 - Documentación interactiva de las rutas: `http://localhost:8000/docs`
 - `seed-pilot` crea un usuario sintético por rol (`admin@piloto.test`, `operadora@piloto.test`,
   `verificadora@piloto.test`, `auditora@piloto.test`). La contraseña la eliges tú; no está en el código.
-- Usuario individual: `python -m app.cli create-admin --name "Nombre" --email correo@dominio --role super_admin`
+- `seed-pilot` se niega a ejecutarse si la base no es local. En la base compartida o en un despliegue
+  se crea cada persona con `create-admin`, que genera una contraseña que solo se muestra una vez:
+  `python -m app.cli create-admin --name "Nombre" --email correo@dominio --role super_admin`
+- `retire-pilot` desactiva los cuatro usuarios de prueba, invalida su contraseña y revoca sus sesiones.
+  No los borra, para que la bitácora conserve quién hizo cada acción.
 
 ## Conectar el portal
 
@@ -93,7 +97,7 @@ y reinicia `npm run dev`. El origen del portal debe estar en `CORS_ORIGINS`. Usa
 | `app/security.py` | Contraseñas (scrypt), tokens de acceso, sesiones de renovación y permisos por rol |
 | `app/monitoring.py` | Desviación de ruta, parada prolongada, pérdida de señal e índice de anomalía |
 | `app/biometrics.py` | Punto de integración del motor biométrico |
-| `app/cli.py` | Comandos `init-db`, `create-admin` y `seed-pilot` |
+| `app/cli.py` | Comandos `init-db`, `create-admin`, `seed-pilot` y `retire-pilot` |
 | `db/` | Scripts SQL del esquema, aplicados en orden por `init-db` |
 | `tests/` | Pruebas de integración contra una base de pruebas |
 

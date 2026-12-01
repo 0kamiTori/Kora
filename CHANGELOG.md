@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 0.19 — 2026-12-01 — WEB01 en la base compartida
+
+- John confirmó el 01/12/2026 la revisión de WEB01: uso correcto del alta v2 en la prueba cruzada, reparto de accounts:view por rol (solo administrativo) y aplicación del rol de lectura. Autorizó unir a main.
+- Aplicados en la base compartida de Neon, con autorización de John: 004_auditoria_cuentas_app.sql mediante init-db y db/permisos/kora_lectura.sql. Comprobado después: schema_migrations con 001 a 004; kora_portal_lectura sin inicio de sesión y con SELECT solo sobre kora.accounts y kora.account_roles. services/admin-api sigue conectándose con el rol propietario; falta un rol de conexión propio que herede el de lectura.
+- Usuarios administrativos: nuevo comando retire-pilot, que desactiva los cuatro usuarios de prueba, invalida su contraseña y revoca sus sesiones sin borrarlos; seed-pilot se niega fuera de una base local. En Neon se crearon cuatro personas administradoras con create-admin, una por rol y con contraseña generada que no está en el repositorio, y se retiraron los cuatro usuarios de prueba.
+- Comprobado contra Neon con la aplicación en proceso (TestClient, sin servidor HTTP): el usuario de prueba recibe 401; los cuatro nuevos inician sesión; app-accounts responde 200 a administración, operación y verificación con lista vacía y 403 a auditoría; la bitácora registra accounts.viewed. Pruebas locales en PostGIS desechable: 13 de admin-api. No hay cuentas de la app en Neon: el alta remota sigue cerrada. Ninguna fase cerrada; Word no actualizados.
+
 ## 0.18 — 2026-12-01 — WEB01
 
 - WEB01, alta v2 sintética visible en el portal por rol. La prueba de services/admin-api deja de recrear kora.accounts a mano: el esquema lo crean las migraciones 0001 y 0002 y las cuentas el POST /api/v2/accounts de services/api en modo sintético, ejecutado con su propio intérprete (tests/alta_v2.py). Comprueba una cuenta por envío y por reintento con la misma clave, alcance y enmascarado para administración, verificación y operación, 403 para auditoría y que public.accounts no recibe filas. services/api no se modifica.

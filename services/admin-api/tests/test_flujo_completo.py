@@ -657,3 +657,30 @@ def test_rol_de_lectura_del_portal_sobre_kora(client: TestClient):
             with pytest.raises(psycopg.errors.InsufficientPrivilege):
                 conn.execute(forbidden)
         conn.execute("RESET ROLE")
+
+
+def test_retiro_de_los_usuarios_de_prueba(client: TestClient):
+    """retire-pilot deja a los usuarios de prueba sin acceso; create-admin crea el reemplazo."""
+    from app import cli
+
+    email = f"{unique('reemplazo')}@kora.example.invalid"
+    replacement = "Reemplazo-de-prueba-1"
+    pilot = {"email": "auditora@piloto.test", "password": PILOT_PASSWORD}
+    session = admin_headers(client, pilot["email"])
+    assert client.post(f"{API}/auth/refresh").status_code == 200
+    try:
+        cli.create_admin("Reemplazo Sintético", email, "auditor", replacement)
+        cli.retire_pilot()
+        assert client.post(f"{API}/auth/login", json=pilot).status_code == 401
+        assert client.post(f"{API}/auth/refresh").status_code == 401
+        assert client.get(f"{API}/audit-log", headers=session).status_code == 401
+        # La bitácora conserva las acciones de quien fue retirada.
+        new = client.post(f"{API}/auth/login", json={"email": email, "password": replacement})
+        assert new.status_code == 200
+        headers = {"Authorization": f"Bearer {new.json()['accessToken']}"}
+        log = client.get(f"{API}/audit-log", headers=headers).json()
+        assert any((entry["actor"] or {}).get("name") == "Mónica Rueda" for entry in log)
+    finally:
+        # Las demás pruebas y las siguientes pasadas usan los usuarios de prueba.
+        cli.seed_pilot(PILOT_PASSWORD)
+    assert client.post(f"{API}/auth/login", json=pilot).status_code == 200
