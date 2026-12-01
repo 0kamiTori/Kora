@@ -214,3 +214,13 @@ No confundir con la desconexión anterior: falló el GET previo de política, an
 **Comprobado en este equipo**, en PostgreSQL 16 con PostGIS 3.7 de Docker, base local desechable: uv run --frozen pytest con 95 aprobadas y ruff sin hallazgos. Cubre cada guarda del modo pilot por separado, las combinaciones cruzadas con el modo sintético, alta con invitación, recuperación por idempotencia, rechazo de invitación usada, ausente o vencida, rechazo de correos reservados y el comando de invitaciones. Las 13 pruebas de admin-api siguen aprobando con la migración nueva.
 
 **Lo que no acredita.** Ninguna alta real ni remota: el modo pilot no se ha ejecutado contra una base remota y en las pruebas de base se fuerza el modo. Neon sigue en 0002_consent_guard, sin invitaciones, sin versión real de consentimiento y con el alta cerrada; no se modificó. No hay rol de ejecución definido para la tabla nueva (necesita SELECT y UPDATE, sin INSERT ni DELETE). El límite de intentos sigue siendo por proceso y, detrás de un proxy, vería una sola dirección. No hay despliegue HTTPS ni política publicada. La respuesta a una persona no invitada es deliberadamente la de contacto no disponible; falta que Julian confirme ese mensaje en Android. Rotar REGISTRATION_HMAC_KEY anula las invitaciones pendientes.
+
+## Migración 0003 y roles de ejecución en la base compartida
+
+01/12/2026. Autorizado por John tras desplegar services/api y services/admin-api en Render (despliegue hecho por John; no verificado desde este equipo).
+
+**Qué cambió.** Neon pasó de 0002_consent_guard a 0003_pilot_invitations. Se crearon los roles de inicio de sesión kora_api_app y kora_portal_app y se les aplicaron los scripts de permisos del repositorio. Las cadenas de conexión se escribieron en services/api/.env.render y services/admin-api/.env.render, fuera de Git.
+
+**Comprobado.** migrate current y check; preparación lista con el rol nuevo de la API; el portal en proceso inicia, renueva y cierra sesión y lee sus módulos con el rol nuevo. Las operaciones fuera de permiso probadas devuelven permiso denegado. El listado de concesiones de ambos roles coincide con los scripts.
+
+**Lo que no acredita.** Los servicios de Render no usan todavía estos roles. No se probaron escrituras operativas del portal con el rol nuevo en Neon, ni un alta con kora_api_app en remoto; ese flujo solo está probado en local con el propietario de la base desechable. Tras cada migración o script que cree tablas hay que repetir los scripts de permisos. init-db, create-admin, retire-pilot, las migraciones y la carga de invitaciones siguen requiriendo el propietario.

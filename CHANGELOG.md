@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 0.21 — 2026-12-01 — Migración 0003 y roles de ejecución en Neon
+
+- Con autorización de John se aplicó 0003_pilot_invitations en la base compartida de Neon con python -m kora_api.migrate upgrade; current informa 0003 (head), check no detecta deriva y la comprobación de preparación responde lista. La tabla de invitaciones y kora.accounts quedan vacías; el alta sigue cerrada.
+- Dos roles de ejecución con permisos mínimos, creados en Neon con contraseña generada fuera del repositorio. kora_api_app (services/api/permisos/kora_api_app.sql): lectura e inserción en las tablas del alta, solo lectura del catálogo de consentimiento, lectura y actualización de invitaciones, sin borrado. kora_portal_app (services/admin-api/db/permisos/kora_portal_app.sql): hereda kora_portal_lectura, lee las tablas del portal, inserta y actualiza las operativas, solo añade a la bitácora y a los historiales, no borra y no modifica personas administradoras ni el esquema.
+- Comprobado contra Neon el 01/12/2026: con kora_api_app la API se reporta lista y se deniegan borrar o actualizar cuentas, borrar invitaciones, leer tablas del portal y crear tablas. Con kora_portal_app y la aplicación en proceso: inicio de sesión, renovación, cierre de sesión y lectura de cuentas de la app, conductoras, viajes, alertas, parámetros y bitácora responden bien; se deniegan leer credenciales o invitaciones, insertar en kora.accounts, borrar bitácora o viajes, modificar personas administradoras y crear tablas. Las escrituras operativas del portal (viajes, alertas, revisiones) no se ejercitaron en Neon porque no hay datos.
+- Las conexiones nuevas quedaron en archivos .env.render locales, ignorados por Git. Los .env locales y los servicios desplegados siguen usando el propietario hasta que John cambie DATABASE_URL en Render. Ninguna fase cerrada; Word no actualizados.
+
 ## 0.20 — 2026-12-01 — REM01
 
 - REM01, modo de alta de piloto cerrado en services/api, a cargo de John por acuerdo del 01/12/2026. REGISTRATION_MODE admite pilot además de disabled y synthetic_test. El modo solo queda activo con APP_ENV=pilot, base remota con TLS que no sea kora_test_*, clave HMAC de 32 bytes o más y versión de consentimiento sin prefijo test. Las guardas del modo sintético no cambian y ninguna combinación cruzada abre el alta.

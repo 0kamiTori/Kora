@@ -70,6 +70,8 @@ Copy-Item .env.example .env
 - `seed-pilot` se niega a ejecutarse si la base no es local. En la base compartida o en un despliegue
   se crea cada persona con `create-admin`, que genera una contraseña que solo se muestra una vez:
   `python -m app.cli create-admin --name "Nombre" --email correo@dominio --role super_admin`
+- En un entorno remoto el servidor se conecta con el rol `kora_portal_app` (permisos en
+  `db/permisos/kora_portal_app.sql`); los comandos de `app.cli` se ejecutan con el rol propietario.
 - `retire-pilot` desactiva los cuatro usuarios de prueba, invalida su contraseña y revoca sus sesiones.
   No los borra, para que la bitácora conserve quién hizo cada acción.
 
