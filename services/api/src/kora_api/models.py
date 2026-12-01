@@ -143,3 +143,26 @@ class RegistrationReceipt(Base):
         sa.DateTime(timezone=True), server_default=sa.func.now()
     )
     expires_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
+
+
+class RegistrationInvitation(Base):
+    """Closed-pilot allow list. Holds a keyed digest of the e-mail, not the e-mail."""
+
+    __tablename__ = "registration_invitations"
+    __table_args__ = (
+        sa.CheckConstraint("octet_length(email_hmac)=32", name="ck_invitation_hmac"),
+        sa.CheckConstraint("expires_at > created_at", name="ck_invitation_expiry"),
+        sa.CheckConstraint(
+            "(consumed_at IS NULL) = (account_id IS NULL)",
+            name="ck_invitation_consumed",
+        ),
+    )
+    email_hmac: Mapped[bytes] = mapped_column(sa.LargeBinary, primary_key=True)
+    created_at: Mapped[datetime] = mapped_column(
+        sa.DateTime(timezone=True), server_default=sa.func.now()
+    )
+    expires_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
+    consumed_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
+    account_id: Mapped[UUID | None] = mapped_column(
+        sa.ForeignKey("kora.accounts.id", ondelete="RESTRICT")
+    )

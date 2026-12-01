@@ -21,6 +21,7 @@ from kora_api.models import (
     AccountCredential,
     AccountRole,
     ConsentVersion,
+    RegistrationInvitation,
     RegistrationReceipt,
 )
 from kora_api.registration_errors import RegistrationError
@@ -28,6 +29,7 @@ from kora_api.registration_validation import validate_registration
 
 HASHER = PasswordHasher.from_parameters(RFC_9106_LOW_MEMORY)
 HASH_SLOTS = BoundedSemaphore(2)
+LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1", "db"}
 
 
 class AttemptLimiter:
@@ -59,23 +61,58 @@ class RegistrationService:
         self.limiter = AttemptLimiter()
 
     @property
-    def enabled_for_tests(self):
+    def mode(self) -> str | None:
+        """Active registration mode, or None unless every gate of one mode holds.
+
+        synthetic_test: APP_ENV=test, local kora_test_* database, test-* consent.
+        pilot: APP_ENV=pilot, remote TLS database that is not a test database and
+        a consent version that is not a test one. Pilot accounts additionally
+        need an unexpired, unused invitation (see register).
+        """
         try:
-            url = postgres_url(self.settings.database_url)
-            key = self.settings.registration_hmac_key
-            return bool(
-                self.settings.app_env == "test"
-                and self.settings.registration_mode == "synthetic_test"
-                and url.host in {"localhost", "127.0.0.1"}
-                and url.database.startswith("kora_test_")
-                and key
-                and len(key.get_secret_value().encode("utf-8")) >= 32
-                and (self.settings.registration_consent_version or "").startswith(
-                    "test-"
-                )
-            )
+            settings = self.settings
+            key = settings.registration_hmac_key
+            version = settings.registration_consent_version or ""
+            if not key or len(key.get_secret_value().encode("utf-8")) < 32:
+                return None
+            if (
+                settings.app_env == "test"
+                and settings.registration_mode == "synthetic_test"
+            ):
+                url = postgres_url(settings.database_url)
+                if (
+                    url.host in {"localhost", "127.0.0.1"}
+                    and url.database.startswith("kora_test_")
+                    and version.startswith("test-")
+                ):
+                    return "synthetic_test"
+            if settings.app_env == "pilot" and settings.registration_mode == "pilot":
+                url = postgres_url(settings.database_url, require_tls=True)
+                if (
+                    url.host not in LOCAL_HOSTS
+                    and not url.database.startswith("kora_test_")
+                    and version
+                    and not version.startswith("test-")
+                ):
+                    return "pilot"
         except Exception:
-            return False
+            pass
+        return None
+
+    @property
+    def enabled(self) -> bool:
+        return self.mode is not None
+
+    @property
+    def enabled_for_tests(self) -> bool:
+        return self.mode == "synthetic_test"
+
+    def invitation_key(self, email: str) -> bytes:
+        return hmac.digest(
+            self.settings.registration_hmac_key.get_secret_value().encode(),
+            b"invitation:" + email.encode("utf-8"),
+            "sha256",
+        )
 
     def peer_key(self, peer: str):
         return hmac.digest(
@@ -99,13 +136,16 @@ class RegistrationService:
 
     def policy(self):
         consent = None
-        if self.enabled_for_tests:
+        mode = self.mode
+        if mode:
             with Session(self.database.engine) as session, session.begin():
                 approved = self.approved_consent(session)
                 if approved:
                     consent = {"version": approved.version, "text": approved.body}
         return {
-            "policy_version": "registration-v2-test-only",
+            "policy_version": "registration-v2-pilot"
+            if mode == "pilot"
+            else "registration-v2-test-only",
             "registration_enabled": consent is not None,
             "server_date": self.clock()
             .astimezone(ZoneInfo("America/Bogota"))
@@ -124,11 +164,14 @@ class RegistrationService:
         }
 
     def register(self, body: object, key: UUID):
-        if not self.enabled_for_tests:
+        mode = self.mode
+        if mode is None:
             raise RegistrationError("REGISTRATION_DISABLED")
         now = self.clock()
         data = validate_registration(
-            body, now.astimezone(ZoneInfo("America/Bogota")).date()
+            body,
+            now.astimezone(ZoneInfo("America/Bogota")).date(),
+            synthetic=mode == "synthetic_test",
         )
         fingerprint = hmac.digest(
             self.settings.registration_hmac_key.get_secret_value().encode(),
@@ -167,6 +210,25 @@ class RegistrationService:
                         "CONSENT_VERSION_CHANGED",
                         [("consent.version", "CONSENT_VERSION_CHANGED")],
                     )
+                invitation = None
+                if mode == "pilot":
+                    # Closed pilot: the row lock serializes two sends for one e-mail.
+                    # Same public answer as a taken contact, so the reply does not
+                    # tell an outsider who was invited.
+                    invitation = session.scalar(
+                        sa.select(RegistrationInvitation)
+                        .where(
+                            RegistrationInvitation.email_hmac
+                            == self.invitation_key(data.email)
+                        )
+                        .with_for_update()
+                    )
+                    if (
+                        invitation is None
+                        or invitation.consumed_at is not None
+                        or invitation.expires_at <= now
+                    ):
+                        raise RegistrationError("CONTACT_NOT_AVAILABLE")
                 if not HASH_SLOTS.acquire(blocking=False):
                     raise RegistrationError("RATE_LIMITED")
                 try:
@@ -184,6 +246,9 @@ class RegistrationService:
                 )
                 session.add(account)
                 session.flush()
+                if invitation is not None:
+                    invitation.consumed_at = now
+                    invitation.account_id = account.id
                 session.add_all(
                     [
                         AccountCredential(

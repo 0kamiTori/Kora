@@ -4,7 +4,7 @@ from sqlalchemy.engine import URL, Engine, make_url
 
 from kora_api.config import Settings
 
-SCHEMA_REVISION = "0002_consent_guard"
+SCHEMA_REVISION = "0003_pilot_invitations"
 EXPECTED_TABLES = {
     "accounts",
     "account_credentials",
@@ -12,6 +12,7 @@ EXPECTED_TABLES = {
     "consent_versions",
     "account_consents",
     "registration_receipts",
+    "registration_invitations",
 }
 
 

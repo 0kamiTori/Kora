@@ -120,7 +120,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.post("/api/v2/accounts", operation_id="registerAccountV2", status_code=201)
     async def register_account(request: Request):
         try:
-            if not registration.enabled_for_tests:
+            if not registration.enabled:
                 raise RegistrationError("REGISTRATION_DISABLED")
             peer = request.client.host if request.client else "unknown"
             if not registration.limiter.allow(registration.peer_key(peer)):

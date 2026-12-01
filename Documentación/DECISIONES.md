@@ -140,3 +140,7 @@ Seguimiento DEC64: el flujo con rol limitado y las 89 pruebas pasaron. La migrac
 ## Portal, API del portal y base única de CAM 2026 017
 
 28/11/2026. John incorpora el portal y su API, e indica que app y web usen la base Neon que ya usa el portal. Se registra como indicación de John; informa que Julian ya la adoptó en su configuración, sin verificación independiente. Contratos, arquitectura documentada, guardas de registro y DB01 no se modifican. Las migraciones aplicadas en esa base son aditivas y vacías. El registro remoto permanece cerrado. Sin cambios de fecha, horas, presupuesto o alcance.
+
+## Alta de piloto por lista de correos invitados
+
+01/12/2026 · DEC66. John asume el alta remota y elige validar el piloto cerrado con una lista de correos invitados en lugar de un código. Motivo: no cambia el contrato v2 ni la pantalla de Android y no guarda correos antes del consentimiento, solo su huella HMAC. Consecuencias: la respuesta a una persona no invitada coincide con la de contacto ocupado; las invitaciones dependen de REGISTRATION_HMAC_KEY. El modo pilot se añade junto a las guardas existentes, sin relajarlas. Pendiente la revisión de Julian.

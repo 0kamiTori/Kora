@@ -40,7 +40,34 @@ class RegistrationInput:
         }
 
 
-def validate_registration(body: object, today: date) -> RegistrationInput:
+def canonical_email(value: object, *, synthetic: bool) -> str:
+    """Canonical e-mail or ValueError. Shared by registration and pilot invitations.
+
+    The synthetic flow accepts only the reserved .invalid domain. The pilot flow
+    accepts ordinary domains and rejects every reserved or special-use one.
+    """
+    if not isinstance(value, str):
+        raise ValueError
+    email = value.strip().lower()
+    if len(email) > 254:
+        raise ValueError
+    if synthetic:
+        # Validate .invalid syntax using the library's .test support.
+        candidate = email[:-8] + ".test" if email.endswith(".invalid") else email
+        validate_email(
+            candidate,
+            check_deliverability=False,
+            test_environment=True,
+            allow_smtputf8=False,
+        )
+    else:
+        validate_email(email, check_deliverability=False, allow_smtputf8=False)
+    return email
+
+
+def validate_registration(
+    body: object, today: date, *, synthetic: bool = True
+) -> RegistrationInput:
     if not isinstance(body, dict):
         raise RegistrationError("REQUEST_INVALID")
     required = {
@@ -91,21 +118,10 @@ def validate_registration(body: object, today: date) -> RegistrationInput:
         invalid("request", "VALIDATION_ERROR")
     email = body["email"]
     try:
-        if not isinstance(email, str):
-            raise ValueError
-        email = email.strip().lower()
-        if len(email) > 254:
-            raise ValueError
         # .invalid is a reserved synthetic domain, accepted only by the isolated
-        # test-only flow. Validate its syntax using the library's .test support.
-        candidate = email[:-8] + ".test" if email.endswith(".invalid") else email
-        validate_email(
-            candidate,
-            check_deliverability=False,
-            test_environment=True,
-            allow_smtputf8=False,
-        )
-        if not email.endswith(".invalid"):
+        # test-only flow; the pilot flow rejects it as an invalid contact.
+        email = canonical_email(email, synthetic=synthetic)
+        if synthetic and not email.endswith(".invalid"):
             invalid("email", "VALIDATION_ERROR")
     except (ValueError, EmailNotValidError):
         invalid("email", "CONTACT_INVALID")

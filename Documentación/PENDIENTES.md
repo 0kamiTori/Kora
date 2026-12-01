@@ -92,5 +92,5 @@ La carga del consentimiento y el alta válida desde el teléfono quedan comproba
 
 - Repetir el flujo con ambas API por HTTP (puertos 8000 y 8001) y el portal sin adaptador simulado, y con el alta hecha desde Android por Julian.
 - kora_portal_lectura quedó aplicado en la base compartida el 01/12/2026. Falta crear un rol de conexión propio para services/admin-api que lo herede; hoy el portal usa el propietario.
-- Alta remota contra Neon: a cargo de John desde el 01/12/2026, según Documentación/CONSENTIMIENTO_NEON_PREPARACION.md.
+- Alta remota contra Neon, a cargo de John desde el 01/12/2026. REM01 dejó el modo pilot con invitaciones probado en local. Falta: aplicar 0003 en Neon con autorización, rol de ejecución mínimo para registration_invitations, límite de intentos compartido y consciente del proxy, despliegue HTTPS de services/api, política publicada, versión real account-consent-v1 registrada por quien migra, prueba remota con participantes ficticias y revisión de Julian del mensaje para no invitadas.
 - El verificador documental local también falla si existen los .venv de services, por la misma causa que node_modules; en CI no ocurre.

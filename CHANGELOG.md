@@ -1,5 +1,13 @@
 # Historial de cambios
 
+## 0.20 — 2026-12-01 — REM01
+
+- REM01, modo de alta de piloto cerrado en services/api, a cargo de John por acuerdo del 01/12/2026. REGISTRATION_MODE admite pilot además de disabled y synthetic_test. El modo solo queda activo con APP_ENV=pilot, base remota con TLS que no sea kora_test_*, clave HMAC de 32 bytes o más y versión de consentimiento sin prefijo test. Las guardas del modo sintético no cambian y ninguna combinación cruzada abre el alta.
+- Invitaciones por correo: migración 0003_pilot_invitations crea kora.registration_invitations, que guarda una huella HMAC del correo invitado, vencimiento y consumo, nunca el correo. En modo pilot una cuenta exige invitación vigente y sin usar; quien no la tiene recibe CONTACT_NOT_AVAILABLE, la misma respuesta de un contacto ocupado. El reintento con la misma clave de idempotencia recupera la cuenta. El contrato v2 y la app no cambian. En modo pilot se aceptan dominios ordinarios y se rechazan los reservados (.invalid, .test, localhost).
+- Comando de operación python -m kora_api.invitations add --days N: lee un correo por línea de la entrada estándar, guarda solo huellas y no imprime lo leído. Renueva invitaciones sin usar y no reabre las usadas.
+- Pruebas locales del 01/12/2026 en PostGIS 16 desechable de Docker: 95 de services/api (89 anteriores y 6 nuevas) con ida y vuelta de migraciones y check sin deriva; 13 de admin-api. El flujo de invitaciones se probó con el modo forzado sobre la base local, porque la guarda real exige base remota con TLS.
+- No se aplicó 0003 en Neon ni se activó el alta: /health/ready de una API en esta versión responderá not_ready contra Neon hasta migrar. Faltan rol de ejecución con permisos mínimos sobre la tabla nueva, límite de intentos apto para varios procesos y detrás de proxy, despliegue HTTPS, política publicada y versión real de consentimiento. Revisión de Julian pendiente; ninguna fase cerrada; Word no actualizados.
+
 ## 0.19 — 2026-12-01 — WEB01 en la base compartida
 
 - John confirmó el 01/12/2026 la revisión de WEB01: uso correcto del alta v2 en la prueba cruzada, reparto de accounts:view por rol (solo administrativo) y aplicación del rol de lectura. Autorizó unir a main.

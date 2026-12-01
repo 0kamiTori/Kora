@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     migration_database_url: SecretStr | None = Field(
         default=None, validation_alias="MIGRATION_DATABASE_URL", repr=False
     )
-    registration_mode: Literal["disabled", "synthetic_test"] = Field(
+    registration_mode: Literal["disabled", "synthetic_test", "pilot"] = Field(
         default="disabled", validation_alias="REGISTRATION_MODE"
     )
     registration_consent_version: str | None = Field(

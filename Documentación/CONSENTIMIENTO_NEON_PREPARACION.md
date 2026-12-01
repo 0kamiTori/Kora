@@ -19,6 +19,10 @@ Julian autorizó correo y teléfono para publicación, aceptó los plazos y elig
 7. Probar primero en entorno remoto separado con participantes ficticias y controles equivalentes: política activa, consentimiento obligatorio, edad, rechazo de versión desactualizada, recuperación idempotente, duplicados, permisos y fallos. La suite destructiva existente no debe apuntar a Neon.
 8. Verificar eliminación, prueba de autorización, atención de derechos, backups y restauración, y registro/entrega de incidentes. Si alguna promesa de la política no puede cumplirse, corregir su implementación o revisar el texto antes de habilitar personas reales.
 
+## Avance de la ruta técnica
+
+01/12/2026 · REM01. Los pasos 3 y 4 tienen código y pruebas locales: modo pilot con guardas propias e invitaciones por huella de correo (migración 0003). No hay activación: los pasos 1, 2 y 5 a 8 siguen pendientes, igual que el despliegue HTTPS, el control de abuso para varios procesos y el rol mínimo. Detalle en ESTADO.md.
+
 ## Criterios de aceptación documental
 
 - Responsable y contactos completos autorizados para publicación; canal probado.
