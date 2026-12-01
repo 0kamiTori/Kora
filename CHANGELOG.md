@@ -155,3 +155,7 @@
 ## 0.1 — 2026-10-31 — CAM-2026-001
 
 - Visión, plan general de 22 semanas y formato de registro de cambios iniciales.
+
+## 30/11/2026
+
+- Incorporada la guía de traspaso a Claude Code, el registro RAID y el inventario de material local sobre la base de integración cc6925c.
