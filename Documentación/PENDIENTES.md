@@ -91,7 +91,6 @@ La carga del consentimiento y el alta válida desde el teléfono quedan comproba
 01/12/2026. Tras WEB01 quedan, además de P12:
 
 - Revisión de Julian de la prueba cruzada y del reparto de accounts:view.
-- Primer resultado de admin.yml en GitHub; corregir si falla.
 - Repetir el flujo con ambas API por HTTP (puertos 8000 y 8001) y el portal sin adaptador simulado, y con el alta hecha desde Android por Julian.
 - Decidir con Julian si kora_portal_lectura se aplica en la base compartida y con qué rol de conexión; hoy el portal usa el propietario.
 - El verificador documental local también falla si existen los .venv de services, por la misma causa que node_modules; en CI no ocurre.
