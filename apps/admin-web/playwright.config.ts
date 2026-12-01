@@ -20,6 +20,8 @@ export default defineConfig({
   webServer: {
     command: `npm run build && npx vite preview --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}`,
+    // Se fija aquí para que un .env.local que apunte al backend real no cambie el build de prueba.
+    env: { VITE_USE_MOCKS: 'true' },
     reuseExistingServer: false,
     timeout: 180_000,
   },

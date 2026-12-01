@@ -1,8 +1,15 @@
 """Prueba de integración de punta a punta: la app móvil registra datos y el
 portal los ve y los gestiona sobre la misma base de datos."""
+import json
+import os
+import shutil
+import subprocess
+import tempfile
 import uuid
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
+import pytest
 from fastapi.testclient import TestClient
 
 from conftest import TEST_ADMIN_PASSWORD as PILOT_PASSWORD
@@ -514,64 +521,139 @@ def test_solicitud_de_datos_personales(client: TestClient):
     assert own[0]["status"] == "completed"
 
 
-# Columnas de kora.accounts y kora.account_roles tal como las crea la migración
-# 0001_api_base de services/api. Aquí se recrean sin restricciones, solo para probar
-# la lectura del portal; el esquema real lo administra Alembic.
-KORA_FIXTURE = """
-CREATE SCHEMA kora;
-CREATE TABLE kora.accounts (
-    id uuid PRIMARY KEY, email_canonical varchar(254) NOT NULL, phone_e164 varchar(16) NOT NULL,
-    display_name varchar(100) NOT NULL, birth_date date NOT NULL,
-    onboarding_intent varchar(9) NOT NULL DEFAULT 'passenger',
-    created_at timestamptz NOT NULL DEFAULT now());
-CREATE TABLE kora.account_roles (
-    account_id uuid NOT NULL REFERENCES kora.accounts(id), role varchar(9) NOT NULL,
-    PRIMARY KEY (account_id, role));
-"""
+# Las cuentas de la app tienen una sola fuente: el alta v2 de services/api sobre el
+# esquema kora que crean sus migraciones. Esta prueba usa ambas cosas tal como son
+# (ver alta_v2.py); el portal solo lee.
+SERVICES = Path(__file__).resolve().parents[2]
 
 
-def test_cuentas_de_la_app_por_rol(client: TestClient):
+def alta_v2(items: list[dict]) -> list[dict]:
+    uv = shutil.which("uv")
+    if uv is None:
+        pytest.skip("Se necesita uv para ejecutar el alta v2 de services/api.")
+    env = {**os.environ, "APP_ENV": "test", "KORA_TEST_DATABASE_URL": os.environ["TEST_DATABASE_URL"]}
+    for name in ("DATABASE_URL", "MIGRATION_DATABASE_URL", "VIRTUAL_ENV"):
+        env.pop(name, None)
+    # Directorio de trabajo vacío: services/api no encuentra ningún .env que leer.
+    with tempfile.TemporaryDirectory(prefix="kora-web01-") as empty:
+        done = subprocess.run(
+            [uv, "run", "--frozen", "--project", str(SERVICES / "api"), "python",
+             str(Path(__file__).with_name("alta_v2.py"))],
+            input=json.dumps(items), capture_output=True, text=True, encoding="utf-8",
+            env=env, cwd=empty, timeout=300,
+        )
+    assert done.returncode == 0, done.stderr[-2000:]
+    return json.loads(done.stdout)
+
+
+def synthetic_account(name: str, role: str) -> dict:
+    return {
+        "key": str(uuid.uuid4()),
+        "body": {
+            "email": f"web01-{uuid.uuid4().hex[:12]}@kora.example.invalid",
+            "password": "PruebaKora2026!",
+            "display_name": name,
+            "birth_date": "2000-01-01",
+            "phone": {
+                "country_calling_code": "+57",
+                "national_number": "301555" + f"{uuid.uuid4().int % 10000:04d}",
+            },
+            "requested_role": role,
+        },
+    }
+
+
+def test_alta_v2_visible_en_el_portal_por_rol(client: TestClient):
+    """WEB01: una cuenta creada por el alta v2 aparece en el portal según el rol."""
     from app.db import tx
 
     admin = admin_headers(client, "admin@piloto.test")
     url = f"{API}/app-accounts"
 
-    # Sin las tablas de la API compartida, el portal lo informa en vez de fallar.
-    assert client.get(url, headers=admin).json() == {"connected": False, "scope": "none", "items": []}
-
-    passenger_id, driver_id = uuid.uuid4(), uuid.uuid4()
     with tx() as cur:
-        cur.execute(KORA_FIXTURE)
-        for account_id, name, mail, phone, intent in (
-            (passenger_id, "María Prueba", "registro01@kora.example.invalid", "+573015550100", "passenger"),
-            (driver_id, "Lucía Ejemplo", "registro02@kora.example.invalid", "+573015550101", "driver"),
-        ):
-            cur.execute(
-                "INSERT INTO kora.accounts (id, email_canonical, phone_e164, display_name, birth_date,"
-                " onboarding_intent) VALUES (%s, %s, %s, %s, '2000-01-01', %s)",
-                (account_id, mail, phone, name, intent),
-            )
-            cur.execute("INSERT INTO kora.account_roles VALUES (%s, 'passenger')", (account_id,))
+        had_schema = cur.execute("SELECT to_regclass('kora.accounts') AS t").fetchone()["t"]
+        legacy_before = cur.execute("SELECT count(*) AS n FROM public.accounts").fetchone()["n"]
+    if had_schema is None:
+        # Sin las tablas de la API compartida, el portal lo informa en vez de fallar.
+        assert client.get(url, headers=admin).json() == {"connected": False, "scope": "none", "items": []}
+
+    passenger, driver = synthetic_account("María Prueba", "passenger"), synthetic_account("Lucía Ejemplo", "driver")
+    while driver["body"]["phone"] == passenger["body"]["phone"]:
+        driver = synthetic_account("Lucía Ejemplo", "driver")
+    # El tercer envío repite el primero con la misma clave: no debe crear otra cuenta.
+    created, second, replay = alta_v2([passenger, driver, passenger])
+    assert (created["status"], second["status"], replay["status"]) == (201, 201, 201)
+    assert replay["id"] == created["id"] and replay["replayed"] == "true"
+    passenger_id, driver_id = created["id"], second["id"]
+    mine = {passenger_id, driver_id}
+
+    def listed(headers: dict) -> tuple[dict, list[dict]]:
+        body = client.get(url, headers=headers).json()
+        return body, [item for item in body["items"] if item["id"] in mine]
 
     # Administración general: todas, con el contacto enmascarado.
-    full = client.get(url, headers=admin).json()
+    full, items = listed(admin)
     assert full["connected"] and full["scope"] == "all"
-    assert {item["id"] for item in full["items"]} == {str(passenger_id), str(driver_id)}
-    first = next(item for item in full["items"] if item["id"] == str(passenger_id))
-    assert first["emailMasked"] == "re***@kora.example.invalid"
-    assert first["phoneMasked"] == "+57 *** 0100"
+    assert [item["id"] for item in full["items"]].count(passenger_id) == 1
+    assert {item["id"] for item in items} == mine
+    first = next(item for item in items if item["id"] == passenger_id)
+    assert first["displayName"] == "María Prueba" and first["intent"] == "passenger"
+    assert first["emailMasked"] == "we***@kora.example.invalid"
+    assert first["phoneMasked"] == "+57 *** " + passenger["body"]["phone"]["national_number"][-4:]
     assert first["roles"] == ["passenger"]
-    assert "registro01" not in str(full) and "3015550100" not in str(full)
+    # Querer conducir no concede el rol de conductora: lo decide la revisión.
+    assert next(item for item in items if item["id"] == driver_id)["roles"] == ["passenger"]
+    for account in (passenger, driver):
+        assert account["body"]["email"] not in str(full)
+        assert account["body"]["phone"]["national_number"] not in str(full)
 
     # Verificación: solo quienes quieren conducir.
-    verifier = client.get(url, headers=admin_headers(client, "verificadora@piloto.test")).json()
+    verifier, items = listed(admin_headers(client, "verificadora@piloto.test"))
     assert verifier["scope"] == "drivers_only"
-    assert [item["id"] for item in verifier["items"]] == [str(driver_id)]
+    assert [item["id"] for item in items] == [driver_id]
+    assert all(item["intent"] == "driver" for item in verifier["items"])
 
     # Operación: todas, sin datos de contacto.
-    operator = client.get(url, headers=admin_headers(client, "operadora@piloto.test")).json()
-    assert len(operator["items"]) == 2
+    operator, items = listed(admin_headers(client, "operadora@piloto.test"))
+    assert {item["id"] for item in items} == mine
     assert all(item["emailMasked"] is None and item["phoneMasked"] is None for item in operator["items"])
 
-    # Auditoría: sin permiso.
-    assert client.get(url, headers=admin_headers(client, "auditora@piloto.test")).status_code == 403
+    # Auditoría: sin permiso sobre las cuentas, pero ve quién las consultó.
+    auditor = admin_headers(client, "auditora@piloto.test")
+    assert client.get(url, headers=auditor).status_code == 403
+    entries = [e for e in client.get(f"{API}/audit-log", headers=auditor).json() if e["action"] == "accounts.viewed"]
+    assert {e["actor"]["name"] for e in entries} >= {"Andrea Salcedo", "Viviana Torres", "Natalia Cárdenas"}
+    assert "Mónica Rueda" not in {e["actor"]["name"] for e in entries}
+    assert {e["resourceId"] for e in entries} == {"all", "drivers_only"}
+    assert "kora.example" not in str(entries) and "María" not in str(entries)
+
+    # El registro v2 sigue siendo la única fuente: el doble del portal no recibió cuentas.
+    with tx() as cur:
+        assert cur.execute("SELECT count(*) AS n FROM public.accounts").fetchone()["n"] == legacy_before
+
+
+def test_rol_de_lectura_del_portal_sobre_kora(client: TestClient):
+    """WEB01: el permiso mínimo alcanza para la consulta del portal y para nada más."""
+    import psycopg
+
+    alta_v2([])  # garantiza el esquema kora aunque esta prueba se ejecute sola
+    script = (SERVICES / "admin-api/db/permisos/kora_lectura.sql").read_text(encoding="utf-8")
+    with psycopg.connect(os.environ["TEST_DATABASE_URL"], autocommit=True) as conn:
+        conn.execute(script)
+        conn.execute(script)  # repetirlo no falla
+        conn.execute("SET ROLE kora_portal_lectura")
+        conn.execute(
+            "SELECT a.id, a.display_name, a.email_canonical, a.phone_e164, a.onboarding_intent,"
+            " a.created_at, (SELECT array_agg(r.role::text) FROM kora.account_roles r"
+            " WHERE r.account_id = a.id) FROM kora.accounts a LIMIT 1"
+        ).fetchall()
+        for forbidden in (
+            "INSERT INTO kora.account_roles VALUES (gen_random_uuid(), 'admin')",
+            "UPDATE kora.accounts SET display_name = 'x'",
+            "DELETE FROM kora.accounts",
+            "SELECT 1 FROM kora.account_credentials",
+            "SELECT 1 FROM kora.consent_versions",
+        ):
+            with pytest.raises(psycopg.errors.InsufficientPrivilege):
+                conn.execute(forbidden)
+        conn.execute("RESET ROLE")

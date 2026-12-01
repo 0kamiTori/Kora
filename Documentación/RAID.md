@@ -13,12 +13,12 @@ Registro de riesgos, supuestos, incidencias y dependencias al 30/11/2026. Respon
 | --- | --- | --- | --- |
 | A1 | 30 h por persona por semana y entrega tentativa 14/01/2027 | Revisar capacidad y fecha con el equipo y la institución. Backend incluido dentro de esas horas. | Julian y John / provisional |
 | A2 | Piloto académico cerrado en Colombia con automóviles | Confirmar protocolo, población, autorización y entorno antes de participantes reales. | Julian y director / condicionado |
-| A3 | La base compartida para pruebas puede reproducirse localmente | Arrancar ambos servicios sobre una base aislada y comprobar el flujo alta v2 → portal. | Ambos / por comprobar |
+| A3 | La base compartida para pruebas puede reproducirse localmente | Arrancar ambos servicios sobre una base aislada y comprobar el flujo alta v2 → portal. | Ambos / comprobado en pruebas automatizadas el 01/12/2026 (WEB01, ver ESTADO.md); falta con ambas API por HTTP y desde Android |
 
 | ID | Incidencia o brecha actual | Criterio para resolver | Responsable / estado |
 | --- | --- | --- | --- |
 | I1 | Portal tiene flujos que aún consumen dobles de prueba | Vincular datos canónicos e integrar permisos y estados según la decisión de arquitectura. | John y backend / abierto |
-| I2 | Alta real cerrada y la base del portal fue verificada con rol propietario | Preparar rol mínimo, comprobar privilegios y pasar las puertas operativas de consentimiento sin tocar datos reales. | Ambos / abierto |
+| I2 | Alta real cerrada y la base del portal fue verificada con rol propietario | Preparar rol mínimo, comprobar privilegios y pasar las puertas operativas de consentimiento sin tocar datos reales. | Ambos / abierto. 01/12/2026: rol de lectura del portal propuesto y probado en base desechable (WEB01); sin aplicar en Neon |
 | I3 | Tirones Android PERF01 | Medir en dispositivo físico en modo profile, registrar causa, corrección y comparación. | Julian / abierto |
 | I4 | Guías y Word con cortes distintos | Sincronizar con evidencia, mantener antecedentes y renderizar los Word actualizados. | Ambos / abierto |
 | I5 | No hay sesión móvil, aprobación integral, biometría ni alertas desde Android | Historias independientes con pruebas de backend, cliente y escenario realista en entorno de prueba. | Ambos / abierto |

@@ -182,3 +182,15 @@ No confundir con la desconexión anterior: falló el GET previo de política, an
 ## Traspaso de desarrollo a Claude Code
 
 30/11/2026. Preparado el traspaso documental sobre la rama de integración con el portal en cc6925c. Incluye la guía de continuidad, RAID, arranque del CLI y procedencia del APK local. El punto de partida conserva los estados de implementación y las fechas de planificación.
+
+## WEB01: alta v2 visible en el portal por rol
+
+01/12/2026 · WEB01. Implementación asistida para John en la rama codex/web01-alta-visible-portal; revisión de Julian pendiente. Atiende la primera historia propuesta en TRASPASO_CLAUDE.md y el supuesto A3 del RAID.
+
+**Qué cambió.** La prueba de services/admin-api ya no escribe a mano el esquema kora. Ejecuta, con el intérprete de services/api y sin leer ningún .env, las migraciones 0001 y 0002, publica un consentimiento sintético test-web01-account-v1 y crea las cuentas con POST /api/v2/accounts en modo synthetic_test. Después consulta GET /api/v1/app-accounts con los cuatro roles. services/api no se modificó. La lectura queda auditada con accounts.viewed (script 004) y se propone el rol kora_portal_lectura (db/permisos/kora_lectura.sql).
+
+**Comprobado en este equipo**, en PostgreSQL 16 con PostGIS 3.7 de Docker, base local desechable kora_test_admin: 12 pruebas de admin-api aprobadas en dos pasadas consecutivas sobre la misma base. Un envío produce una cuenta; el reintento con la misma clave devuelve el mismo identificador. Administración ve todas con contacto enmascarado, verificación solo intención de conducir, operación sin contacto, auditoría 403. Ninguna respuesta ni la bitácora contienen el correo o el celular completos. public.accounts no cambia. El rol de lectura ejecuta la consulta del portal y recibe permiso denegado al insertar, actualizar o borrar en kora y al leer credenciales o el catálogo de consentimiento. Además: 89 pruebas de services/api sin omisiones con Python 3.12.16; portal con typecheck, lint, 23 unitarias y 24 E2E; Flutter 3.50.1 con análisis limpio y 34 pruebas.
+
+**Lo que no acredita.** La pantalla se probó con el adaptador simulado, no con las dos API levantadas por HTTP. No hubo prueba desde Android en este equipo. El rol de lectura se verificó con SET ROLE; services/admin-api sigue conectándose con un único rol y no se cambió ningún permiso en Neon. El workflow admin.yml aún no tiene resultado remoto. El reparto de accounts:view por rol sigue siendo propuesta sin respaldo del SRS. No se usó Neon ni datos reales; el alta real sigue cerrada; no se cierra RF01, F2 ni ninguna fase. Word no actualizados.
+
+**Entorno.** uv 0.13.10, Python 3.12.16, Docker 29.10.1, Flutter 3.50.1 con Dart 3.14.0, Android SDK 36 con herramientas de línea de comandos y licencias aceptadas; la compilación local de la APK no se había completado al registrar este cambio. scripts/integration.ps1 depende de rtk, que no está instalado aquí; se ejecutan los comandos subyacentes.

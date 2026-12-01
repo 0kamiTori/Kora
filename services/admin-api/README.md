@@ -111,6 +111,22 @@ Cubren sesión y permisos del portal, revisión de conductoras, consulta justifi
 sensibles, monitoreo de un viaje, alertas, enlace público, parámetros y solicitudes de datos.
 No cubren los casos REG01–REG11 del contrato de registro v2.
 
+La prueba de cuentas de la app (WEB01) usa la API compartida tal como es: `tests/alta_v2.py`
+se ejecuta con el intérprete de `services/api` (`uv run --frozen --project ../api`), aplica sus
+migraciones y crea las cuentas con el alta v2 sintética. Por eso necesita `uv`, una base con
+PostGIS y que el nombre de la base empiece por `kora_test_` en `127.0.0.1` o `localhost`; sin
+`uv` esos dos casos se omiten. Con Docker:
+
+```powershell
+docker run -d --name kora-test-pg -e POSTGRES_PASSWORD=solo_local_desechable `
+  -e POSTGRES_DB=kora_test_admin -p 127.0.0.1:55432:5432 postgis/postgis:16-3.7
+$env:TEST_DATABASE_URL = "postgresql://postgres:solo_local_desechable@127.0.0.1:55432/kora_test_admin"
+```
+
+`db/permisos/kora_lectura.sql` crea el rol `kora_portal_lectura`, con lectura únicamente de
+`kora.accounts` y `kora.account_roles`. No lo aplica `init-db`: requiere que el esquema `kora`
+exista y lo ejecuta quien administra la base.
+
 ## Supuestos y límites
 
 - **Cuentas de la app:** `GET /api/v1/app-accounts` solo lee `kora.accounts`; si el esquema

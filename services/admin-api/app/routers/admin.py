@@ -575,9 +575,15 @@ def list_app_accounts(
             """,
             (not only_drivers, limit, offset),
         )
+        scope = "drivers_only" if only_drivers else "all"
+        # Consulta de datos personales: queda quién, cuándo y cuánto, sin datos de cuentas.
+        add_audit(
+            cur, admin.actor, "accounts.viewed", "Cuentas de la app", scope,
+            None, f"Cuentas devueltas: {len(rows)}",
+        )
     return {
         "connected": True,
-        "scope": "drivers_only" if only_drivers else "all",
+        "scope": scope,
         "items": [
             {
                 "id": str(row["id"]),

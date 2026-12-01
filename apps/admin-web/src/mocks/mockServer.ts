@@ -411,15 +411,22 @@ const routes: Route[] = [
       const role = context.user?.role;
       const driversOnly = role === 'verifier';
       const showContact = role === 'super_admin' || role === 'verifier';
-      return {
-        connected: true,
-        scope: driversOnly ? 'drivers_only' : 'all',
-        items: db.appAccounts
-          .filter((account) => !driversOnly || account.intent === 'driver')
-          .map((account) =>
-            showContact ? account : { ...account, emailMasked: null, phoneMasked: null },
-          ),
-      };
+      const scope = driversOnly ? 'drivers_only' : 'all';
+      const items = db.appAccounts
+        .filter((account) => !driversOnly || account.intent === 'driver')
+        .map((account) =>
+          showContact ? account : { ...account, emailMasked: null, phoneMasked: null },
+        );
+      // Igual que el backend: la consulta queda en la bitácora, sin datos de las cuentas.
+      addAudit(
+        actorOf(context),
+        'accounts.viewed',
+        'Cuentas de la app',
+        scope,
+        null,
+        `Cuentas devueltas: ${items.length}`,
+      );
+      return { connected: true, scope, items };
     },
   },
 

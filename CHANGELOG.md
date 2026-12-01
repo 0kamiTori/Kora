@@ -1,5 +1,13 @@
 # Historial de cambios
 
+## 0.18 — 2026-12-01 — WEB01
+
+- WEB01, alta v2 sintética visible en el portal por rol. La prueba de services/admin-api deja de recrear kora.accounts a mano: el esquema lo crean las migraciones 0001 y 0002 y las cuentas el POST /api/v2/accounts de services/api en modo sintético, ejecutado con su propio intérprete (tests/alta_v2.py). Comprueba una cuenta por envío y por reintento con la misma clave, alcance y enmascarado para administración, verificación y operación, 403 para auditoría y que public.accounts no recibe filas. services/api no se modifica.
+- Cada consulta de Cuentas de la app queda en audit_log con la acción accounts.viewed: quién, cuándo, alcance y número de cuentas, sin datos de las cuentas. Script 004_auditoria_cuentas_app.sql; el portal muestra la acción en Auditoría.
+- Permiso mínimo propuesto para el portal sobre el esquema de la app: db/permisos/kora_lectura.sql crea el rol de grupo kora_portal_lectura con SELECT solo sobre kora.accounts y kora.account_roles. Una prueba comprueba que alcanza para la consulta y que no puede escribir ni leer credenciales o el catálogo de consentimiento. No se aplicó en Neon; atiende parte de I2 y P12.
+- Portal: prueba E2E app-accounts con los cuatro roles sobre el adaptador simulado; Playwright fija VITE_USE_MOCKS=true para que un .env.local no cambie el build de prueba. Workflow admin.yml para services/admin-api y apps/admin-web, pendiente de primer resultado remoto.
+- Pruebas locales del 01/12/2026 en PostGIS 16 desechable de Docker (misma imagen del CI): 12 de admin-api, dos pasadas; 89 de services/api sin omisiones; portal con typecheck, lint, 23 unitarias y 24 E2E; Flutter 34 aprobadas y dos capturas omitidas. Sin uso de Neon ni datos reales. No se probó con las dos API levantadas por HTTP ni desde el teléfono; revisión de Julian pendiente; ninguna fase cerrada.
+
 ## 0.17 — 2026-11-28 — CAM-2026-017
 
 - Incorporado el portal administrativo de John en apps/admin-web (React, TypeScript y Vite) y su API en services/admin-api (FastAPI con SQL directo), separada de la API compartida de services/api para que ambas convivan. Fusiona codex/consentimiento-cuenta-neon.

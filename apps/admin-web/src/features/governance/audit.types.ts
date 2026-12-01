@@ -13,7 +13,8 @@ export type AuditAction =
   | 'alert.acknowledged'
   | 'alert.resolved'
   | 'parameter.updated'
-  | 'privacy.status_changed';
+  | 'privacy.status_changed'
+  | 'accounts.viewed';
 
 export const AUDIT_ACTION_LABELS: Readonly<Record<AuditAction, string>> = {
   'auth.login': 'Inicio de sesión',
@@ -26,6 +27,7 @@ export const AUDIT_ACTION_LABELS: Readonly<Record<AuditAction, string>> = {
   'alert.resolved': 'Incidencia resuelta',
   'parameter.updated': 'Parámetro modificado',
   'privacy.status_changed': 'Solicitud de datos actualizada',
+  'accounts.viewed': 'Consulta de cuentas de la app',
 };
 
 export interface AuditEntry {
