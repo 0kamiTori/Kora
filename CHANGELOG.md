@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 0.27 — 2026-12-02 — Apertura del alta del piloto y primera invitación
+
+- Observado el 02/12/2026 con lecturas: la API de registro en Render responde registration_enabled true, política registration-v2-pilot y versión account-consent-v1; /health/ready 200. John configuró las variables de piloto.
+- Cargada una invitación de ensayo (un correo de prueba aportado por John, vigencia de 14 días) con kora_api.invitations y la clave del piloto. Después: 1 invitación vigente sin usar y 0 cuentas en kora.accounts.
+- Portal en Vercel (kora-ecru-tau.vercel.app): la página carga, una ruta interna responde 200, /api/v1 llega a la API del portal (401 sin sesión) y el paquete incluye la dirección WebSocket de Render. No se probó el inicio de sesión desde aquí.
+- Sin acreditar: ningún alta remota todavía; que la clave HMAC de Render coincida con la usada para la invitación solo se sabrá con el primer registro. La confirmación directa de Julian sigue registrada como pendiente en CONSENTIMIENTO_APROBACION.json; John informa que la dio.
+
 ## 0.26 — 2026-12-02 — Respaldo y operación del piloto
 
 - Preparada solicitud de seis confirmaciones del responsable y guía de cuatro bloques: API de registro/invitaciones en Render, API del portal en Render, Vercel y APK/teléfono. No se envió el mensaje ni se registró una respuesta nueva de Julian.
