@@ -234,3 +234,13 @@ No confundir con la desconexión anterior: falló el GET previo de política, an
 **Qué falta para crear una cuenta desde el teléfono.** Autorización de Julian, responsable del tratamiento, para habilitar el registro; texto final del consentimiento con proveedores y región confirmados, y política publicada en una dirección accesible; registrar account-consent-v1 con el comando y el rol propietario; definir en Render APP_ENV=pilot, REGISTRATION_MODE=pilot, REGISTRATION_CONSENT_VERSION y REGISTRATION_HMAC_KEY; cargar las invitaciones con la misma clave; instalar la APK y probar primero con participantes ficticias. Nada de esto incluye biometría, que John dejó para después.
 
 **Lo que no acredita.** Ninguna cuenta creada en Neon. La APK no se probó en un teléfono contra Render. El modo pilot no se ha ejecutado en remoto.
+
+## Consentimiento account-consent-v1 registrado en Neon
+
+02/12/2026. John informa la autorización de Julian para el registro del piloto, indica que Render está en Oregón y confirma los tres ajustes del texto.
+
+**Qué cambió.** Consentimiento y política actualizados en el repositorio. Versión account-consent-v1 registrada en kora.consent_versions como aprobada e inmutable; huella 6b5e4240586d9a18e768910399dcf70fd01c056e91629fec71df4d30e99da427.
+
+**Comprobado.** Consulta posterior a Neon: una versión, estado approved, 3733 caracteres, texto idéntico al del documento. 97 pruebas de services/api siguen aprobadas en local desde el cambio anterior; el código no cambió.
+
+**Lo que no acredita.** El alta no está habilitada: REGISTRATION_MODE en Render sigue en disabled y no hay invitaciones. La región de Render no se comprobó desde este equipo. La autorización y las confirmaciones constan por indicación de John; falta la confirmación escrita de Julian y la actualización de su evidencia. El procedimiento de supresión manual, el canal de derechos y el de incidentes no se han ensayado. No existe entorno de piloto separado: el piloto usará la base compartida de desarrollo. Un cambio del texto exige publicar una versión nueva.

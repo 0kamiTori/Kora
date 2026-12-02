@@ -23,7 +23,7 @@ Julian autorizó correo y teléfono para publicación, aceptó los plazos y elig
 
 01/12/2026 · REM01. Los pasos 3 y 4 tienen código y pruebas locales: modo pilot con guardas propias e invitaciones por huella de correo (migración 0003). No hay activación: los pasos 1, 2 y 5 a 8 siguen pendientes, igual que el despliegue HTTPS, el control de abuso para varios procesos y el rol mínimo. Detalle en ESTADO.md.
 
-02/12/2026. Comandos disponibles para los pasos 5 y 4, ambos con la credencial de migración y sin ejecutar todavía en Neon:
+02/12/2026. El paso 5 se ejecutó ese día: account-consent-v1 está registrado en Neon. Comandos de los pasos 5 y 4, ambos con la credencial de migración; el de invitaciones sigue sin ejecutar:
 
 ```
 python -m kora_api.consent publish --version account-consent-v1 < texto_aprobado.txt

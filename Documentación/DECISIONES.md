@@ -148,3 +148,7 @@ Seguimiento DEC64: el flujo con rol limitado y las 89 pruebas pasaron. La migrac
 ## Autorización informada para el registro del piloto
 
 02/12/2026 · DEC67. John informa que Julian, responsable declarado del tratamiento, autoriza comenzar el registro real del piloto cerrado. Se registra como indicación de John; conviene que Julian la confirme por escrito y que se actualice la evidencia de aprobación. No cubre biometría, que John dejó para después. Antes de publicar account-consent-v1 hay que cerrar el texto, que aún remite a proveedores y región por confirmar, y publicar la política.
+
+## Texto final de account consent v1
+
+02/12/2026 · DEC68. John confirma los ajustes al texto aprobado: proveedores y regiones reales, aceptación de las condiciones de Neon y Render para el piloto y supresión manual a solicitud por el responsable. Se registra la versión en Neon. La política declara de forma expresa los controles manuales o sin verificar en lugar de condicionar su publicación a ellos. Decisión informada por John; pendiente la confirmación escrita de Julian como responsable del tratamiento.

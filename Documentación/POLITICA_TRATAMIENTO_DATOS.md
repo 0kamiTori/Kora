@@ -1,6 +1,6 @@
 # Política de tratamiento de datos de cuenta de Köra
 
-28/11/2026 · CAM-2026-016 · **Contenido v1 aprobado por Julian el 28/11/2026 para el piloto académico cerrado, condicionado a completar pendientes técnicos antes de datos reales. No vigente ni habilitado para participantes.** Evidencia y revisión de origen en CONSENTIMIENTO_APROBACION.json. Vigencia: pendiente de publicación. Esta política acompaña la autorización de CONSENTIMIENTO_CUENTA_BORRADOR.md; no sustituye la implementación de sus procedimientos.
+02/12/2026 · **Versión v1, publicada para el piloto académico cerrado por invitación.** Contenido aprobado por Julian el 28/11/2026. El 02/12/2026 John informa que Julian autoriza habilitar el registro del piloto y confirma los proveedores y la supresión manual. Acompaña la autorización account-consent-v1 (texto en CONSENTIMIENTO_CUENTA_BORRADOR.md). Varios controles se operan de forma manual o no están verificados técnicamente; cada sección lo indica. Evidencia de la aprobación original en CONSENTIMIENTO_APROBACION.json.
 
 ## Responsable y atención
 
@@ -10,7 +10,7 @@ Contactos autorizados por Julian para publicación el 28/11/2026: correo y direc
 
 ## Alcance de esta versión
 
-Cuenta de pasajera y expresión de intención de solicitar habilitación como conductora, para personas de 18 años cumplidos o más en Colombia. Julian confirma un **piloto académico cerrado con personas invitadas**, sin registro público. Esta política no afirma que el registro real, acceso, eliminación de cuenta o atención de solicitudes estén disponibles hoy. La versión vigente del producto se mantiene en pruebas sintéticas; el control de invitaciones está pendiente de implementación.
+Cuenta de pasajera y expresión de intención de solicitar habilitación como conductora, para personas de 18 años cumplidos o más en Colombia. Julian confirma un **piloto académico cerrado con personas invitadas**, sin registro público. Solo puede registrarse quien recibió una invitación a su correo; el sistema guarda una huella del correo invitado, no el correo. El inicio de sesión y la eliminación automática de la cuenta aún no existen en la aplicación: las solicitudes se atienden por el canal de contacto.
 
 No se ofrece un servicio operativo de viajes por aceptar esta autorización. Las solicitudes documentales de conductora y su revisión tendrán información específica cuando se integren. Elegir conductora no otorga aprobación.
 
@@ -34,13 +34,13 @@ Las consultas y reclamos se dirigirán a **julianhernandoperezv@gmail.com**, ind
 
 Consultas: hasta 10 días hábiles desde su recibo; prórroga motivada informada hasta 5 días hábiles adicionales. Reclamos: hasta 15 días hábiles desde el día siguiente al recibo; prórroga motivada informada hasta 8 días hábiles adicionales. Se aplicarán además las reglas de subsanación, traslado y anotación del reclamo de la ley. No se exigirán pagos para ejercer estos derechos. [Ley 1581, arts. 14 y 15](https://jurinfo.jep.gov.co/normograma/compilacion/docs/ley_1581_2012.htm).
 
-Se explicará la procedencia de la eliminación, las excepciones justificadas y su ejecución. El plazo técnico propuesto de eliminación no ampliará los términos legales de atención ni diferirá indebidamente una supresión procedente. Debe existir un procedimiento probado, aunque inicialmente sea operado de forma manual por personal autorizado; no se prometerá una función automática aún inexistente.
+Se explicará la procedencia de la eliminación, las excepciones justificadas y su ejecución. El plazo técnico propuesto de eliminación no ampliará los términos legales de atención ni diferirá indebidamente una supresión procedente. La eliminación la ejecuta manualmente el responsable con la credencial de administración de la base; no existe una función automática y el procedimiento no se ha ensayado con una cuenta real.
 
-## Conservación acordada para implementar
+## Conservación acordada
 
-Julian aceptó los siguientes plazos el 28/11/2026. Son decisiones del proyecto, no plazos impuestos automáticamente por la ley ni capacidades ya comprobadas. No publicar esta política como vigente hasta verificar su cumplimiento, incluidos límites efectivos de copias del proveedor:
+Julian aceptó los siguientes plazos el 28/11/2026. Son decisiones y compromisos del proyecto, no plazos impuestos automáticamente por la ley. Se cumplen mediante operación manual; la columna de la derecha indica lo que aún no está automatizado ni verificado técnicamente, incluido el límite efectivo de las copias del proveedor:
 
-| Categoría | Plazo acordado | Condición pendiente |
+| Categoría | Plazo acordado | Pendiente de automatizar o verificar |
 |---|---|---|
 | Datos y credencial de cuenta | Mientras la cuenta esté activa; supresión o anonimización dentro de 30 días de aprobar la eliminación | Definir también cierre del piloto/inactividad y ejecutar dentro de los términos aplicables |
 | Prueba mínima de autorización | Hasta 2 años después del cierre | Validar necesidad y fundamento; acceso restringido, sin guardar contraseña |
@@ -48,24 +48,24 @@ Julian aceptó los siguientes plazos el 28/11/2026. Son decisiones del proyecto,
 | Copias de respaldo | Hasta 30 días | Confirmar plan real de Neon y de los demás almacenes; documentar excepciones justificadas |
 | Recibos de idempotencia | Vigencia funcional de 24 horas | Definir limpieza, separación de prueba de autorización y tratamiento tras cierre |
 
-No mantener datos indefinidamente por omisión. Cualquier conservación excepcional debe tener motivo, alcance, plazo y acceso restringido. Tras restaurar una copia deberán reaplicarse las eliminaciones pendientes antes de volver a operar. Los plazos acordados se publicarán cuando exista evidencia de cumplimiento. Debe fijarse además cómo se cerrarán las cuentas al terminar el piloto para evitar conservación indefinida.
+No mantener datos indefinidamente por omisión. Cualquier conservación excepcional debe tener motivo, alcance, plazo y acceso restringido. Tras restaurar una copia deberán reaplicarse las eliminaciones pendientes antes de volver a operar. Debe fijarse además cómo se cerrarán las cuentas al terminar el piloto para evitar conservación indefinida.
 
 ## Proveedores y acceso desde otros países
 
-Se prevé Neon como proveedor de base PostgreSQL. Su DPA describe tratamiento por cuenta del cliente; ese documento no demuestra por sí solo la aceptación contractual ni la adecuación del proyecto al régimen colombiano. Se comprobarán términos aplicables, subencargados, responsabilidades y medidas antes de datos reales. [DPA publicado por Neon](https://neon.com/pdf/DPA.pdf).
+La base PostgreSQL la administra Neon. Su DPA describe tratamiento por cuenta del cliente; ese documento no demuestra por sí solo la adecuación del proyecto al régimen colombiano. El 02/12/2026 John confirma que el proyecto acepta las condiciones de Neon y de Render para el piloto; no se ha hecho una revisión jurídica independiente de subencargados y medidas. [DPA publicado por Neon](https://neon.com/pdf/DPA.pdf).
 
-La conexión de desarrollo recibida identifica us-east-2: se infiere Ohio, Estados Unidos, conforme a la nomenclatura oficial. Debe confirmarse la región del entorno que realmente reciba participantes; kora_dev no es el entorno de piloto. La región de la base no demuestra que todos los procesos auxiliares se limiten a ella. [Regiones de Neon](https://neon.com/docs/introduction/regions).
+La base que recibe el piloto está en la región us-east-2 de AWS (Ohio, Estados Unidos), comprobada en el nombre del servidor el 02/12/2026. Es la base compartida de desarrollo del proyecto; no existe un entorno de piloto separado. La región de la base no demuestra que todos los procesos auxiliares se limiten a ella. [Regiones de Neon](https://neon.com/docs/introduction/regions).
 
-Falta seleccionar el alojamiento real de la API, copias y diagnósticos, y documentar proveedor/país/accesos. Se determinará si cada operación es transmisión por encargo o transferencia y el instrumento aplicable antes de efectuarla. Aceptar una casilla no sustituye ese análisis ni los acuerdos con proveedores. No se añade una autorización genérica para cualquier país o finalidad futura.
+La API del registro y la API del portal administrativo se alojan en Render, región de Oregón, Estados Unidos, según indica John. El portal administrativo se sirve desde Vercel, que reenvía las consultas del personal autorizado a la API; por él solo pasan datos de cuenta con el contacto enmascarado. Los diagnósticos de la API quedan en el almacenamiento temporal de Render. Estas operaciones se tratan como transmisión por encargo a proveedores fuera de Colombia, informada en la autorización; no se ha formalizado un instrumento adicional. Aceptar una casilla no sustituye los acuerdos con proveedores. No se añade una autorización genérica para cualquier país o finalidad futura.
 
 ## Seguridad y responsabilidades operativas
 
-La arquitectura exige que Android y web consuman la API mediante HTTPS; ninguna recibirá credenciales PostgreSQL. La API usará un rol limitado separado del operador de migraciones. Los accesos de Julian y John deberán ser nominativos, mínimos, revocables y registrados, con deber de confidencialidad. La preparación actual no acredita todos esos controles en un despliegue remoto.
+La arquitectura exige que Android y web consuman la API mediante HTTPS; ninguna recibirá credenciales PostgreSQL. La API usa un rol de base de datos limitado, separado del operador de migraciones, que no puede modificar ni borrar cuentas (comprobado el 01/12/2026). Los accesos de Julian y John deberán ser nominativos, mínimos, revocables y registrados, con deber de confidencialidad. Los usuarios actuales del portal son por rol y no nominativos; ese control está pendiente.
 
-Antes de participantes deben verificarse canal de incidentes, atención de derechos, restauración/borrado, permisos y separación del piloto. Las migraciones preservarán las autorizaciones históricas. La política y la prueba de consentimiento no se modificarán retroactivamente para ampliar finalidades.
+Siguen sin ensayo comprobado el canal de incidentes, la atención de derechos y la restauración y borrado; los permisos de base de datos sí se comprobaron. Las migraciones preservarán las autorizaciones históricas. La política y la prueba de consentimiento no se modificarán retroactivamente para ampliar finalidades.
 
 ## Publicación y cambios
 
-La política completa debe poder consultarse antes de aceptar y después desde la app o un enlace estable. Se comunicará cualquier modificación sustancial antes de aplicarla y se obtendrá nueva autorización cuando corresponda. Cambiar de base de datos no modifica por sí mismo la finalidad aceptada. Se publicarán versión y fecha efectiva al cerrar los pendientes.
+La política completa puede consultarse antes de aceptar y después en https://github.com/0kamiTori/Kora/blob/main/Documentaci%C3%B3n/POLITICA_TRATAMIENTO_DATOS.md Se comunicará cualquier modificación sustancial antes de aplicarla y se obtendrá nueva autorización cuando corresponda. Cambiar de base de datos no modifica por sí mismo la finalidad aceptada. Versión v1, efectiva desde el 02/12/2026.
 
 La estructura considera los contenidos mínimos de política y aviso descritos por la SIC; no constituye certificación de cumplimiento ni aprobación institucional. [Orientación oficial sobre política y aviso](https://sedeelectronica.sic.gov.co/publicaciones/boletin-juridico/concepto/politicas-de-tratamiento-de-datos-personales).

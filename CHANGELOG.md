@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 0.25 — 2026-12-02 — Consentimiento account-consent-v1 registrado
+
+- Registrada en la base compartida de Neon la versión account-consent-v1 como aprobada, con python -m kora_api.consent publish y el rol propietario. Huella SHA-256 del texto: 6b5e4240586d9a18e768910399dcf70fd01c056e91629fec71df4d30e99da427. Comprobado después: una sola versión en el catálogo, estado approved y texto idéntico al de CONSENTIMIENTO_CUENTA_BORRADOR.md.
+- Texto ajustado respecto al aprobado por Julian el 28/11/2026, con confirmación de John el 02/12/2026: proveedores y regiones reales (Neon en us-east-2 de AWS, comprobado en el nombre del servidor; Render en Oregón, según indica John), aceptación de las condiciones de los proveedores, supresión manual a solicitud y dirección de la política. La política pasa a versión v1 publicada y declara lo que se opera de forma manual o no está verificado.
+- El alta sigue cerrada: faltan las variables de piloto en Render y las invitaciones. Una clave HMAC nueva quedó en services/api/.env.render, fuera de Git. Julian no ha confirmado por escrito ni se actualizó CONSENTIMIENTO_APROBACION.json; no hubo revisión jurídica ni institucional. Ninguna fase cerrada; Word no actualizados.
+
 ## 0.24 — 2026-12-02 — Tablas y figuras para la sustentación
 
 - apps/admin-web/Tablas_y_figuras_APA7.docx: 13 tablas y 17 figuras del desarrollo web con formato APA séptima edición (número en negrita, título en cursiva, tablas sin líneas verticales y nota al pie). Las tablas salen de archivos del repositorio; las capturas, del portal en modo simulado con datos ficticios; los tres diagramas son de elaboración propia. Revisado convirtiéndolo a PDF con Word: 33 páginas. No reemplaza ni actualiza los documentos Word del proyecto.
