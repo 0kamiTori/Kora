@@ -1,6 +1,6 @@
 # Confirmación del responsable para el piloto cerrado de Köra
 
-02/12/2026 · DOC26. Solicitud preparada para obtener respaldo escrito. **No es una confirmación emitida por Julian**, ni acredita aceptación de condiciones en las cuentas de proveedores. Complementa la aprobación condicionada del 28/11, que se conserva en [CONSENTIMIENTO_APROBACION.json](CONSENTIMIENTO_APROBACION.json).
+02/12/2026 · DOC26. Solicitud preparada para obtener respaldo escrito; su resultado está en «Respaldo y cierre documental». **El texto de la solicitud no es una confirmación emitida por Julian**, ni acredita aceptación de condiciones en las cuentas de proveedores. Complementa la aprobación condicionada del 28/11, que se conserva en [CONSENTIMIENTO_APROBACION.json](CONSENTIMIENTO_APROBACION.json).
 
 ## Alcance de la confirmación
 
@@ -30,6 +30,6 @@ No se ha enviado este mensaje mediante herramientas ni se ha recibido una respue
 
 ## Respaldo y cierre documental
 
-Registrar fecha, responsable, seis puntos confirmados o excepciones, referencia privada de la respuesta y revisión exacta del texto. Las indicaciones de John registradas el 02/12 se conservan como tales; no se convierten en una respuesta directa de Julian. La aprobación del 28/11 no cubre silenciosamente los cambios materiales posteriores. El estado actual de esta solicitud es **pendiente de respuesta directa o evidencia aportada**.
+Registrar fecha, responsable, seis puntos confirmados o excepciones, referencia privada de la respuesta y revisión exacta del texto. Las indicaciones de John registradas el 02/12 se conservan como tales; no se convierten en una respuesta directa de Julian. La aprobación del 28/11 no cubre silenciosamente los cambios materiales posteriores. Estado al 02/12/2026: **seis puntos confirmados por Julian, sin excepciones, según lo transmite John ese día**. La respuesta original de Julian no está en el repositorio; John debe conservarla en privado. Julian puede ratificarla aquí con un commit propio.
 
 Los pasos operativos y su evidencia están en [OPERACION_PILOTO_CERRADO.md](OPERACION_PILOTO_CERRADO.md). No se modifica aquí el texto de consentimiento ya registrado ni la fila inmutable de Neon.

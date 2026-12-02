@@ -1,6 +1,6 @@
 # Documentación vigente de Köra
 
-Seguimiento del piloto al 02/12/2026: [seis puntos de confirmación del responsable](CONFIRMACION_RESPONSABLE_PILOTO.md) y [cuatro bloques de operación en Render, Vercel y Android](OPERACION_PILOTO_CERRADO.md). Solicitud pendiente de respuesta; no acredita activación remota.
+Seguimiento del piloto al 02/12/2026: [seis puntos de confirmación del responsable](CONFIRMACION_RESPONSABLE_PILOTO.md) y [cuatro bloques de operación en Render, Vercel y Android](OPERACION_PILOTO_CERRADO.md). Seis puntos confirmados el 02/12/2026 según transmite John; registro del piloto abierto ese día.
 
 
 Preparación de datos de cuenta CAM-2026-016: [política de contenido aprobado](POLITICA_TRATAMIENTO_DATOS.md), [autorización de contenido aprobado](CONSENTIMIENTO_CUENTA_BORRADOR.md) y [pasos para el consentimiento remoto con Neon](CONSENTIMIENTO_NEON_PREPARACION.md). Contenido aprobado por Julian bajo condición de completar pendientes técnicos; todavía no vigente para participantes; responsable con domicilio en Bucaramanga, Santander, Colombia, contactos/plazos/piloto cerrado confirmados y preparación operativa pendiente.

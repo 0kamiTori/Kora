@@ -31,7 +31,9 @@
   "remote_registration_enabled": false,
   "note": "Source hashes identify the reviewed repository documents before approval metadata updates; they are not an approved consent row in Neon or participant receipts.",
   "pilot_confirmation_request_2026_12_02": {
-    "status": "pending_direct_written_confirmation",
+    "status": "confirmed_as_relayed_by_john",
+    "date_confirmed": "2026-12-02",
+    "confirmation_source": "John states in the project session on 2026-12-02 that Julian confirms the six points. Julian's original reply is not attached to the repository and was not seen by the assistant that recorded this.",
     "date_requested": "2026-12-02",
     "source": "User request to prepare repository changes and written confirmation request",
     "request_document": "Documentación/CONFIRMACION_RESPONSABLE_PILOTO.md",
@@ -52,12 +54,12 @@
       }
     ],
     "points": {
-      "real_closed_account_only_pilot": "pending",
-      "final_consent_and_policy_changes": "pending",
-      "neon_and_render_conditions": "pending",
-      "attention_channel_and_manual_deletion": "pending",
-      "shared_development_database": "pending",
-      "generic_uninvited_message": "pending"
+      "real_closed_account_only_pilot": "confirmed_relayed",
+      "final_consent_and_policy_changes": "confirmed_relayed",
+      "neon_and_render_conditions": "confirmed_relayed",
+      "attention_channel_and_manual_deletion": "confirmed_relayed",
+      "shared_development_database": "confirmed_relayed",
+      "generic_uninvited_message": "confirmed_relayed"
     },
     "reported_by_john": "Authorization and provider/text changes reported in the repository on 2026-12-02; not a direct response attached to this request",
     "direct_confirmation_received_in_this_task": false,

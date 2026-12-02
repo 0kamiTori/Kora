@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## 0.28 — 2026-12-02 — Confirmación del responsable registrada
+
+- John transmite el 02/12/2026 que Julian confirma los seis puntos de CONFIRMACION_RESPONSABLE_PILOTO.md, sin excepciones. Registrado en CONSENTIMIENTO_APROBACION.json como confirmado por transmisión de John; la respuesta original no está en el repositorio. No cambia el texto de account-consent-v1 ni la fila de Neon. La aprobación del 28/11 se conserva.
+
 ## 0.27 — 2026-12-02 — Apertura del alta del piloto y primera invitación
 
 - Observado el 02/12/2026 con lecturas: la API de registro en Render responde registration_enabled true, política registration-v2-pilot y versión account-consent-v1; /health/ready 200. John configuró las variables de piloto.
