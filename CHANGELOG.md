@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 0.23 — 2026-12-02 — Preparación del alta remota desde la app
+
+- Comando de operación python -m kora_api.consent publish --version X: lee el texto aprobado de la entrada estándar y lo registra como versión aprobada e inmutable con su huella SHA-256. No reemplaza versiones existentes, rechaza versiones test fuera de APP_ENV=test y versiones reales dentro de pruebas, y no habilita el alta por sí solo. 97 pruebas de services/api aprobadas en PostGIS desechable.
+- App Android: sin cambios de código. ApiConfig ya admite una API remota con HTTPS y ruta /api/v2 cuando no es integración sintética. flutter build apk --debug --dart-define=KORA_API_BASE_URL=https://kora-api-vpvv.onrender.com/api/v2 compiló en este equipo; no se instaló en ningún teléfono.
+- No se publicó ningún consentimiento en Neon, no se cargaron invitaciones y el alta sigue cerrada en Render. La evidencia de aprobación de Julian no concede autorización para habilitar el registro real y condiciona los datos reales a completar pendientes; el texto aprobado aún remite a proveedores y región por confirmar. Abrir el alta requiere su autorización como responsable del tratamiento.
+
 ## 0.22 — 2026-12-02 — Portal en Vercel
 
 - apps/admin-web/vercel.json: Vercel reenvía /api al servicio de services/admin-api desplegado por John en Render y sirve index.html en las demás rutas, para que la cookie de sesión sea del mismo sitio y las rutas internas no den 404 al recargar. El WebSocket se conecta directo a Render. Comprobado el 02/12/2026 desde este equipo: salud de ambos servicios de Render, preparación lista con 0003 y conexiones a Neon con kora_api_app y kora_portal_app. El inicio de sesión del portal desde Vercel no está verificado.

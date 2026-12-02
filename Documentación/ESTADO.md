@@ -224,3 +224,13 @@ No confundir con la desconexión anterior: falló el GET previo de política, an
 **Comprobado.** migrate current y check; preparación lista con el rol nuevo de la API; el portal en proceso inicia, renueva y cierra sesión y lee sus módulos con el rol nuevo. Las operaciones fuera de permiso probadas devuelven permiso denegado. El listado de concesiones de ambos roles coincide con los scripts.
 
 **Lo que no acredita.** Los servicios de Render no usan todavía estos roles. No se probaron escrituras operativas del portal con el rol nuevo en Neon, ni un alta con kora_api_app en remoto; ese flujo solo está probado en local con el propietario de la base desechable. Tras cada migración o script que cree tablas hay que repetir los scripts de permisos. init-db, create-admin, retire-pilot, las migraciones y la carga de invitaciones siguen requiriendo el propietario.
+
+## Preparación del alta remota desde la app
+
+02/12/2026. John pidió conectar la app con la base de Neon para crear cuentas visibles en el portal.
+
+**Qué hay.** services/api está desplegada por John en Render con HTTPS, conectada a Neon con kora_api_app y en revisión 0003; comprobado desde este equipo con /health/ready y la política, que informa registro cerrado. El portal lee kora.accounts de la misma base. La app se compila contra esa API con KORA_API_BASE_URL. Existen los comandos para registrar la versión de consentimiento y cargar invitaciones.
+
+**Qué falta para crear una cuenta desde el teléfono.** Autorización de Julian, responsable del tratamiento, para habilitar el registro; texto final del consentimiento con proveedores y región confirmados, y política publicada en una dirección accesible; registrar account-consent-v1 con el comando y el rol propietario; definir en Render APP_ENV=pilot, REGISTRATION_MODE=pilot, REGISTRATION_CONSENT_VERSION y REGISTRATION_HMAC_KEY; cargar las invitaciones con la misma clave; instalar la APK y probar primero con participantes ficticias. Nada de esto incluye biometría, que John dejó para después.
+
+**Lo que no acredita.** Ninguna cuenta creada en Neon. La APK no se probó en un teléfono contra Render. El modo pilot no se ha ejecutado en remoto.
