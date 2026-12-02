@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## 0.22 — 2026-12-02 — Portal en Vercel
+
+- apps/admin-web/vercel.json: Vercel reenvía /api al servicio de services/admin-api desplegado por John en Render y sirve index.html en las demás rutas, para que la cookie de sesión sea del mismo sitio y las rutas internas no den 404 al recargar. El WebSocket se conecta directo a Render. Comprobado el 02/12/2026 desde este equipo: salud de ambos servicios de Render, preparación lista con 0003 y conexiones a Neon con kora_api_app y kora_portal_app. El inicio de sesión del portal desde Vercel no está verificado.
+
 ## 0.21 — 2026-12-01 — Migración 0003 y roles de ejecución en Neon
 
 - Con autorización de John se aplicó 0003_pilot_invitations en la base compartida de Neon con python -m kora_api.migrate upgrade; current informa 0003 (head), check no detecta deriva y la comprobación de preparación responde lista. La tabla de invitaciones y kora.accounts quedan vacías; el alta sigue cerrada.
