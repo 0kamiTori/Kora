@@ -29,5 +29,41 @@
     "Biometrics, identity documents, location or trips"
   ],
   "remote_registration_enabled": false,
-  "note": "Source hashes identify the reviewed repository documents before approval metadata updates; they are not an approved consent row in Neon or participant receipts."
+  "note": "Source hashes identify the reviewed repository documents before approval metadata updates; they are not an approved consent row in Neon or participant receipts.",
+  "pilot_confirmation_request_2026_12_02": {
+    "status": "pending_direct_written_confirmation",
+    "date_requested": "2026-12-02",
+    "source": "User request to prepare repository changes and written confirmation request",
+    "request_document": "Documentación/CONFIRMACION_RESPONSABLE_PILOTO.md",
+    "operations_document": "Documentación/OPERACION_PILOTO_CERRADO.md",
+    "consent_version": "account-consent-v1",
+    "policy_version": "v1",
+    "consent_body_sha256": "6b5e4240586d9a18e768910399dcf70fd01c056e91629fec71df4d30e99da427",
+    "reviewed_documents": [
+      {
+        "path": "Documentación/CONSENTIMIENTO_CUENTA_BORRADOR.md",
+        "source_commit": "aeb178ea8ec63880fbf00406fc1aae82fb23c50e",
+        "sha256": "a6b66b9e6d5d061bbeb47c9b74a48b37bf3f24cd5efb32a1b8fba33ddc653bff"
+      },
+      {
+        "path": "Documentación/POLITICA_TRATAMIENTO_DATOS.md",
+        "source_commit": "aeb178ea8ec63880fbf00406fc1aae82fb23c50e",
+        "sha256": "17fe3cebfc94a6725c1fa5886a99a13be04dc0e95e875b91a84b9cfff0d65819"
+      }
+    ],
+    "points": {
+      "real_closed_account_only_pilot": "pending",
+      "final_consent_and_policy_changes": "pending",
+      "neon_and_render_conditions": "pending",
+      "attention_channel_and_manual_deletion": "pending",
+      "shared_development_database": "pending",
+      "generic_uninvited_message": "pending"
+    },
+    "reported_by_john": "Authorization and provider/text changes reported in the repository on 2026-12-02; not a direct response attached to this request",
+    "direct_confirmation_received_in_this_task": false,
+    "external_message_sent": false,
+    "technical_guard_added": false,
+    "deployment_or_remote_activation_performed_in_this_task": false,
+    "note": "Preserves the original 2026-11-28 approval and its reviewed-source hashes. Never replace that evidence with an unsigned template."
+  }
 }
