@@ -1,5 +1,12 @@
 # Estado del proyecto
-28/11/2026 · revisión documental 0.16 · CAM-2026-016. Las actualizaciones DB01/API02/APP03 recogen sus evidencias; los apartados anteriores conservan antecedentes.
+
+## Respaldo del responsable y operación del piloto DOC26
+
+02/12/2026 · DOC26. Actualización del respaldo y preparación operativa del piloto. Los seis puntos pedidos a Julian (apertura de cuenta por invitación, texto final, condiciones de Neon/Render, atención/supresión manual, base de desarrollo compartida y respuesta genérica a no invitadas) quedan como solicitud pendiente en CONFIRMACION_RESPONSABLE_PILOTO.md y CONSENTIMIENTO_APROBACION.json. No se sustituye la aprobación del 28/11 ni se inventa una respuesta nueva de Julian. La confirmación es respaldo documental, no una bandera o nueva guarda técnica.
+
+El código de REM01 y la respuesta CONTACT_NOT_AVAILABLE ya existen en main. OPERACION_PILOTO_CERRADO.md separa cuatro bloques: Render para registro/invitaciones, Render para portal, Vercel y APK/prueba física. Son tareas por verificar o ejecutar, no resultados de esta actualización. Se conservó el cuerpo de account-consent-v1 con SHA256 6b5e4240586d9a18e768910399dcf70fd01c056e91629fec71df4d30e99da427; no se reescribió el consentimiento inmutable ni se accedió a Neon, Render, Vercel o al teléfono. La documentación declara la base compartida como situación actual y pide respaldo para usarla en piloto; no crea aislamiento ni informa una aceptación ya recibida. Sin datos reales, cambios de contratos, código de producto, presupuesto, calendario o cierre de fase. Word del registro de cambios continúa pendiente de actualización verificada.
+
+02/12/2026 · revisión documental 0.26 · DOC26. Las actualizaciones específicas recogen sus evidencias; los apartados anteriores conservan antecedentes.
 
 ## Preparación de consentimiento de cuenta para Neon
 

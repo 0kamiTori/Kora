@@ -41,3 +41,5 @@ Poner en operación el procedimiento de derechos; implementar los plazos acordad
 La revisión debe confirmar que el texto coincide con lo que el sistema realmente hace. Hasta entonces, la política del servicio mantendrá registration_enabled=false y consent=null para personas reales. Los ejemplos habilitados con versión test-account-consent-v1 solo se usarán en pruebas aisladas; no son autorización para usar el consentimiento de prueba con participantes.
 
 Referencia para revisión: [Ley 1581 de 2012, artículos 8, 9, 12 y 14 a 17](https://cancilleria.gov.co/normograma/compilacion/docs/ley_1581_2012.htm). Se consultan para derechos, información y prueba de autorización, sin afirmar que el borrador cubra todas las obligaciones del proyecto.
+
+Respaldo documental DOC26 (02/12/2026): los seis puntos ampliados se solicitan en [CONFIRMACION_RESPONSABLE_PILOTO.md](CONFIRMACION_RESPONSABLE_PILOTO.md); su respuesta directa sigue pendiente y no se presume por el encargo de editar el repositorio. La aprobación del 28/11 se conserva con su alcance original. Este seguimiento no cambia el texto mostrado a participantes ni sobrescribe account-consent-v1.

@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 0.26 — 2026-12-02 — Respaldo y operación del piloto
+
+- Preparada solicitud de seis confirmaciones del responsable y guía de cuatro bloques: API de registro/invitaciones en Render, API del portal en Render, Vercel y APK/teléfono. No se envió el mensaje ni se registró una respuesta nueva de Julian.
+- Conservada la aprobación del 28/11 y el cuerpo inmutable de account-consent-v1 con su huella; seguimiento ampliado pendiente en CONSENTIMIENTO_APROBACION.json. Corregida la guía antigua que aún describía el modo pilot como no implementado.
+- Sin cambios de código de producto, contratos, secretos, configuración remota, cuentas, invitaciones o datos Neon. No se cierra fase. Registro Word pendiente de actualización verificada.
+
 ## 0.25 — 2026-12-02 — Consentimiento account-consent-v1 registrado
 
 - Registrada en la base compartida de Neon la versión account-consent-v1 como aprobada, con python -m kora_api.consent publish y el rol propietario. Huella SHA-256 del texto: 6b5e4240586d9a18e768910399dcf70fd01c056e91629fec71df4d30e99da427. Comprobado después: una sola versión en el catálogo, estado approved y texto idéntico al de CONSENTIMIENTO_CUENTA_BORRADOR.md.

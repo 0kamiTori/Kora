@@ -1,5 +1,12 @@
 # Decisiones vigentes
 
+## DEC69 Respaldo documental y operación del piloto
+
+02/12/2026 · DOC26. Actualización del respaldo y preparación operativa del piloto. Los seis puntos pedidos a Julian (apertura de cuenta por invitación, texto final, condiciones de Neon/Render, atención/supresión manual, base de desarrollo compartida y respuesta genérica a no invitadas) quedan como solicitud pendiente en CONFIRMACION_RESPONSABLE_PILOTO.md y CONSENTIMIENTO_APROBACION.json. No se sustituye la aprobación del 28/11 ni se inventa una respuesta nueva de Julian. La confirmación es respaldo documental, no una bandera o nueva guarda técnica.
+
+El código de REM01 y la respuesta CONTACT_NOT_AVAILABLE ya existen en main. OPERACION_PILOTO_CERRADO.md separa cuatro bloques: Render para registro/invitaciones, Render para portal, Vercel y APK/prueba física. Son tareas por verificar o ejecutar, no resultados de esta actualización. Se conservó el cuerpo de account-consent-v1 con SHA256 6b5e4240586d9a18e768910399dcf70fd01c056e91629fec71df4d30e99da427; no se reescribió el consentimiento inmutable ni se accedió a Neon, Render, Vercel o al teléfono. La documentación declara la base compartida como situación actual y pide respaldo para usarla en piloto; no crea aislamiento ni informa una aceptación ya recibida. Sin datos reales, cambios de contratos, código de producto, presupuesto, calendario o cierre de fase. Word del registro de cambios continúa pendiente de actualización verificada.
+
+
 ## Consentimiento de cuenta CAM 2026 016
 
 DEC65 · Julian solicita dejar preparado el consentimiento para un futuro registro con Neon. Se prepara política de datos de cuenta y ruta de publicación, conservando su responsabilidad declarada y excluyendo biometría/documentos/viajes. Julian autorizó publicar julianhernandoperezv@gmail.com y +57 3212632815, aceptó los plazos propuestos y confirmó piloto académico cerrado. Domicilio confirmado en Bucaramanga, Santander, Colombia; identificación/contacto completos y puesta en operación pendiente; Julian aprobó posteriormente y de forma expresa el contenido de consentimiento y política, condicionado a completar pendientes técnicos antes de datos reales; evidencia en CONSENTIMIENTO_APROBACION.json. No se atribuye aprobación institucional ni autorización de participantes. API y Neon mantienen sus guardas actuales. La activación remota requiere historia posterior, no una excepción al modo sintético. Fuentes y criterios en POLITICA_TRATAMIENTO_DATOS.md y CONSENTIMIENTO_NEON_PREPARACION.md. Fechas y presupuesto sin cambios.

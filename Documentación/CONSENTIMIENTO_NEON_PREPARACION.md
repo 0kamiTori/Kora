@@ -11,8 +11,8 @@ Julian autorizó correo y teléfono para publicación, aceptó los plazos y elig
 ## Ruta técnica para una historia posterior
 
 1. Conservar la aprobación de contenido registrada; completar información operativa y de proveedores sin alterar silenciosamente el alcance aprobado. Revisar cualquier cambio material del texto. Publicar política en dirección estable accesible desde Android y web. Preparar Word de revisión con la misma redacción y registro de cambios.
-2. Seleccionar y separar entorno remoto de piloto, sus secretos y proveedores; no reutilizar kora_dev como si ya fuese producción. Registrar región, tratamiento internacional, retención de backups y condiciones del proveedor. No trasladar las cuentas sintéticas al piloto.
-3. Diseñar una historia explícita de alta remota: hoy REGISTRATION_MODE solo acepta disabled o synthetic_test, y este último exige PostgreSQL local y correos .invalid. Añadir una política real aprobada a Neon no habilita el alta. No quitar estas guardas para forzar la conexión.
+2. La situación registrada el 02/12 es una base Neon de desarrollo compartida por ambas API, sin entorno de piloto separado. Solicitar el respaldo explícito del responsable sobre ese uso en CONFIRMACION_RESPONSABLE_PILOTO.md; no presentarlo como aislamiento técnico. Separar credenciales de operación/migración, registrar región y retención de copias, y mantener pruebas destructivas exclusivamente en bases locales desechables. No trasladar cuentas sintéticas al piloto ni asumir que kora_dev es la base desplegada.
+3. REM01 ya implementa REGISTRATION_MODE=pilot con guardas propias e invitaciones. synthetic_test conserva su restricción local y correos .invalid. Añadir una política a Neon no habilita el registro: comprobar el despliegue y configurar deliberadamente el modo del piloto según OPERACION_PILOTO_CERRADO.md. No relajar las guardas sintéticas.
 4. Implementar y probar una activación deliberada de piloto, con autorización de entorno, controles de abuso, despliegue HTTPS, acceso administrativo mínimo y atención de incidentes. Revisar cómo validar invitaciones si se escoge piloto cerrado. No inventar variables de activación todavía inexistentes.
 5. Con el operador de migración, registrar una versión real nueva e inmutable (identificador candidato account-consent-v1, sin prefijo test), texto aprobado completo, huella y aprobación/fecha efectivas. Mantener al rol de API sin escritura de consent_versions; conservar el trigger 0002 con SECURITY DEFINER, search_path fijo y EXECUTE explícito. No modificar filas aprobadas anteriores ni insertar el texto de prueba en Neon.
 6. Configurar la API para servir exactamente esa versión. Conectar la APK a la API HTTPS, nunca directamente al pooler PostgreSQL. HMAC, contraseña del rol y credencial propietaria permanecen fuera de APK/Git/documentos.
@@ -44,3 +44,8 @@ El primero exige el texto final completo; el segundo, la REGISTRATION_HMAC_KEY q
 ## Evidencia de prueba física de cambio de consentimiento
 
 Julian afirma haber observado en el teléfono el nuevo texto, casilla desmarcada y solicitud de aceptar de nuevo. Ese reporte es distinto de la prueba controlada de respuesta perdida: aún no se ha correlacionado con una modificación de versión de servidor. No marcar ese caso como verificado de extremo a extremo por el reporte aislado.
+
+
+## Seguimiento DOC26 del 02 de diciembre
+
+La confirmación ampliada del responsable aporta respaldo escrito; no añade una variable o bloqueo de software. Solicitud y seis puntos en CONFIRMACION_RESPONSABLE_PILOTO.md. Las cuatro tareas operativas están en OPERACION_PILOTO_CERRADO.md. La aprobación original del 28/11 y los reportes de John se conservan; no se registró una respuesta nueva ni se operaron servicios remotos en esta tarea.
