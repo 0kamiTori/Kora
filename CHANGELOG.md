@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## 0.24 — 2026-12-02 — Tablas y figuras para la sustentación
+
+- apps/admin-web/Tablas_y_figuras_APA7.docx: 13 tablas y 17 figuras del desarrollo web con formato APA séptima edición (número en negrita, título en cursiva, tablas sin líneas verticales y nota al pie). Las tablas salen de archivos del repositorio; las capturas, del portal en modo simulado con datos ficticios; los tres diagramas son de elaboración propia. Revisado convirtiéndolo a PDF con Word: 33 páginas. No reemplaza ni actualiza los documentos Word del proyecto.
+- John informa el 02/12/2026 que Julian autoriza habilitar el registro real del piloto. Se registra como indicación de John, sin verificación independiente ni cambio en CONSENTIMIENTO_APROBACION.json. No se publicó el consentimiento ni se abrió el alta: sigue faltando el texto final con proveedores y región confirmados y la política publicada.
+
 ## 0.23 — 2026-12-02 — Preparación del alta remota desde la app
 
 - Comando de operación python -m kora_api.consent publish --version X: lee el texto aprobado de la entrada estándar y lo registra como versión aprobada e inmutable con su huella SHA-256. No reemplaza versiones existentes, rechaza versiones test fuera de APP_ENV=test y versiones reales dentro de pruebas, y no habilita el alta por sí solo. 97 pruebas de services/api aprobadas en PostGIS desechable.

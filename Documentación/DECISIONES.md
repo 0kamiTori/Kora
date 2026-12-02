@@ -144,3 +144,7 @@ Seguimiento DEC64: el flujo con rol limitado y las 89 pruebas pasaron. La migrac
 ## Alta de piloto por lista de correos invitados
 
 01/12/2026 · DEC66. John asume el alta remota y elige validar el piloto cerrado con una lista de correos invitados en lugar de un código. Motivo: no cambia el contrato v2 ni la pantalla de Android y no guarda correos antes del consentimiento, solo su huella HMAC. Consecuencias: la respuesta a una persona no invitada coincide con la de contacto ocupado; las invitaciones dependen de REGISTRATION_HMAC_KEY. El modo pilot se añade junto a las guardas existentes, sin relajarlas. Pendiente la revisión de Julian.
+
+## Autorización informada para el registro del piloto
+
+02/12/2026 · DEC67. John informa que Julian, responsable declarado del tratamiento, autoriza comenzar el registro real del piloto cerrado. Se registra como indicación de John; conviene que Julian la confirme por escrito y que se actualice la evidencia de aprobación. No cubre biometría, que John dejó para después. Antes de publicar account-consent-v1 hay que cerrar el texto, que aún remite a proveedores y región por confirmar, y publicar la política.
