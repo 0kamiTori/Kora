@@ -15,9 +15,11 @@ class HttpRegistrationRepository implements RegistrationRepository {
           dio ??
           Dio(
             BaseOptions(
-              connectTimeout: const Duration(seconds: 8),
+              // El servicio alojado puede tardar cerca de un minuto en
+              // responder la primera petición tras un periodo sin uso.
+              connectTimeout: const Duration(seconds: 20),
               sendTimeout: const Duration(seconds: 10),
-              receiveTimeout: const Duration(seconds: 15),
+              receiveTimeout: const Duration(seconds: 70),
               followRedirects: false,
               validateStatus: (_) => true,
               responseType: ResponseType.json,

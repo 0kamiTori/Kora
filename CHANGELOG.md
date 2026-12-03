@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 0.29 — 2026-12-03 — App: espera del primer arranque del servicio y textos de piloto
+
+- John informa que la casilla de consentimiento aparecía bloqueada en el teléfono. La casilla solo se habilita cuando la app obtiene la política con el registro abierto; el servidor la entregaba abierta (comprobado). Causa probable, no confirmada en el dispositivo: la primera petición a Render tras un periodo sin uso supera los 8 y 15 segundos que esperaba la app.
+- apps/mobile: espera de conexión 20 s y de respuesta 70 s; aviso mientras consulta; el encabezado indica piloto por invitación cuando el registro está abierto en lugar de «permanece cerrado»; el botón dice «Crear cuenta» fuera del modo sintético. El contrato v2 y la lógica de consentimiento no cambian: casilla desmarcada y aceptación expresa.
+- flutter analyze sin hallazgos y 34 pruebas aprobadas, 2 omitidas; APK debug compilada contra la API de Render. Sin probar en teléfono.
+
 ## 0.28 — 2026-12-02 — Confirmación del responsable registrada
 
 - John transmite el 02/12/2026 que Julian confirma los seis puntos de CONFIRMACION_RESPONSABLE_PILOTO.md, sin excepciones. Registrado en CONSENTIMIENTO_APROBACION.json como confirmado por transmisión de John; la respuesta original no está en el repositorio. No cambia el texto de account-consent-v1 ni la fila de Neon. La aprobación del 28/11 se conserva.

@@ -125,6 +125,8 @@ class _RegistrationPageState extends ConsumerState<RegistrationPage> {
         OnboardingNotice(
           text: ref.watch(apiConfigProvider).synthetic
               ? 'Entorno de pruebas · Utiliza exclusivamente datos ficticios y correo terminado en .invalid.'
+              : registration.policy?.enabled == true
+              ? 'Piloto cerrado por invitación · Colombia. Regístrate con el correo que fue invitado.'
               : 'Primera entrega · Colombia · Automóviles. El registro con datos reales permanece cerrado.',
         ),
         if (registration.created != null)
@@ -151,6 +153,10 @@ class _RegistrationPageState extends ConsumerState<RegistrationPage> {
           )
         else ...[
           if (registration.loading) const LinearProgressIndicator(),
+          if (registration.loading)
+            const OnboardingNotice(
+              text: 'Consultando el servicio. La primera consulta puede tardar hasta un minuto.',
+            ),
           if (!registration.loading &&
               registration.policy?.enabled != true &&
               !registration.pending)
@@ -384,7 +390,9 @@ class _RegistrationPageState extends ConsumerState<RegistrationPage> {
                         : registration.pending
                         ? 'Reintentar el mismo envío'
                         : registration.policy?.enabled == true
-                        ? 'Crear cuenta de prueba'
+                        ? ref.watch(apiConfigProvider).synthetic
+                              ? 'Crear cuenta de prueba'
+                              : 'Crear cuenta'
                         : 'Revisar mis datos',
                   ),
                 ),
