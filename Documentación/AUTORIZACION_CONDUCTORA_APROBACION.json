@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-04",
+  "timezone": "America/Bogota",
+  "approved_by": "Julian Hernando Perez Villamizar",
+  "source": "Explicit user message in project conversation",
+  "statement_verbatim": "Apruebo el texto y confirmo los diez puntos",
+  "status": "content_and_ten_points_approved_pending_operational_publication",
+  "authorization_version_for_publication": "driver-authorization-v1",
+  "reviewed_source": {
+    "path": "Documentación/AUTORIZACION_CONDUCTORA_BORRADOR.md",
+    "commit": "10e22f815ab3c5377d51840c058dd0440071d840",
+    "file_sha256": "d90b3a8be755083817db43725c1d5e700eed4f249b23b4f2f19a9f951d73ed0b"
+  },
+  "approved_text_sha256": "4273957f791f609c12c7c4e37ac4b1afd8c6c24a54499d8aa8449f46711908d2",
+  "approved_text_characters": 2341,
+  "ten_points_confirmed": {
+    "1_new_data": "Text-only identity, license and automobile information; no photos, biometrics or location",
+    "2_purpose": "Administrative review of driver profile in closed academic pilot",
+    "3_separate_authorization": "Approved text, separate from account consent, accepted by applicant before sending",
+    "4_reviewers_and_visibility": "Julian or John using verificacion@kora.internal; full document and license numbers",
+    "5_retention": "Rejected/withdrawn applications deleted with account or on request, under approved text and proposed 30-day maximum; operational execution pending",
+    "6_review_and_appeals": "Approve, request corrections or reject with reason; maximum two appeals; 30-day wait after definitive rejection",
+    "7_minimum_requirements": "B1/B2/B3/C1/C2/C3; reject expired licenses; automobiles model year 1990 onward; no minimum one-year age or driving experience",
+    "8_providers_and_channels": "Existing shared Neon Ohio database and Render Oregon API; published email and phone for rights and deletion",
+    "9_no_trips": "Administrative approval does not enable trips",
+    "10_service_changes": "New shared-database migration and services/api routes for driver applications authorized"
+  },
+  "migration_permission_granted": true,
+  "publication_and_deployment_performed_in_this_task": false,
+  "remote_database_changed_in_this_task": false,
+  "participant_authorization_received": false,
+  "institutional_approval_implied": false,
+  "account_consent_changed": false,
+  "note": "Records owner approval of driver text and ten points. It is not the participant authorization, an applied migration, or a row already published in Neon. Source hashes identify the reviewed revision before metadata updates."
+}

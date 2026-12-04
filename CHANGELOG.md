@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## 0.34 — 2026-12-04 — Aprobación de autorización de conductora CON01 R2
+
+- Julian aprueba expresamente el texto de autorización de conductora y confirma los diez puntos, con las aclaraciones finales. Evidencia de la declaración, revisión de origen y SHA256 del texto en AUTORIZACION_CONDUCTORA_APROBACION.json. Se conserva el cuerpo aprobado sin cambios.
+- Actualizados estado, decisiones y pendientes para distinguir contenido aprobado de publicación técnica pendiente. Incluye autorización para migración/rutas; no se aplican operaciones remotas en esta actualización ni se modifica account-consent-v1. Word pendiente de actualización verificada.
+
 ## 0.33 — 2026-12-04 — Requisitos definitivos de conductora CON01 R1
 
 - Confirmado el año modelo mínimo 1990, sin exigir un año de experiencia a la conductora ni un año mínimo de antigüedad al automóvil. Se conserva el código existente de API y Flutter y se añade una prueba del límite 1989/1990 y del modelo del año actual. El cambio experimental contrario se retiró antes de publicarlo.

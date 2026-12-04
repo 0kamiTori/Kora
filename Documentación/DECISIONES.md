@@ -1,5 +1,12 @@
 # Decisiones vigentes
 
+## Aprobación del texto y diez puntos de conductora CON01 R2
+
+04/12/2026 · CON01-R2. Julian declara «Apruebo el texto y confirmo los diez puntos». Quedan aprobados el texto de autorización separado para conductora y los diez puntos con las aclaraciones finales: revisores Julian/John con números completos, conservación aceptada, B1/B2/B3/C1/C2/C3 y licencias vigentes, automóviles desde 1990, sin un año de antigüedad o experiencia; máximo dos apelaciones y espera de 30 días tras rechazo definitivo. Autoriza la migración y las rutas de solicitud. Fuente, revisión y huella en AUTORIZACION_CONDUCTORA_APROBACION.json; SHA256 del texto aprobado 4273957f791f609c12c7c4e37ac4b1afd8c6c24a54499d8aa8449f46711908d2.
+
+La revisión de contenido del responsable queda cerrada para esa versión; no se repite sin cambios materiales. Quedan pendientes publicación técnica del texto en kora.driver_authorization_versions, ampliación de política para datos de solicitud, permisos/migraciones/configuración y pruebas del flujo, incluida correspondencia de la espera tras rechazo definitivo. Este cambio no ejecuta esas operaciones ni acredita autorización individual de participantes o aprobación institucional. Sin escrituras remotas, cambios de account-consent-v1, APK nueva, viajes o cierre de fase. La aprobación documental se distingue de una versión ya operativa en Neon; Word sigue pendiente de actualización verificada.
+
+
 ## Año modelo mínimo de 1990 CON01 R1
 
 04/12/2026 · CON01-R1. Decisión definitiva de Julian: automóviles modelo 1990 en adelante, licencias B1/B2/B3/C1/C2/C3 vigentes y ninguna exigencia de un año de experiencia o antigüedad. Reemplaza las dos interpretaciones anteriores del año mínimo. API y formulario ya cumplen el límite inferior 1990; se retiró el cambio experimental que limitaba al año actual menos uno. Solo se añade una prueba de regresión del límite y se actualiza documentación; sin cambios de código de producto, contratos, migraciones, Neon o despliegues.

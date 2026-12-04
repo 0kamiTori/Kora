@@ -1,5 +1,8 @@
 # Documentación vigente de Köra
 
+04/12/2026: [autorización de conductora aprobada](AUTORIZACION_CONDUCTORA_BORRADOR.md) y [evidencia de aprobación de los diez puntos](AUTORIZACION_CONDUCTORA_APROBACION.json). Contenido aprobado; publicación técnica pendiente.
+
+
 Seguimiento del piloto al 02/12/2026: [seis puntos de confirmación del responsable](CONFIRMACION_RESPONSABLE_PILOTO.md) y [cuatro bloques de operación en Render, Vercel y Android](OPERACION_PILOTO_CERRADO.md). Seis puntos confirmados el 02/12/2026 según transmite John; registro del piloto abierto ese día.
 
 
