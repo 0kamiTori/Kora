@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## 0.30 — 2026-12-03 — Portal en Vercel fuera del modo demostración
+
+- El portal publicado seguía compilándose con datos simulados: el paquete desplegado no incluía VITE_USE_MOCKS (comprobado leyendo el paquete publicado), por lo que ningún ingreso llegaba a Neon y la cuenta registrada desde la app no aparecía. apps/admin-web/vercel.json fija ahora en el comando de compilación VITE_USE_MOCKS=false, VITE_API_BASE_URL=/api/v1 y VITE_WS_URL, que no son secretos. Las pruebas de extremo a extremo no cambian: siguen forzando el modo simulado.
+- Primera alta remota comprobada el 03/12/2026: una cuenta creada desde el teléfono con la APK contra Render figura en kora.accounts con su consentimiento account-consent-v1 y la invitación consumida; el rol kora_portal_app la lee.
+
 ## 0.29 — 2026-12-03 — App: espera del primer arranque del servicio y textos de piloto
 
 - John informa que la casilla de consentimiento aparecía bloqueada en el teléfono. La casilla solo se habilita cuando la app obtiene la política con el registro abierto; el servidor la entregaba abierta (comprobado). Causa probable, no confirmada en el dispositivo: la primera petición a Render tras un periodo sin uso supera los 8 y 15 segundos que esperaba la app.
