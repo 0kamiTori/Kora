@@ -12,7 +12,10 @@ import 'package:kora_mobile/core/appearance/appearance_repository.dart';
 import 'package:kora_mobile/features/shell/home_page.dart';
 import 'package:kora_mobile/features/appearance/appearance_page.dart';
 
+import 'package:kora_mobile/features/session/session_store.dart';
+
 import 'appearance_controller_test.dart' show MemoryAppearanceRepository;
+import 'session_test.dart' show MemorySessionStore;
 
 void main() {
   Future<void> launch(
@@ -27,7 +30,10 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [appearanceRepositoryProvider.overrideWithValue(repository)],
+        overrides: [
+          appearanceRepositoryProvider.overrideWithValue(repository),
+          sessionStoreProvider.overrideWithValue(MemorySessionStore()),
+        ],
         child: MediaQuery(
           data: MediaQueryData(
             size: const Size(390, 844),

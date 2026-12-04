@@ -1,5 +1,13 @@
 # Historial de cambios
 
+## 0.31 — 2026-12-03 — Inicio de sesión de la app (SES01)
+
+- services/api: POST /api/v2/sessions, GET y DELETE /api/v2/sessions/current. Token opaco del que la base guarda solo el SHA-256, vigencia de 30 días, misma respuesta para correo desconocido y contraseña incorrecta, límite de intentos por origen y por correo. Migración 0004_account_sessions (tabla kora.account_sessions) y permiso SELECT, INSERT, UPDATE para kora_api_app, sin DELETE. La lectura estricta del cuerpo JSON se comparte con el registro, cuyo comportamiento no cambia.
+- apps/mobile: pantalla «Ingresar» con el estilo del registro, perfil que saluda por el nombre y permite cerrar sesión, acceso a ingresar tras crear la cuenta. El token se guarda con flutter_secure_storage 11.2.0; la contraseña no se guarda.
+- Contrato Documentación/Contratos/sessions-v2.openapi.json y guía Documentación/SESIONES.md. El contrato de registro no cambia.
+- Comprobado en local: 106 pruebas de la API en PostgreSQL desechable (9 nuevas), ruff sin hallazgos; flutter analyze sin hallazgos y 45 pruebas de la app (11 nuevas), 2 omitidas; APK debug compilada. Sin probar en teléfono ni contra Render. Requiere aplicar la migración 0004 y los permisos en Neon antes de desplegar.
+- Fuera de alcance: recuperación de contraseña, verificación del correo, conductoras, viajes, biometría y ubicación.
+
 ## 0.30 — 2026-12-03 — Portal en Vercel fuera del modo demostración
 
 - El portal publicado seguía compilándose con datos simulados: el paquete desplegado no incluía VITE_USE_MOCKS (comprobado leyendo el paquete publicado), por lo que ningún ingreso llegaba a Neon y la cuenta registrada desde la app no aparecía. apps/admin-web/vercel.json fija ahora en el comando de compilación VITE_USE_MOCKS=false, VITE_API_BASE_URL=/api/v1 y VITE_WS_URL, que no son secretos. Las pruebas de extremo a extremo no cambian: siguen forzando el modo simulado.

@@ -23,6 +23,8 @@ GRANT SELECT, INSERT ON kora.accounts, kora.account_credentials, kora.account_ro
     kora.account_consents, kora.registration_receipts TO kora_api_app;
 GRANT SELECT ON kora.consent_versions TO kora_api_app;
 GRANT SELECT, UPDATE ON kora.registration_invitations TO kora_api_app;
+-- Sesiones: se crean al ingresar y solo se actualizan para cerrarlas; nunca se borran.
+GRANT SELECT, INSERT, UPDATE ON kora.account_sessions TO kora_api_app;
 GRANT SELECT ON public.kora_alembic_version TO kora_api_app;
 GRANT EXECUTE ON FUNCTION kora.require_approved_consent() TO kora_api_app;
 

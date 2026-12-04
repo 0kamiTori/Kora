@@ -1,0 +1,442 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Köra Sesiones de cuenta v2",
+    "version": "2.0.0",
+    "description": "Inicio, consulta y cierre de sesión de las cuentas creadas por el registro v2. Implementado en services/api. No incluye recuperación de contraseña ni verificación del correo."
+  },
+  "servers": [
+    {
+      "url": "https://kora-api-vpvv.onrender.com/api/v2",
+      "description": "Piloto cerrado"
+    }
+  ],
+  "paths": {
+    "/sessions": {
+      "post": {
+        "operationId": "signInV2",
+        "summary": "Iniciar sesión con correo y contraseña",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Sesión creada. El token solo se entrega aquí.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionCreated"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Errores: REQUEST_INVALID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Errores: INVALID_CREDENTIALS",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Errores: BODY_TOO_LARGE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionError"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Errores: UNSUPPORTED_MEDIA_TYPE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Errores: REQUIRED_FIELDS_MISSING",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Errores: RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Errores: SESSIONS_UNAVAILABLE, DATABASE_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sessions/current": {
+      "get": {
+        "operationId": "getCurrentSessionV2",
+        "summary": "Consultar la sesión vigente",
+        "security": [
+          {
+            "bearerSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sesión vigente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionCurrent"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Errores: SESSION_INVALID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Errores: DATABASE_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "signOutV2",
+        "summary": "Cerrar la sesión vigente",
+        "security": [
+          {
+            "bearerSession": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Sesión cerrada"
+          },
+          "401": {
+            "description": "Errores: SESSION_INVALID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Errores: DATABASE_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerSession": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Token opaco entregado por POST /sessions"
+      }
+    },
+    "schemas": {
+      "SignIn": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "email",
+          "password"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 254
+          },
+          "password": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        }
+      },
+      "SessionAccount": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "display_name",
+          "roles",
+          "onboarding_intent",
+          "driver_approved",
+          "driver_review_status",
+          "created_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "display_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "roles": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "enum": [
+                "passenger",
+                "driver"
+              ]
+            }
+          },
+          "onboarding_intent": {
+            "type": "string",
+            "enum": [
+              "passenger",
+              "driver"
+            ]
+          },
+          "driver_approved": {
+            "type": "boolean",
+            "const": false
+          },
+          "driver_review_status": {
+            "type": "string",
+            "const": "not_submitted"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "SessionCreated": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "token",
+          "expires_at",
+          "account"
+        ],
+        "properties": {
+          "token": {
+            "type": "string",
+            "minLength": 32,
+            "maxLength": 128
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "account": {
+            "$ref": "#/components/schemas/SessionAccount"
+          }
+        }
+      },
+      "SessionCurrent": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "expires_at",
+          "account"
+        ],
+        "properties": {
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "account": {
+            "$ref": "#/components/schemas/SessionAccount"
+          }
+        }
+      },
+      "SessionError": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "request_id",
+          "retryable",
+          "field_errors"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "REQUIRED_FIELDS_MISSING",
+              "INVALID_CREDENTIALS",
+              "SESSION_INVALID",
+              "REQUEST_INVALID",
+              "BODY_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
+              "RATE_LIMITED",
+              "SESSIONS_UNAVAILABLE",
+              "DATABASE_UNAVAILABLE"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "retryable": {
+            "type": "boolean"
+          },
+          "incident_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "field_errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "field",
+                "code",
+                "message"
+              ],
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "enum": [
+                    "email",
+                    "password"
+                  ]
+                },
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-implementation-status": "implemented-services-api",
+  "x-error-codes": {
+    "REQUIRED_FIELDS_MISSING": {
+      "http_status": 422,
+      "message": "!OJO! faltan datos obligatorios",
+      "retryable": false
+    },
+    "INVALID_CREDENTIALS": {
+      "http_status": 401,
+      "message": "Correo o contraseña incorrectos",
+      "retryable": false
+    },
+    "SESSION_INVALID": {
+      "http_status": 401,
+      "message": "Tu sesión terminó. Ingresa de nuevo.",
+      "retryable": false
+    },
+    "REQUEST_INVALID": {
+      "http_status": 400,
+      "message": "Revisa los datos de la solicitud",
+      "retryable": false
+    },
+    "BODY_TOO_LARGE": {
+      "http_status": 413,
+      "message": "Revisa los datos de la solicitud",
+      "retryable": false
+    },
+    "UNSUPPORTED_MEDIA_TYPE": {
+      "http_status": 415,
+      "message": "Revisa los datos de la solicitud",
+      "retryable": false
+    },
+    "RATE_LIMITED": {
+      "http_status": 429,
+      "message": "Demasiados intentos. Inténtalo nuevamente más tarde.",
+      "retryable": true
+    },
+    "SESSIONS_UNAVAILABLE": {
+      "http_status": 503,
+      "message": "No pudimos completar la solicitud. Inténtalo nuevamente más tarde.",
+      "retryable": false
+    },
+    "DATABASE_UNAVAILABLE": {
+      "http_status": 503,
+      "message": "No pudimos completar la solicitud. Inténtalo nuevamente más tarde.",
+      "retryable": true
+    }
+  },
+  "x-server-rules": [
+    "El token es aleatorio (32 bytes) y opaco; la base guarda solo su SHA-256.",
+    "La sesión vence a los 30 días o al cerrarla; no se renueva sola.",
+    "Correo desconocido y contraseña incorrecta reciben la misma respuesta y el mismo trabajo de Argon2id.",
+    "Límite por proceso: 10 intentos por minuto por origen y 10 por correo.",
+    "La respuesta no incluye correo, teléfono, fecha de nacimiento ni contraseña.",
+    "Iniciar sesión no habilita conducir, viajes, biometría ni ubicación."
+  ]
+}

@@ -166,3 +166,25 @@ class RegistrationInvitation(Base):
     account_id: Mapped[UUID | None] = mapped_column(
         sa.ForeignKey("kora.accounts.id", ondelete="RESTRICT")
     )
+
+
+class AccountSession(Base):
+    """A signed-in device. Holds the SHA-256 of the bearer token, not the token."""
+
+    __tablename__ = "account_sessions"
+    __table_args__ = (
+        sa.UniqueConstraint("token_sha256", name="uq_session_token"),
+        sa.CheckConstraint("octet_length(token_sha256)=32", name="ck_session_token"),
+        sa.CheckConstraint("expires_at > created_at", name="ck_session_expiry"),
+        sa.Index("ix_account_sessions_account", "account_id"),
+    )
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    account_id: Mapped[UUID] = mapped_column(
+        sa.ForeignKey("kora.accounts.id", ondelete="CASCADE")
+    )
+    token_sha256: Mapped[bytes] = mapped_column(sa.LargeBinary)
+    created_at: Mapped[datetime] = mapped_column(
+        sa.DateTime(timezone=True), server_default=sa.func.now()
+    )
+    expires_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
+    revoked_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))

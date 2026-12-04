@@ -4,7 +4,7 @@ from uuid import UUID, uuid4
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from sqlalchemy.exc import InterfaceError, OperationalError, TimeoutError
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
@@ -14,14 +14,76 @@ from kora_api.database import Database, DatabaseConfigurationError
 from kora_api.incidents import IncidentReporter
 from kora_api.registration import RegistrationService
 from kora_api.registration_errors import MESSAGES, RegistrationError
+from kora_api.sessions import MESSAGES as SESSION_MESSAGES
+from kora_api.sessions import SessionError, SessionService
 
 REGISTRATION_ERROR = "Hubo un error para registrate, intentalo nuevamente más tarde"
+DATABASE_ERRORS = (
+    OperationalError,
+    InterfaceError,
+    TimeoutError,
+    DatabaseConfigurationError,
+)
+
+
+class BodyError(Exception):
+    """Malformed request body. The code is one both error catalogues define."""
+
+    def __init__(self, code: str):
+        super().__init__(code)
+        self.code = code
+
+
+async def read_json_object(request: Request):
+    """Bounded strict JSON reader shared by registration and sign-in."""
+    media = request.headers.get("content-type", "").lower().replace(" ", "")
+    if (
+        media not in {"application/json", "application/json;charset=utf-8"}
+        or request.headers.get("content-encoding", "identity").lower() != "identity"
+    ):
+        raise BodyError("UNSUPPORTED_MEDIA_TYPE")
+    length = request.headers.get("content-length")
+    if length is not None:
+        if not length.isascii() or not length.isdigit():
+            raise BodyError("REQUEST_INVALID")
+        if len(length) > 5 or int(length) > 16384:
+            raise BodyError("BODY_TOO_LARGE")
+    chunks, size = [], 0
+    async for chunk in request.stream():
+        size += len(chunk)
+        if size > 16384:
+            raise BodyError("BODY_TOO_LARGE")
+        chunks.append(chunk)
+
+    def unique_object(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError
+            result[key] = value
+        return result
+
+    def invalid_constant(value):
+        raise ValueError
+
+    try:
+        body = json.loads(
+            b"".join(chunks).decode("utf-8"),
+            object_pairs_hook=unique_object,
+            parse_constant=invalid_constant,
+        )
+        # Reject lone surrogate escapes without ever logging their input.
+        json.dumps(body, ensure_ascii=False).encode("utf-8")
+    except (ValueError, UnicodeError, RecursionError):
+        raise BodyError("REQUEST_INVALID") from None
+    return body
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or Settings()
     database = Database(settings)
     registration = RegistrationService(settings, database)
+    sessions = SessionService(settings, database)
     incidents = IncidentReporter(settings.incident_directory)
 
     @asynccontextmanager
@@ -32,7 +94,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(
         title="Köra API",
         version="0.2.0",
-        description="Alta transaccional disponible solo en pruebas sintéticas aisladas; registro público cerrado, sin sesiones.",
+        description="Alta transaccional por invitación o en pruebas sintéticas aisladas, e inicio de sesión de las cuentas creadas.",
         docs_url="/docs" if settings.app_env in {"local", "test"} else None,
         redoc_url=None,
         openapi_url="/openapi.json" if settings.app_env in {"local", "test"} else None,
@@ -40,13 +102,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.state.database = database
     app.state.registration = registration
+    app.state.sessions = sessions
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.hosts)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.origins,
         allow_credentials=False,
-        allow_methods=["GET", "POST"],
-        allow_headers=["Content-Type", "Idempotency-Key"],
+        allow_methods=["GET", "POST", "DELETE"],
+        allow_headers=["Content-Type", "Idempotency-Key", "Authorization"],
     )
 
     @app.middleware("http")
@@ -89,12 +152,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def registration_policy(request: Request):
         try:
             return registration.policy()
-        except (
-            OperationalError,
-            InterfaceError,
-            TimeoutError,
-            DatabaseConfigurationError,
-        ) as error:
+        except DATABASE_ERRORS as error:
             return incident_response(request, "DATABASE_UNAVAILABLE", error)
 
     def error_response(request: Request, error: RegistrationError, incident_id=None):
@@ -125,48 +183,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             peer = request.client.host if request.client else "unknown"
             if not registration.limiter.allow(registration.peer_key(peer)):
                 raise RegistrationError("RATE_LIMITED")
-            media = request.headers.get("content-type", "").lower().replace(" ", "")
-            if (
-                media not in {"application/json", "application/json;charset=utf-8"}
-                or request.headers.get("content-encoding", "identity").lower()
-                != "identity"
-            ):
-                raise RegistrationError("UNSUPPORTED_MEDIA_TYPE")
-            length = request.headers.get("content-length")
-            if length is not None:
-                if not length.isascii() or not length.isdigit():
-                    raise RegistrationError("REQUEST_INVALID")
-                if len(length) > 5 or int(length) > 16384:
-                    raise RegistrationError("BODY_TOO_LARGE")
-            chunks, size = [], 0
-            async for chunk in request.stream():
-                size += len(chunk)
-                if size > 16384:
-                    raise RegistrationError("BODY_TOO_LARGE")
-                chunks.append(chunk)
-
-            def unique_object(pairs):
-                result = {}
-                for key, value in pairs:
-                    if key in result:
-                        raise ValueError
-                    result[key] = value
-                return result
-
-            def invalid_constant(value):
-                raise ValueError
-
             try:
-                raw = b"".join(chunks).decode("utf-8")
-                body = json.loads(
-                    raw,
-                    object_pairs_hook=unique_object,
-                    parse_constant=invalid_constant,
-                )
-                # Reject lone surrogate escapes without ever logging their input.
-                json.dumps(body, ensure_ascii=False).encode("utf-8")
+                body = await read_json_object(request)
                 key = UUID(request.headers.get("Idempotency-Key", ""))
-            except (ValueError, UnicodeError, RecursionError):
+            except BodyError as error:
+                raise RegistrationError(error.code) from None
+            except ValueError:
                 raise RegistrationError("REQUEST_INVALID") from None
             response, replayed = await run_in_threadpool(
                 registration.register, body, key
@@ -178,12 +200,67 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             )
         except RegistrationError as error:
             return error_response(request, error)
-        except (
-            OperationalError,
-            InterfaceError,
-            TimeoutError,
-            DatabaseConfigurationError,
-        ) as error:
+        except DATABASE_ERRORS as error:
             return incident_response(request, "DATABASE_UNAVAILABLE", error)
+
+    def session_error(request: Request, error: SessionError, incident_id=None):
+        headers = (
+            {"Retry-After": "60"}
+            if error.code == "RATE_LIMITED"
+            else ({"Retry-After": "2"} if error.code == "DATABASE_UNAVAILABLE" else {})
+        )
+        if error.code == "SESSION_INVALID":
+            headers["WWW-Authenticate"] = "Bearer"
+        return JSONResponse(
+            status_code=SESSION_MESSAGES[error.code][0],
+            content=error.body(request.state.request_id, incident_id),
+            headers=headers,
+        )
+
+    def session_unavailable(request: Request, error: Exception):
+        incident_id = incidents.record(
+            "DATABASE_UNAVAILABLE", request.state.request_id, error
+        )
+        return session_error(request, SessionError("DATABASE_UNAVAILABLE"), incident_id)
+
+    def bearer(request: Request) -> str | None:
+        scheme, _, token = request.headers.get("authorization", "").partition(" ")
+        return token.strip() if scheme.lower() == "bearer" else None
+
+    @app.post("/api/v2/sessions", operation_id="signInV2", status_code=201)
+    async def sign_in(request: Request):
+        try:
+            try:
+                body = await read_json_object(request)
+            except BodyError as error:
+                raise SessionError(error.code) from None
+            peer = request.client.host if request.client else "unknown"
+            return JSONResponse(
+                status_code=201,
+                content=await run_in_threadpool(sessions.sign_in, body, peer),
+            )
+        except SessionError as error:
+            return session_error(request, error)
+        except DATABASE_ERRORS as error:
+            return session_unavailable(request, error)
+
+    @app.get("/api/v2/sessions/current", operation_id="getCurrentSessionV2")
+    def current_session(request: Request):
+        try:
+            return sessions.current(bearer(request))
+        except SessionError as error:
+            return session_error(request, error)
+        except DATABASE_ERRORS as error:
+            return session_unavailable(request, error)
+
+    @app.delete("/api/v2/sessions/current", operation_id="signOutV2", status_code=204)
+    def sign_out(request: Request):
+        try:
+            sessions.sign_out(bearer(request))
+            return Response(status_code=204)
+        except SessionError as error:
+            return session_error(request, error)
+        except DATABASE_ERRORS as error:
+            return session_unavailable(request, error)
 
     return app

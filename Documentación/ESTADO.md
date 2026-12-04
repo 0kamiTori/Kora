@@ -1,5 +1,9 @@
 # Estado del proyecto
 
+## Inicio de sesión de la app SES01
+
+03/12/2026 · SES01 · revisión 0.31. La app permite ingresar, consultar y cerrar sesión con las cuentas del registro v2; detalle en [SESIONES.md](SESIONES.md). Implementado y probado en local (106 pruebas de API, 45 de la app). Pendiente: aplicar la migración 0004 y los permisos en Neon, desplegar en Render y probar en el teléfono. No incluye recuperación de contraseña, conductoras, viajes, biometría ni ubicación.
+
 ## Respaldo del responsable y operación del piloto DOC26
 
 02/12/2026 · DOC26. Actualización del respaldo y preparación operativa del piloto. Los seis puntos pedidos a Julian (apertura de cuenta por invitación, texto final, condiciones de Neon/Render, atención/supresión manual, base de desarrollo compartida y respuesta genérica a no invitadas) quedan como solicitud pendiente en CONFIRMACION_RESPONSABLE_PILOTO.md y CONSENTIMIENTO_APROBACION.json. No se sustituye la aprobación del 28/11 ni se inventa una respuesta nueva de Julian. La confirmación es respaldo documental, no una bandera o nueva guarda técnica.

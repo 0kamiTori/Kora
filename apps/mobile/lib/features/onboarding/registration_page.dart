@@ -141,9 +141,15 @@ class _RegistrationPageState extends ConsumerState<RegistrationPage> {
                 ),
                 const SizedBox(height: 12),
                 const Text(
-                  'El servicio confirmó tu registro. No has iniciado sesión y tu cuenta no tiene habilitación para conducir.',
+                  'El servicio confirmó tu registro. Ingresa con tu correo y tu contraseña para continuar. Tu cuenta no tiene habilitación para conducir.',
                 ),
                 const SizedBox(height: 16),
+                FilledButton(
+                  key: const Key('registration-login'),
+                  onPressed: () => context.pushReplacement('/profile/login'),
+                  child: const Text('Ingresar ahora'),
+                ),
+                const SizedBox(height: 8),
                 TextButton(
                   onPressed: () => context.go('/profile'),
                   child: const Text('Volver a mi perfil'),
