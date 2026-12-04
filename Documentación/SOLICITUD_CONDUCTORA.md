@@ -35,6 +35,7 @@ El portal añade db/005_solicitudes_conductora.sql (acciones nuevas de la bitác
 2. `init-db` del portal para aplicar 005, y db/permisos/kora_portal_app.sql (services/admin-api).
 3. Desplegar ambas API, el portal y compilar la APK.
 4. Aprobación de Julian recibida el 04/12/2026. Ampliar la política con los datos de solicitud, publicar el texto aprobado en la tabla propia con huella coincidente y configurar DRIVER_AUTHORIZATION_VERSION en Render. No modificar account-consent-v1. La política quedó ampliada el 04/12/2026 (v1.1). Para publicar, con la credencial de migración y el texto aprobado en un archivo UTF-8: `python -m kora_api.driver_authorization publish --version driver-authorization-v1 --sha256 <approved_text_sha256 de AUTORIZACION_CONDUCTORA_APROBACION.json> < texto.txt`. El comando rechaza un texto cuya huella no coincida.
+5. Publicada en Neon el 04/12/2026 con aprobación de John: una fila driver-authorization-v1, 2341 caracteres, huella 4273957f791f609c12c7c4e37ac4b1afd8c6c24a54499d8aa8449f46711908d2, igual a la aprobada. Comprobado por consulta: la API puede leerla y no escribirla; 0 solicitudes y cuentas sin cambios. Falta configurar DRIVER_AUTHORIZATION_VERSION=driver-authorization-v1 en Render; hasta entonces el envío sigue cerrado. Sin probar aún en teléfono ni con una sesión real.
 
 ## Fuera de alcance
 

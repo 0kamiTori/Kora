@@ -4,6 +4,7 @@
 
 - services/api: comando de operador `python -m kora_api.driver_authorization publish --version … --sha256 …`, que inserta el texto aprobado en kora.driver_authorization_versions solo si su huella coincide con la registrada en la aprobación; nunca reemplaza una versión. Prueba que compara el texto del documento con la huella de AUTORIZACION_CONDUCTORA_APROBACION.json.
 - Política de tratamiento, actualización v1.1: nueva sección «Solicitud de conductora» y corrección de las frases sobre inicio de sesión. No cambia account-consent-v1. La redacción de la política queda a revisión de Julian.
+- Neon: publicada driver-authorization-v1 con la huella aprobada (una fila; sin otros cambios). El envío sigue cerrado hasta configurar DRIVER_AUTHORIZATION_VERSION en Render.
 
 ## 0.34 — 2026-12-04 — Aprobación de autorización de conductora CON01 R2
 
