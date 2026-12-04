@@ -3,6 +3,7 @@ import { createBrowserRouter } from 'react-router-dom';
 import { AppAccountsPage } from '../features/accounts/AppAccountsPage';
 import { LoginPage } from '../features/auth/LoginPage';
 import type { Permission } from '../features/auth/auth.types';
+import { DriverApplicationsPage } from '../features/driver-applications/DriverApplicationsPage';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
 import { DriverDetailPage } from '../features/drivers/DriverDetailPage';
 import { DriversListPage } from '../features/drivers/DriversListPage';
@@ -47,6 +48,10 @@ export const router = createBrowserRouter([
       { index: true, element: guarded('dashboard:view', <DashboardPage />) },
       { path: 'drivers', element: guarded('drivers:view', <DriversListPage />) },
       { path: 'drivers/:driverId', element: guarded('drivers:view', <DriverDetailPage />) },
+      {
+        path: 'driver-applications',
+        element: guarded('drivers:view', <DriverApplicationsPage />),
+      },
       { path: 'accounts', element: guarded('accounts:view', <AppAccountsPage />) },
       { path: 'trips', element: guarded('trips:monitor', <ActiveTripsPage />) },
       { path: 'trips/:tripId', element: guarded('trips:monitor', <TripDetailPage />) },

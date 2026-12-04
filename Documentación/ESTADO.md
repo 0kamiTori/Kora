@@ -1,5 +1,9 @@
 # Estado del proyecto
 
+## Solicitud de conductora CON01
+
+03/12/2026 · CON01 · revisión 0.32. Implementada y probada en local la solicitud de conductora con datos escritos: envío desde la app, revisión en el portal, correcciones, rechazo, apelaciones y espera de 30 días; detalle en [SOLICITUD_CONDUCTORA.md](SOLICITUD_CONDUCTORA.md). El envío permanece cerrado hasta que Julian apruebe la autorización de [AUTORIZACION_CONDUCTORA_BORRADOR.md](AUTORIZACION_CONDUCTORA_BORRADOR.md) y se publique. Pendiente: migración 0005 y permisos en Neon, despliegue y prueba en teléfono. No incluye fotografías, biometría ni viajes.
+
 ## Inicio de sesión de la app SES01
 
 03/12/2026 · SES01 · revisión 0.31. La app permite ingresar, consultar y cerrar sesión con las cuentas del registro v2; detalle en [SESIONES.md](SESIONES.md). Implementado y probado en local (106 pruebas de API, 45 de la app). Pendiente: aplicar la migración 0004 y los permisos en Neon, desplegar en Render y probar en el teléfono. No incluye recuperación de contraseña, conductoras, viajes, biometría ni ubicación.

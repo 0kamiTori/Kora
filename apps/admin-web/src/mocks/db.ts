@@ -2,6 +2,7 @@
  * Datos de prueba en memoria del adaptador mock. Todo es ficticio.
  * Se reinician al recargar la página. No se usa cuando VITE_USE_MOCKS=false.
  */
+import type { DriverApplicationDetail } from '../features/driver-applications/application.types';
 import type { AppAccount } from '../features/accounts/account.types';
 import { ROLE_PERMISSIONS, type AdminUser, type Role } from '../features/auth/auth.types';
 import type {
@@ -838,8 +839,45 @@ const appAccounts: AppAccount[] = [
   },
 ];
 
+/** Solicitudes sintéticas de conductora, como las entrega el backend. */
+const driverApplications: DriverApplicationDetail[] = [
+  {
+    id: 'S-4001',
+    accountId: 'A-3002',
+    displayName: 'Lucía Ejemplo',
+    legalName: 'Lucía Ejemplo Sintética',
+    documentType: 'CC',
+    documentNumberMasked: '******5432',
+    documentNumber: '1098765432',
+    licenseNumber: '1098765432',
+    licenseCategory: 'B1',
+    licenseExpiresOn: '2030-05-01',
+    status: 'pending',
+    vehicle: { plate: 'ABC123', brand: 'Renault', model: 'Logan', year: 2019, color: 'Gris' },
+    appealsUsed: 0,
+    submittedAt: minutesAgo(50),
+    updatedAt: minutesAgo(50),
+    decidedAt: null,
+    decidedBy: null,
+    decisionReason: null,
+    nextApplicationAt: null,
+    authorizationVersion: 'driver-authorization-demo',
+    authorizedAt: minutesAgo(50),
+    events: [
+      {
+        id: 'SE-1',
+        kind: 'submitted',
+        actor: 'Solicitante',
+        note: null,
+        createdAt: minutesAgo(50),
+      },
+    ],
+  },
+];
+
 export const db = {
   appAccounts,
+  driverApplications,
   users,
   systemActor,
   drivers,

@@ -225,6 +225,189 @@ def request_sensitive_asset(
     }
 
 
+# ----------------------- Solicitudes de conductora enviadas desde la app (RF02)
+
+APPLICATION_REAPPLY_DAYS = 30
+APPLICATION_REASON_MAX = 500
+_APPLICATION_COLUMNS = (
+    "d.id, d.account_id, d.status, d.legal_name, d.document_type, d.document_number, "
+    "d.license_number, d.license_category, d.license_expires_on, d.vehicle_plate, "
+    "d.vehicle_brand, d.vehicle_model, d.vehicle_year, d.vehicle_color, "
+    "d.authorization_version, d.authorized_at, d.submitted_at, d.updated_at, "
+    "d.decided_at, d.decided_by, d.decision_reason, d.appeals_used, "
+    "d.next_application_at, a.display_name"
+)
+
+
+def _mask_number(value: str) -> str:
+    return f"{'*' * max(len(value) - 4, 3)}{value[-4:]}" if len(value) >= 6 else "***"
+
+
+def _application_summary(row: dict) -> dict:
+    return {
+        "id": str(row["id"]),
+        "accountId": str(row["account_id"]),
+        "displayName": row["display_name"],
+        "legalName": row["legal_name"],
+        "documentType": row["document_type"],
+        "documentNumberMasked": _mask_number(row["document_number"]),
+        "status": row["status"],
+        "vehicle": {
+            "plate": row["vehicle_plate"],
+            "brand": row["vehicle_brand"],
+            "model": row["vehicle_model"],
+            "year": row["vehicle_year"],
+            "color": row["vehicle_color"],
+        },
+        "appealsUsed": row["appeals_used"],
+        "submittedAt": row["submitted_at"],
+        "updatedAt": row["updated_at"],
+        "decidedAt": row["decided_at"],
+        "decidedBy": row["decided_by"],
+        "decisionReason": row["decision_reason"],
+        "nextApplicationAt": row["next_application_at"],
+    }
+
+
+def _application_detail(cur, key) -> dict | None:
+    row = one(
+        cur,
+        f"SELECT {_APPLICATION_COLUMNS} FROM kora.driver_applications d "
+        "JOIN kora.accounts a ON a.id = d.account_id WHERE d.id = %s",
+        (key,),
+    )
+    if not row:
+        return None
+    detail = _application_summary(row)
+    detail.update(
+        {
+            "documentNumber": row["document_number"],
+            "licenseNumber": row["license_number"],
+            "licenseCategory": row["license_category"],
+            "licenseExpiresOn": row["license_expires_on"],
+            "authorizationVersion": row["authorization_version"],
+            "authorizedAt": row["authorized_at"],
+            "events": [
+                {
+                    "id": str(item["id"]),
+                    "kind": item["kind"],
+                    "actor": "Solicitante" if item["actor"] == "applicant" else item["actor"],
+                    "note": item["note"],
+                    "createdAt": item["created_at"],
+                }
+                for item in many(
+                    cur,
+                    "SELECT id, kind, actor, note, created_at FROM kora.driver_application_events "
+                    "WHERE application_id = %s ORDER BY created_at, id",
+                    (key,),
+                )
+            ],
+        }
+    )
+    return detail
+
+
+def _applications_ready(cur) -> bool:
+    return one(cur, "SELECT to_regclass('kora.driver_applications') AS t")["t"] is not None
+
+
+@router.get("/driver-applications")
+def list_driver_applications(
+    _: AdminIdentity = Depends(require_permission("drivers:view")),
+) -> dict:
+    """Solicitudes enviadas desde la app. El número de documento sale enmascarado."""
+    with tx() as cur:
+        if not _applications_ready(cur):
+            return {"connected": False, "items": []}
+        rows = many(
+            cur,
+            f"SELECT {_APPLICATION_COLUMNS} FROM kora.driver_applications d "
+            "JOIN kora.accounts a ON a.id = d.account_id "
+            "ORDER BY (d.status IN ('pending', 'appeal_pending')) DESC, d.updated_at DESC "
+            "LIMIT 500",
+        )
+    return {"connected": True, "items": [_application_summary(row) for row in rows]}
+
+
+@router.get("/driver-applications/{application_id}")
+def get_driver_application(
+    application_id: str,
+    admin: AdminIdentity = Depends(require_permission("drivers:review")),
+) -> dict:
+    """Detalle con los números completos; solo para quien decide, y queda auditado."""
+    key = parse_uuid(application_id, "Solicitud no encontrada.")
+    with tx() as cur:
+        detail = _application_detail(cur, key) if _applications_ready(cur) else None
+        if not detail:
+            fail(404, "not_found", "Solicitud no encontrada.")
+        add_audit(cur, admin.actor, "driver_application.viewed", "Solicitud de conductora", key)
+    return detail
+
+
+class ApplicationDecisionBody(BaseModel):
+    decision: str = ""
+    reason: str | None = None
+
+
+@router.post("/driver-applications/{application_id}/decision")
+def decide_driver_application(
+    application_id: str,
+    body: ApplicationDecisionBody,
+    admin: AdminIdentity = Depends(require_permission("drivers:review")),
+) -> dict:
+    key = parse_uuid(application_id, "Solicitud no encontrada.")
+    outcomes = {
+        "approve": ("approved", "approved", "driver_application.approved"),
+        "corrections": (
+            "corrections",
+            "corrections_requested",
+            "driver_application.corrections_requested",
+        ),
+        "reject": ("rejected", "rejected", "driver_application.rejected"),
+    }
+    if body.decision not in outcomes:
+        fail(422, "invalid_decision", "Decisión no válida.")
+    status, kind, action = outcomes[body.decision]
+    reason = clean(body.reason) or None
+    if body.decision != "approve" and (not reason or len(reason) < REASON_MIN_LENGTH):
+        fail(422, "reason_required", "El motivo es obligatorio.")
+    if reason and len(reason) > APPLICATION_REASON_MAX:
+        fail(422, "reason_too_long", "El motivo admite hasta 500 caracteres.")
+    with tx() as cur:
+        if not _applications_ready(cur):
+            fail(404, "not_found", "Solicitud no encontrada.")
+        row = one(
+            cur,
+            "SELECT status FROM kora.driver_applications WHERE id = %s FOR UPDATE",
+            (key,),
+        )
+        if not row:
+            fail(404, "not_found", "Solicitud no encontrada.")
+        if row["status"] not in ("pending", "appeal_pending"):
+            fail(409, "already_reviewed", "Esta solicitud no está pendiente de decisión.")
+        # Una apelación se resuelve aprobando o rechazando; no vuelve a correcciones.
+        if row["status"] == "appeal_pending" and body.decision == "corrections":
+            fail(409, "appeal_needs_decision", "Una apelación se aprueba o se rechaza.")
+        cur.execute(
+            "UPDATE kora.driver_applications SET status = %s, decided_at = now(), "
+            "decided_by = %s, decision_reason = %s, updated_at = now(), "
+            "next_application_at = CASE WHEN %s = 'rejected' "
+            "THEN now() + make_interval(days => %s) ELSE NULL END WHERE id = %s",
+            (status, admin.full_name, reason, status, APPLICATION_REAPPLY_DAYS, key),
+        )
+        cur.execute(
+            "INSERT INTO kora.driver_application_events "
+            "(id, application_id, kind, actor, note, created_at) "
+            "VALUES (gen_random_uuid(), %s, %s, %s, %s, now())",
+            (key, kind, admin.full_name, reason),
+        )
+        add_audit(
+            cur, admin.actor, action, "Solicitud de conductora", key, None,
+            f"Motivo: {reason}" if reason else None,
+        )
+        return _application_detail(cur, key)
+
+
 # --------------------------------------------- Viajes (RF03, RF06, RF07, RF11)
 
 ACTIVE_STATUSES = ("accepted", "driver_arriving", "in_progress")

@@ -11,6 +11,10 @@ import 'package:kora_mobile/features/onboarding/registration_page.dart';
 import 'package:kora_mobile/features/onboarding/driver_pages.dart';
 import 'package:kora_mobile/features/onboarding/onboarding_controller.dart';
 import 'package:kora_mobile/features/onboarding/onboarding_models.dart';
+import 'package:kora_mobile/features/session/session_controller.dart';
+import 'package:kora_mobile/features/session/session_store.dart';
+
+import 'session_test.dart' show FakeSessionRepository, MemorySessionStore;
 
 void main() {
   test(
@@ -116,6 +120,8 @@ void main() {
       ProviderScope(
         overrides: [
           driverReviewProvider.overrideWithValue(review),
+          sessionStoreProvider.overrideWithValue(MemorySessionStore()),
+          sessionRepositoryProvider.overrideWithValue(FakeSessionRepository()),
           registrationDateProvider.overrideWithValue(
             DateTime.utc(2026, 11, 26),
           ),

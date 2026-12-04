@@ -25,6 +25,11 @@ GRANT SELECT ON kora.consent_versions TO kora_api_app;
 GRANT SELECT, UPDATE ON kora.registration_invitations TO kora_api_app;
 -- Sesiones: se crean al ingresar y solo se actualizan para cerrarlas; nunca se borran.
 GRANT SELECT, INSERT, UPDATE ON kora.account_sessions TO kora_api_app;
+-- Solicitudes de conductora: lee el texto de autorización (no lo escribe), crea y
+-- corrige solicitudes, y añade eventos al historial; nunca borra.
+GRANT SELECT ON kora.driver_authorization_versions TO kora_api_app;
+GRANT SELECT, INSERT, UPDATE ON kora.driver_applications TO kora_api_app;
+GRANT SELECT, INSERT ON kora.driver_application_events TO kora_api_app;
 GRANT SELECT ON public.kora_alembic_version TO kora_api_app;
 GRANT EXECUTE ON FUNCTION kora.require_approved_consent() TO kora_api_app;
 

@@ -14,7 +14,11 @@ export type AuditAction =
   | 'alert.resolved'
   | 'parameter.updated'
   | 'privacy.status_changed'
-  | 'accounts.viewed';
+  | 'accounts.viewed'
+  | 'driver_application.viewed'
+  | 'driver_application.approved'
+  | 'driver_application.corrections_requested'
+  | 'driver_application.rejected';
 
 export const AUDIT_ACTION_LABELS: Readonly<Record<AuditAction, string>> = {
   'auth.login': 'Inicio de sesión',
@@ -28,6 +32,10 @@ export const AUDIT_ACTION_LABELS: Readonly<Record<AuditAction, string>> = {
   'parameter.updated': 'Parámetro modificado',
   'privacy.status_changed': 'Solicitud de datos actualizada',
   'accounts.viewed': 'Consulta de cuentas de la app',
+  'driver_application.viewed': 'Consulta de solicitud de conductora',
+  'driver_application.approved': 'Solicitud de conductora aprobada',
+  'driver_application.corrections_requested': 'Correcciones pedidas a una solicitud',
+  'driver_application.rejected': 'Solicitud de conductora rechazada',
 };
 
 export interface AuditEntry {

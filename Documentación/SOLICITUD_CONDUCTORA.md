@@ -1,0 +1,41 @@
+# Solicitud de conductora
+
+03/12/2026 · CON01. Una cuenta con sesión iniciada puede enviar desde la app una solicitud de conductora con datos escritos; verificación la decide en el portal. Autorización pendiente de Julian: [AUTORIZACION_CONDUCTORA_BORRADOR.md](AUTORIZACION_CONDUCTORA_BORRADOR.md). Hasta publicarla, el envío permanece cerrado en todos los entornos.
+
+## Recorrido
+
+1. La app consulta GET /api/v2/driver-application: disponibilidad, texto de autorización, estado de la revisión y última solicitud.
+2. Con la casilla de autorización marcada envía PUT /api/v2/driver-application. Queda «pendiente».
+3. En el portal, «Solicitudes de conductora» lista las solicitudes con el documento enmascarado. Verificación o administración general abre el detalle (queda en la bitácora) y aprueba, pide correcciones o rechaza con motivo.
+4. La app muestra la decisión y su motivo. Con correcciones, reenvía la misma solicitud. Con rechazo, puede apelar (POST /api/v2/driver-application/appeal) hasta 2 veces, o enviar una solicitud nueva 30 días después del rechazo.
+
+## Reglas
+
+- Estados: pending, corrections, rejected, appeal_pending, approved. Solo el portal decide; la API de la app no puede aprobar, rechazar ni reiniciar apelaciones.
+- Una cuenta tiene como máximo una solicitud que no esté rechazada.
+- Una apelación se aprueba o se rechaza; no vuelve a correcciones.
+- Aprobar no cambia los roles de la cuenta ni habilita viajes.
+- Datos: nombre legal, tipo (CC, CE, PPT) y número de documento, número, categoría (B1 a C3) y vencimiento de licencia, placa (ABC123), marca, línea, año (desde 1990) y color. Sin fotos, biometría ni ubicación.
+- Límite por proceso: 10 envíos por minuto por cuenta.
+
+## Base de datos y permisos
+
+Migración 0005 de services/api: kora.driver_authorization_versions, kora.driver_applications y kora.driver_application_events.
+
+| Rol | Permisos |
+|---|---|
+| kora_api_app | Lee la autorización; crea y corrige solicitudes; añade eventos. No borra. |
+| kora_portal_app | Lee solicitudes y eventos; actualiza solo las columnas de la decisión; añade eventos. No crea ni borra solicitudes, no cambia lo enviado ni lee la tabla de autorizaciones. |
+
+El portal añade db/005_solicitudes_conductora.sql (acciones nuevas de la bitácora).
+
+## Despliegue
+
+1. Migración 0005 en Neon y permisos/kora_api_app.sql (services/api).
+2. `init-db` del portal para aplicar 005, y db/permisos/kora_portal_app.sql (services/admin-api).
+3. Desplegar ambas API, el portal y compilar la APK.
+4. Solo tras la aprobación de Julian: publicar la autorización y configurar DRIVER_AUTHORIZATION_VERSION en Render.
+
+## Fuera de alcance
+
+Fotografías de documentos, biometría, verificación contra RUNT u otra fuente, unicidad de placa o documento entre cuentas, retiro de la solicitud desde la app, notificaciones y viajes.

@@ -1,5 +1,14 @@
 # Historial de cambios
 
+## 0.32 — 2026-12-03 — Solicitud de conductora con datos escritos (CON01)
+
+- services/api: GET y PUT /api/v2/driver-application y POST /api/v2/driver-application/appeal, con sesión. Migración 0005_driver_applications (autorizaciones, solicitudes e historial). El envío exige una autorización propia, distinta del consentimiento de cuenta; sin una versión aprobada y configurada (DRIVER_AUTHORIZATION_VERSION) permanece cerrado. La API de la app no puede decidir solicitudes.
+- services/admin-api: GET /driver-applications (documento enmascarado), GET /driver-applications/{id} (detalle auditado, solo quien decide) y POST /driver-applications/{id}/decision (aprobar, pedir correcciones o rechazar con motivo). Script 005 con las acciones nuevas de la bitácora y permisos por columna para kora_portal_app.
+- apps/mobile: «Ser conductora» con formulario real y casilla de autorización, «Mi solicitud» con el estado confirmado por el servicio y «Apelación» conectada. Sin sesión, la app pide ingresar.
+- apps/admin-web: sección «Solicitudes de conductora» con lista, detalle, historial y decisión.
+- Documentación/SOLICITUD_CONDUCTORA.md y borrador de autorización en AUTORIZACION_CONDUCTORA_BORRADOR.md, pendiente de aprobación de Julian.
+- Comprobado en local: 116 pruebas de services/api, 16 de services/admin-api, 56 de la app (2 omitidas), 23 unitarias y 27 de navegador del portal; analizadores sin hallazgos. Sin probar en teléfono ni contra Render. Solo datos escritos: sin fotografías, biometría ni viajes; aprobar no cambia el rol de la cuenta.
+
 ## 0.31 — 2026-12-03 — Inicio de sesión de la app (SES01)
 
 - services/api: POST /api/v2/sessions, GET y DELETE /api/v2/sessions/current. Token opaco del que la base guarda solo el SHA-256, vigencia de 30 días, misma respuesta para correo desconocido y contraseña incorrecta, límite de intentos por origen y por correo. Migración 0004_account_sessions (tabla kora.account_sessions) y permiso SELECT, INSERT, UPDATE para kora_api_app, sin DELETE. La lectura estricta del cuerpo JSON se comparte con el registro, cuyo comportamiento no cambia.

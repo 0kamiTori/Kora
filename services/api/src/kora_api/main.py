@@ -11,6 +11,11 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from kora_api.config import Settings
 from kora_api.database import Database, DatabaseConfigurationError
+from kora_api.driver_applications import MESSAGES as DRIVER_MESSAGES
+from kora_api.driver_applications import (
+    DriverApplicationError,
+    DriverApplicationService,
+)
 from kora_api.incidents import IncidentReporter
 from kora_api.registration import RegistrationService
 from kora_api.registration_errors import MESSAGES, RegistrationError
@@ -84,6 +89,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     database = Database(settings)
     registration = RegistrationService(settings, database)
     sessions = SessionService(settings, database)
+    drivers = DriverApplicationService(settings, database, sessions)
     incidents = IncidentReporter(settings.incident_directory)
 
     @asynccontextmanager
@@ -103,12 +109,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.database = database
     app.state.registration = registration
     app.state.sessions = sessions
+    app.state.drivers = drivers
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.hosts)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.origins,
         allow_credentials=False,
-        allow_methods=["GET", "POST", "DELETE"],
+        allow_methods=["GET", "POST", "PUT", "DELETE"],
         allow_headers=["Content-Type", "Idempotency-Key", "Authorization"],
     )
 
@@ -262,5 +269,52 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             return session_error(request, error)
         except DATABASE_ERRORS as error:
             return session_unavailable(request, error)
+
+    def driver_error(request: Request, error: DriverApplicationError, incident=None):
+        headers = (
+            {"Retry-After": "60"}
+            if error.code == "RATE_LIMITED"
+            else ({"Retry-After": "2"} if error.code == "DATABASE_UNAVAILABLE" else {})
+        )
+        return JSONResponse(
+            status_code=DRIVER_MESSAGES[error.code][0],
+            content=error.body(request.state.request_id, incident),
+            headers=headers,
+        )
+
+    async def driver_call(request: Request, action, *, with_body: bool):
+        try:
+            arguments = [bearer(request)]
+            if with_body:
+                try:
+                    arguments.append(await read_json_object(request))
+                except BodyError as error:
+                    raise DriverApplicationError(error.code) from None
+            return await run_in_threadpool(action, *arguments)
+        except SessionError as error:
+            return session_error(request, error)
+        except DriverApplicationError as error:
+            return driver_error(request, error)
+        except DATABASE_ERRORS as error:
+            incident = incidents.record(
+                "DATABASE_UNAVAILABLE", request.state.request_id, error
+            )
+            return driver_error(
+                request, DriverApplicationError("DATABASE_UNAVAILABLE"), incident
+            )
+
+    @app.get("/api/v2/driver-application", operation_id="getDriverApplicationV2")
+    async def driver_application(request: Request):
+        return await driver_call(request, drivers.current, with_body=False)
+
+    @app.put("/api/v2/driver-application", operation_id="submitDriverApplicationV2")
+    async def submit_driver_application(request: Request):
+        return await driver_call(request, drivers.submit, with_body=True)
+
+    @app.post(
+        "/api/v2/driver-application/appeal", operation_id="appealDriverApplicationV2"
+    )
+    async def appeal_driver_application(request: Request):
+        return await driver_call(request, drivers.appeal, with_body=True)
 
     return app

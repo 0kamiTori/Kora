@@ -196,6 +196,10 @@ class SessionService:
             raise SessionError("SESSION_INVALID")
         return found
 
+    def authenticate(self, session: Session, token: str | None):
+        """Account id of a live session, inside the caller's transaction."""
+        return self._active(session, self._well_formed(token)).account_id
+
     def current(self, token: str | None):
         token = self._well_formed(token)
         with Session(self.database.engine) as session, session.begin():

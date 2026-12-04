@@ -25,6 +25,9 @@ class Settings(BaseSettings):
     registration_consent_version: str | None = Field(
         default=None, validation_alias="REGISTRATION_CONSENT_VERSION"
     )
+    driver_authorization_version: str | None = Field(
+        default=None, validation_alias="DRIVER_AUTHORIZATION_VERSION"
+    )
     registration_hmac_key: SecretStr | None = Field(
         default=None, validation_alias="REGISTRATION_HMAC_KEY", repr=False
     )

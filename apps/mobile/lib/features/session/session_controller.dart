@@ -49,6 +49,17 @@ class SessionController extends Notifier<SessionState> {
     return const SessionState();
   }
 
+  /// For the features that call the service on behalf of the signed-in account.
+  String? get token => state.status == SessionStatus.signedIn ? _token : null;
+
+  /// The service refused the token: forget it without calling the service.
+  Future<void> expire() async {
+    await _forget();
+    if (ref.mounted) {
+      state = const SessionState(status: SessionStatus.signedOut);
+    }
+  }
+
   SessionStore get _store => ref.read(sessionStoreProvider);
   SessionRepository get _repository => ref.read(sessionRepositoryProvider);
 

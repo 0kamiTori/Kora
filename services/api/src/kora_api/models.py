@@ -188,3 +188,97 @@ class AccountSession(Base):
     )
     expires_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
     revoked_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
+
+
+class DriverAuthorizationVersion(Base):
+    """Authorization text for driver-application data. Written only by the owner."""
+
+    __tablename__ = "driver_authorization_versions"
+    __table_args__ = (
+        sa.CheckConstraint("length(body) > 0", name="ck_driver_auth_body"),
+        sa.CheckConstraint(
+            "content_sha256 = sha256(convert_to(body, 'UTF8'))",
+            name="ck_driver_auth_digest",
+        ),
+    )
+    version: Mapped[str] = mapped_column(sa.String(100), primary_key=True)
+    body: Mapped[str] = mapped_column(sa.Text)
+    content_sha256: Mapped[bytes] = mapped_column(sa.LargeBinary)
+    approved_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
+
+
+class DriverApplication(Base):
+    __tablename__ = "driver_applications"
+    __table_args__ = (
+        sa.CheckConstraint(
+            "status IN ('pending','corrections','rejected','appeal_pending','approved')",
+            name="ck_driver_app_status",
+        ),
+        sa.CheckConstraint(
+            "appeals_used BETWEEN 0 AND 2", name="ck_driver_app_appeals"
+        ),
+        sa.CheckConstraint(
+            "document_type IN ('CC','CE','PPT')", name="ck_driver_app_document"
+        ),
+        sa.Index("ix_driver_applications_account", "account_id", "submitted_at"),
+        sa.Index(
+            "uq_driver_application_open",
+            "account_id",
+            unique=True,
+            postgresql_where=sa.text("status <> 'rejected'"),
+        ),
+    )
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    account_id: Mapped[UUID] = mapped_column(
+        sa.ForeignKey("kora.accounts.id", ondelete="CASCADE")
+    )
+    status: Mapped[str] = mapped_column(sa.String(16))
+    legal_name: Mapped[str] = mapped_column(sa.String(100))
+    document_type: Mapped[str] = mapped_column(sa.String(3))
+    document_number: Mapped[str] = mapped_column(sa.String(15))
+    license_number: Mapped[str] = mapped_column(sa.String(20))
+    license_category: Mapped[str] = mapped_column(sa.String(2))
+    license_expires_on: Mapped[date] = mapped_column(sa.Date)
+    vehicle_plate: Mapped[str] = mapped_column(sa.String(6))
+    vehicle_brand: Mapped[str] = mapped_column(sa.String(40))
+    vehicle_model: Mapped[str] = mapped_column(sa.String(40))
+    vehicle_year: Mapped[int] = mapped_column(sa.SmallInteger)
+    vehicle_color: Mapped[str] = mapped_column(sa.String(30))
+    authorization_version: Mapped[str] = mapped_column(
+        sa.String(100),
+        sa.ForeignKey(
+            "kora.driver_authorization_versions.version", ondelete="RESTRICT"
+        ),
+    )
+    authorized_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
+    submitted_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
+    updated_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
+    decided_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
+    decided_by: Mapped[str | None] = mapped_column(sa.String(120))
+    decision_reason: Mapped[str | None] = mapped_column(sa.String(500))
+    appeals_used: Mapped[int] = mapped_column(sa.SmallInteger, server_default="0")
+    next_application_at: Mapped[datetime | None] = mapped_column(
+        sa.DateTime(timezone=True)
+    )
+
+
+class DriverApplicationEvent(Base):
+    __tablename__ = "driver_application_events"
+    __table_args__ = (
+        sa.CheckConstraint(
+            "kind IN ('submitted','resubmitted','corrections_requested','rejected',"
+            "'appealed','approved')",
+            name="ck_driver_event_kind",
+        ),
+        sa.Index(
+            "ix_driver_application_events_application", "application_id", "created_at"
+        ),
+    )
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    application_id: Mapped[UUID] = mapped_column(
+        sa.ForeignKey("kora.driver_applications.id", ondelete="CASCADE")
+    )
+    kind: Mapped[str] = mapped_column(sa.String(24))
+    actor: Mapped[str] = mapped_column(sa.String(120))
+    note: Mapped[str | None] = mapped_column(sa.String(500))
+    created_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))

@@ -34,4 +34,21 @@ GRANT INSERT ON
     trip_status_changes
     TO kora_portal_app;
 
+-- Solicitudes de conductora (esquema kora de la API compartida). El portal las
+-- lee, solo cambia las columnas de la decisión y añade eventos al historial. No
+-- crea ni borra solicitudes y no puede cambiar los datos que envió la persona.
+-- Se omite si la base todavía no tiene esas tablas.
+DO $$
+BEGIN
+    IF to_regclass('kora.driver_applications') IS NOT NULL THEN
+        GRANT SELECT ON kora.driver_applications, kora.driver_application_events
+            TO kora_portal_app;
+        GRANT UPDATE (status, decided_at, decided_by, decision_reason,
+                      next_application_at, updated_at)
+            ON kora.driver_applications TO kora_portal_app;
+        GRANT INSERT ON kora.driver_application_events TO kora_portal_app;
+    END IF;
+END
+$$;
+
 COMMIT;

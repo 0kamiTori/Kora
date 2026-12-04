@@ -3,92 +3,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/premium_theme.dart';
+import '../driver/driver_controller.dart';
 import 'onboarding_controller.dart';
 import 'onboarding_models.dart';
 import 'onboarding_widgets.dart';
 
-class DriverRequestPage extends ConsumerWidget {
-  const DriverRequestPage({super.key});
-  @override
-  Widget build(BuildContext context, WidgetRef ref) => OnboardingLayout(
-    eyebrow: 'Conduce con Köra',
-    title: 'Un nuevo camino.\nTu misma cuenta.',
-    description: 'Solicita tu habilitación para conducir en Colombia. Por ahora, únicamente automóviles.',
-    children: [
-      OnboardingCard(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(
-              Icons.directions_car_outlined,
-              size: 36,
-              color: Theme.of(context).colorScheme.primary,
-            ),
-            const SizedBox(height: 18),
-            Text(
-              'Antes de enviar',
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            const SizedBox(height: 10),
-            const Text(
-              'Tu cuenta de pasajera se conserva. Administración revisará tu solicitud antes de habilitar el perfil de conductora.',
-            ),
-          ],
-        ),
-      ),
-      Text(
-        'Lo que necesitarás',
-        style: Theme.of(context).textTheme.titleMedium,
-      ),
-      const SizedBox(height: 14),
-      for (final item in [
-        (
-          'Documento de identidad',
-          'Nombre legal, tipo y número de documento. Frente y reverso.',
-        ),
-        (
-          'Licencia de conducción',
-          'Número, categoría, vencimiento. Frente y reverso.',
-        ),
-        ('Tu automóvil', 'Placa, marca, línea o modelo, año y color.'),
-        (
-          'Evidencias del vehículo',
-          'Fotografías frontal, trasera y lateral, con placa legible.',
-        ),
-      ])
-        OnboardingCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(item.$1, style: Theme.of(context).textTheme.titleMedium),
-              const SizedBox(height: 8),
-              Text(item.$2, style: const TextStyle(color: KoraColors.muted)),
-              const SizedBox(height: 10),
-              const Text(
-                'Obligatorio · Integración posterior',
-                style: TextStyle(color: KoraColors.pending, fontSize: 12),
-              ),
-            ],
-          ),
-        ),
-      const OnboardingNotice(
-        text: 'La carga de documentos y la captura biométrica aún no están habilitadas. La primera entrega no permite viajes operativos.',
-      ),
-      const FilledButton(onPressed: null, child: Text('Enviar solicitud')),
-      const SizedBox(height: 12),
-      OutlinedButton(
-        onPressed: () => context.push('/profile/driver/status'),
-        child: const Text('Consultar mi estado'),
-      ),
-    ],
-  );
-}
+export '../driver/driver_request_page.dart';
 
 class DriverStatusPage extends ConsumerWidget {
   const DriverStatusPage({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final review = ref.watch(driverReviewProvider);
+    final driver = ref.watch(driverControllerProvider);
     final color = switch (review.stage) {
       ReviewStage.rejected => KoraColors.danger,
       ReviewStage.approved => KoraColors.success,
@@ -114,9 +41,13 @@ class DriverStatusPage extends ConsumerWidget {
               Text(review.title, style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: 12),
               Text(switch (review.stage) {
-                ReviewStage.unavailable => 'Conecta tu cuenta para consultar un estado confirmado. El servicio aún no está disponible.',
+                ReviewStage.unavailable =>
+                  driver.signedIn
+                      ? (driver.failure?.message ??
+                            'Consultando el estado de tu solicitud…')
+                      : 'Ingresa con tu cuenta para consultar el estado de tu solicitud.',
                 ReviewStage.draft =>
-                  'Completa los requisitos antes de enviar tu solicitud.',
+                  'Aún no has enviado una solicitud de conductora.',
                 ReviewStage.pending =>
                   'Tu solicitud está pendiente de una decisión administrativa.',
                 ReviewStage.corrections => 'Revisa las observaciones y corrige lo solicitado antes de reenviar.',
@@ -160,7 +91,8 @@ class DriverStatusPage extends ConsumerWidget {
               ],
             ),
           ),
-        if (review.stage == ReviewStage.rejected && review.appealsUsed == 2)
+        if (review.stage == ReviewStage.rejected &&
+            (review.appealsUsed == 2 || review.nextApplicationAt != null))
           OnboardingCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -177,7 +109,7 @@ class DriverStatusPage extends ConsumerWidget {
                 ),
                 const SizedBox(height: 8),
                 const Text(
-                  'Espera de 30 días desde el rechazo definitivo. Tu cuenta de pasajera se conserva.',
+                  'Espera de 30 días desde el rechazo. Tu cuenta de pasajera se conserva.',
                   style: TextStyle(color: KoraColors.muted),
                 ),
               ],
@@ -189,13 +121,33 @@ class DriverStatusPage extends ConsumerWidget {
             onPressed: () => context.push('/profile/driver/appeal'),
             child: Text('Presentar apelación ${review.appealsUsed + 1} de 2'),
           ),
-        if (review.canSubmitNewApplication &&
-            review.stage == ReviewStage.rejected &&
-            review.appealsUsed == 2)
+        if (review.canSubmitNewApplication)
           FilledButton(
+            key: const Key('status-request'),
             onPressed: () => context.push('/profile/driver/request'),
-            child: const Text('Preparar nueva solicitud'),
+            child: Text(switch (review.stage) {
+              ReviewStage.corrections => 'Corregir y reenviar',
+              ReviewStage.rejected => 'Preparar nueva solicitud',
+              _ => 'Completar mi solicitud',
+            }),
           ),
+        if (!driver.signedIn && review.stage == ReviewStage.unavailable)
+          FilledButton(
+            key: const Key('status-login'),
+            onPressed: () => context.push('/profile/login'),
+            child: const Text('Ingresar'),
+          ),
+        if (driver.signedIn) ...[
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            key: const Key('status-refresh'),
+            onPressed: driver.loading || driver.sending
+                ? null
+                : () => ref.read(driverControllerProvider.notifier).refresh(),
+            icon: const Icon(Icons.refresh),
+            label: Text(driver.loading ? 'Actualizando…' : 'Actualizar estado'),
+          ),
+        ],
         const SizedBox(height: 12),
         OutlinedButton(
           onPressed: () => context.push('/profile/driver/appeal'),
@@ -235,7 +187,8 @@ class _DriverAppealPageState extends ConsumerState<DriverAppealPage> {
   @override
   Widget build(BuildContext context) {
     final review = ref.watch(driverReviewProvider);
-    final eligible = review.allowsAppeal;
+    final driver = ref.watch(driverControllerProvider);
+    final eligible = review.allowsAppeal && !driver.sending;
     return OnboardingLayout(
       eyebrow: 'Tu voz cuenta',
       title: 'Solicita una\nnueva revisión.',
@@ -285,28 +238,51 @@ class _DriverAppealPageState extends ConsumerState<DriverAppealPage> {
                 'Motivo de tu apelación',
                 hint: 'Describe qué debe revisarse',
               ).copyWith(
-                errorText: _attempted && _reason.text.trim().isEmpty
+                errorText: !_attempted
+                    ? null
+                    : _reason.text.trim().isEmpty
                     ? 'Escribe el motivo de tu apelación'
-                    : null,
+                    : _reason.text.trim().length < 20
+                    ? 'Explica el motivo con al menos 20 caracteres'
+                    : driver.failure?.fields['reason'],
               ),
         ),
         const SizedBox(height: 20),
+        if (driver.failure != null && driver.failure!.fields.isEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Text(
+              driver.failure!.message,
+              key: const Key('appeal-error'),
+              style: const TextStyle(color: KoraColors.danger),
+            ),
+          ),
         const OnboardingNotice(
           text: 'Tu motivo es obligatorio. Los reintentos de conexión no consumirán oportunidades adicionales. La respuesta de administración también incluirá un motivo.',
         ),
         FilledButton(
           key: const Key('appeal-submit'),
           onPressed: eligible
-              ? () {
+              ? () async {
                   setState(() => _attempted = true);
-                  if (_reason.text.trim().isEmpty) return;
-                  showConnectionNotice(
-                    context,
-                    ref.read(onboardingControllerProvider).connectionNotice,
-                  );
+                  if (_reason.text.trim().length < 20) return;
+                  if (!driver.signedIn) {
+                    // Review supplied without a session: nothing can be sent.
+                    showConnectionNotice(
+                      context,
+                      ref.read(onboardingControllerProvider).connectionNotice,
+                    );
+                    return;
+                  }
+                  final sent = await ref
+                      .read(driverControllerProvider.notifier)
+                      .appeal(_reason.text.trim());
+                  if (sent && context.mounted) {
+                    context.pushReplacement('/profile/driver/status');
+                  }
                 }
               : null,
-          child: const Text('Enviar apelación'),
+          child: Text(driver.sending ? 'Enviando…' : 'Enviar apelación'),
         ),
         const SizedBox(height: 12),
         TextButton(

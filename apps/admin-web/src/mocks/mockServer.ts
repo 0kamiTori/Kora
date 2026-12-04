@@ -4,6 +4,7 @@
  * NO es el backend: sirve para desarrollar y probar el portal sin él.
  */
 import type { AppAccountsResponse } from '../features/accounts/account.types';
+import type { DriverApplicationsResponse } from '../features/driver-applications/application.types';
 import type { LoginResponse, Permission } from '../features/auth/auth.types';
 import type { SensitiveAsset } from '../features/drivers/driver.types';
 import {
@@ -121,6 +122,13 @@ function requireJustification(body: unknown): string {
 function findDriver(id: string) {
   return (
     db.drivers.find((item) => item.id === id) ?? fail(404, 'not_found', 'Conductora no encontrada.')
+  );
+}
+
+function findApplication(id: string) {
+  return (
+    db.driverApplications.find((item) => item.id === id) ??
+    fail(404, 'not_found', 'Solicitud no encontrada.')
   );
 }
 
@@ -399,6 +407,108 @@ const routes: Route[] = [
       parameter.updatedAt = now;
       parameter.updatedBy = actor;
       return parameter;
+    },
+  },
+
+  /* --- Solicitudes de conductora enviadas desde la app --- */
+  {
+    method: 'GET',
+    pattern: /^\/driver-applications$/,
+    permission: 'drivers:view',
+    handle: (): DriverApplicationsResponse => ({
+      connected: true,
+      // La lista no lleva números completos ni historial.
+      items: db.driverApplications.map((item) => ({
+        id: item.id,
+        accountId: item.accountId,
+        displayName: item.displayName,
+        legalName: item.legalName,
+        documentType: item.documentType,
+        documentNumberMasked: item.documentNumberMasked,
+        status: item.status,
+        vehicle: item.vehicle,
+        appealsUsed: item.appealsUsed,
+        submittedAt: item.submittedAt,
+        updatedAt: item.updatedAt,
+        decidedAt: item.decidedAt,
+        decidedBy: item.decidedBy,
+        decisionReason: item.decisionReason,
+        nextApplicationAt: item.nextApplicationAt,
+      })),
+    }),
+  },
+  {
+    method: 'GET',
+    pattern: /^\/driver-applications\/([^/]+)$/,
+    permission: 'drivers:review',
+    handle: (context) => {
+      const application = findApplication(param(context));
+      addAudit(
+        actorOf(context),
+        'driver_application.viewed',
+        'Solicitud de conductora',
+        application.id,
+      );
+      return application;
+    },
+  },
+  {
+    method: 'POST',
+    pattern: /^\/driver-applications\/([^/]+)\/decision$/,
+    permission: 'drivers:review',
+    handle: (context) => {
+      const application = findApplication(param(context));
+      const actor = actorOf(context);
+      const decision = text(context.body, 'decision');
+      const reason = text(context.body, 'reason');
+      if (decision !== 'approve' && decision !== 'corrections' && decision !== 'reject') {
+        fail(422, 'invalid_decision', 'Decisión no válida.');
+      }
+      if (decision !== 'approve' && reason.length < REASON_MIN_LENGTH) {
+        fail(422, 'reason_required', 'El motivo es obligatorio.');
+      }
+      if (application.status !== 'pending' && application.status !== 'appeal_pending') {
+        fail(409, 'already_reviewed', 'Esta solicitud no está pendiente de decisión.');
+      }
+      if (application.status === 'appeal_pending' && decision === 'corrections') {
+        fail(409, 'appeal_needs_decision', 'Una apelación se aprueba o se rechaza.');
+      }
+      const now = new Date();
+      const outcome = {
+        approve: ['approved', 'approved', 'driver_application.approved'],
+        corrections: [
+          'corrections',
+          'corrections_requested',
+          'driver_application.corrections_requested',
+        ],
+        reject: ['rejected', 'rejected', 'driver_application.rejected'],
+      } as const;
+      const [status, kind, action] = outcome[decision];
+      application.status = status;
+      application.decidedAt = now.toISOString();
+      application.updatedAt = now.toISOString();
+      application.decidedBy = actor.name;
+      application.decisionReason = reason || null;
+      application.nextApplicationAt =
+        status === 'rejected'
+          ? new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000).toISOString()
+          : null;
+      application.events.push({
+        id: `SE-${application.events.length + 1}`,
+        kind,
+        actor: actor.name,
+        note: reason || null,
+        createdAt: now.toISOString(),
+      });
+      addAudit(
+        actor,
+        action,
+        'Solicitud de conductora',
+        application.id,
+        null,
+        reason ? `Motivo: ${reason}` : undefined,
+      );
+      return application;
     },
   },
 

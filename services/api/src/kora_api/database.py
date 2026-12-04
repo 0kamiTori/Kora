@@ -4,7 +4,7 @@ from sqlalchemy.engine import URL, Engine, make_url
 
 from kora_api.config import Settings
 
-SCHEMA_REVISION = "0004_account_sessions"
+SCHEMA_REVISION = "0005_driver_applications"
 EXPECTED_TABLES = {
     "accounts",
     "account_credentials",
@@ -14,6 +14,9 @@ EXPECTED_TABLES = {
     "registration_receipts",
     "registration_invitations",
     "account_sessions",
+    "driver_authorization_versions",
+    "driver_applications",
+    "driver_application_events",
 }
 
 
