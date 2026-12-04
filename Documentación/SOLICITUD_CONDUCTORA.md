@@ -1,6 +1,6 @@
 # Solicitud de conductora
 
-03/12/2026 · CON01. Una cuenta con sesión iniciada puede enviar desde la app una solicitud de conductora con datos escritos; verificación la decide en el portal. Autorización pendiente de Julian: [AUTORIZACION_CONDUCTORA_BORRADOR.md](AUTORIZACION_CONDUCTORA_BORRADOR.md). Hasta publicarla, el envío permanece cerrado en todos los entornos.
+03/12/2026 · CON01. Una cuenta con sesión iniciada puede enviar desde la app una solicitud de conductora con datos escritos; verificación la decide en el portal. Contenido de autorización y diez puntos aprobados expresamente por Julian el 04/12/2026: [AUTORIZACION_CONDUCTORA_BORRADOR.md](AUTORIZACION_CONDUCTORA_BORRADOR.md). Hasta publicarla, el envío permanece cerrado en todos los entornos.
 
 ## Recorrido
 
@@ -34,7 +34,7 @@ El portal añade db/005_solicitudes_conductora.sql (acciones nuevas de la bitác
 1. Migración 0005 en Neon y permisos/kora_api_app.sql (services/api).
 2. `init-db` del portal para aplicar 005, y db/permisos/kora_portal_app.sql (services/admin-api).
 3. Desplegar ambas API, el portal y compilar la APK.
-4. Solo tras la aprobación de Julian: publicar la autorización y configurar DRIVER_AUTHORIZATION_VERSION en Render.
+4. Aprobación de Julian recibida el 04/12/2026. Ampliar la política con los datos de solicitud, publicar el texto aprobado en la tabla propia con huella coincidente y configurar DRIVER_AUTHORIZATION_VERSION en Render. No modificar account-consent-v1.
 
 ## Fuera de alcance
 
@@ -47,4 +47,9 @@ Julian confirma B1, B2, B3, C1, C2 y C3, rechazo de licencias vencidas y únicam
 
 El código existente ya usa 1990 como año modelo mínimo tanto en la API como en Flutter. Se conserva su validación estructural superior (año actual más uno); no se añade la restricción año actual menos uno. El cambio experimental de antigüedad se retiró antes de publicarse. No hay cambios de código de producto, campos, contratos, migraciones o datos remotos por esta aclaración; se añade una prueba del límite 1989/1990 y de que admite el modelo del año actual.
 
-Revisores confirmados: Julian o John mediante verificacion@kora.internal, con números completos de documento y licencia. Conservación propuesta aceptada; su ejecución no se implementa por este ajuste. La autorización separada sigue en revisión final. Evidencia: CONDUCTORA_DECISIONES_2026-12-04.json. Aprobar una solicitud no habilita viajes.
+Revisores confirmados: Julian o John mediante verificacion@kora.internal, con números completos de documento y licencia. Conservación propuesta aceptada; su ejecución no se implementa por este ajuste. La autorización separada fue aprobada posteriormente por Julian; publicación y configuración técnicas pendientes. Evidencia: CONDUCTORA_DECISIONES_2026-12-04.json. Aprobar una solicitud no habilita viajes.
+
+
+## Aprobación final del responsable CON01 R2
+
+Julian aprobó expresamente el texto y los diez puntos el 04/12/2026. Evidencia: AUTORIZACION_CONDUCTORA_APROBACION.json. No se requiere repetir su aprobación para las acciones ya autorizadas. Esta actualización documental no aplica la migración 0005, no publica en Neon, no cambia Render ni distribuye APK. Antes de recopilar solicitudes, ampliar la política, comprobar permisos y publicación del texto exacto, y verificar los criterios técnicos. La regla confirmada de 30 días desde rechazo definitivo debe contrastarse con las transiciones efectivas; no se da por validada toda la función por registrar la aprobación.
