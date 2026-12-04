@@ -34,7 +34,7 @@ El portal añade db/005_solicitudes_conductora.sql (acciones nuevas de la bitác
 1. Migración 0005 en Neon y permisos/kora_api_app.sql (services/api).
 2. `init-db` del portal para aplicar 005, y db/permisos/kora_portal_app.sql (services/admin-api).
 3. Desplegar ambas API, el portal y compilar la APK.
-4. Aprobación de Julian recibida el 04/12/2026. Ampliar la política con los datos de solicitud, publicar el texto aprobado en la tabla propia con huella coincidente y configurar DRIVER_AUTHORIZATION_VERSION en Render. No modificar account-consent-v1.
+4. Aprobación de Julian recibida el 04/12/2026. Ampliar la política con los datos de solicitud, publicar el texto aprobado en la tabla propia con huella coincidente y configurar DRIVER_AUTHORIZATION_VERSION en Render. No modificar account-consent-v1. La política quedó ampliada el 04/12/2026 (v1.1). Para publicar, con la credencial de migración y el texto aprobado en un archivo UTF-8: `python -m kora_api.driver_authorization publish --version driver-authorization-v1 --sha256 <approved_text_sha256 de AUTORIZACION_CONDUCTORA_APROBACION.json> < texto.txt`. El comando rechaza un texto cuya huella no coincida.
 
 ## Fuera de alcance
 

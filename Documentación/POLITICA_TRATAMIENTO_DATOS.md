@@ -2,6 +2,8 @@
 
 02/12/2026 · **Versión v1, publicada para el piloto académico cerrado por invitación.** Contenido aprobado por Julian el 28/11/2026. El 02/12/2026 John informa que Julian autoriza habilitar el registro del piloto y confirma los proveedores y la supresión manual. Acompaña la autorización account-consent-v1 (texto en CONSENTIMIENTO_CUENTA_BORRADOR.md). Varios controles se operan de forma manual o no están verificados técnicamente; cada sección lo indica. Evidencia de la aprobación original en CONSENTIMIENTO_APROBACION.json.
 
+**Actualización v1.1 del 04/12/2026.** Añade la sección «Solicitud de conductora», con los datos, la finalidad, las personas que revisan y la conservación que Julian aprobó ese día junto con la autorización driver-authorization-v1 (evidencia en AUTORIZACION_CONDUCTORA_APROBACION.json), y corrige dos frases desactualizadas: el inicio de sesión ya existe y la solicitud de conductora ya tiene información propia. No cambia el tratamiento de los datos de cuenta ni el texto de account-consent-v1. La redacción de esta actualización la preparó Claude a pedido de John a partir del texto aprobado; Julian aprobó ese texto y sus diez puntos, no esta redacción concreta, que puede revisar.
+
 ## Responsable y atención
 
 Julian Hernando Perez Villamizar es el responsable declarado del tratamiento. Se encuentra pendiente confirmar su alcance institucional; no se atribuye responsabilidad a la universidad ni aprobación institucional. Julian atiende las peticiones de datos del proyecto; John desarrolla la web y participa en backend, sin convertirse por ello en otro responsable.
@@ -10,19 +12,31 @@ Contactos autorizados por Julian para publicación el 28/11/2026: correo y direc
 
 ## Alcance de esta versión
 
-Cuenta de pasajera y expresión de intención de solicitar habilitación como conductora, para personas de 18 años cumplidos o más en Colombia. Julian confirma un **piloto académico cerrado con personas invitadas**, sin registro público. Solo puede registrarse quien recibió una invitación a su correo; el sistema guarda una huella del correo invitado, no el correo. El inicio de sesión y la eliminación automática de la cuenta aún no existen en la aplicación: las solicitudes se atienden por el canal de contacto.
+Cuenta de pasajera y expresión de intención de solicitar habilitación como conductora, para personas de 18 años cumplidos o más en Colombia. Julian confirma un **piloto académico cerrado con personas invitadas**, sin registro público. Solo puede registrarse quien recibió una invitación a su correo; el sistema guarda una huella del correo invitado, no el correo. La aplicación permite iniciar y cerrar sesión desde el 03/12/2026. La eliminación automática de la cuenta aún no existe en la aplicación: las solicitudes de eliminación se atienden por el canal de contacto.
 
-No se ofrece un servicio operativo de viajes por aceptar esta autorización. Las solicitudes documentales de conductora y su revisión tendrán información específica cuando se integren. Elegir conductora no otorga aprobación.
+No se ofrece un servicio operativo de viajes por aceptar esta autorización. La solicitud de conductora con datos escritos se describe en la sección «Solicitud de conductora» y exige una autorización propia. Elegir conductora al registrarse no otorga aprobación.
 
 ## Datos y finalidades
 
-Se solicitarán correo, contraseña, nombre de usuario, fecha de nacimiento, celular con código de país, intención de perfil y aceptación expresa. Correo y teléfono identifican una sola cuenta; el nombre puede repetirse. La fecha comprueba el requisito de edad. Estos datos se destinan a crear y administrar la cuenta, validar requisitos, prevenir duplicados y atender gestiones de la cuenta. El acceso se incluirá cuando esté implementado; no se presenta como funcionalidad ya disponible.
+Se solicitarán correo, contraseña, nombre de usuario, fecha de nacimiento, celular con código de país, intención de perfil y aceptación expresa. Correo y teléfono identifican una sola cuenta; el nombre puede repetirse. La fecha comprueba el requisito de edad. Estos datos se destinan a crear y administrar la cuenta, validar requisitos, prevenir duplicados y atender gestiones de la cuenta. Correo y contraseña se usan también para iniciar sesión; de cada sesión se guarda una huella de su identificador, con sus fechas de creación, vencimiento (30 días) y cierre, no el identificador mismo.
 
 La contraseña se transforma mediante Argon2id: no se almacena como texto legible ni se ofrece para consulta administrativa. Se guardan el identificador de cuenta, rol, fechas y constancia de autorización. La política aceptada se identifica mediante versión, texto íntegro y huella de integridad; la aceptación conserva su fecha. El recibo técnico de reintento evita duplicar el alta y tiene vigencia de 24 horas; el vencimiento no implica borrado automático de ese recibo en la implementación actual.
 
 Se generan identificadores y categorías técnicas de incidente para diagnosticar fallos. No se incluirán contraseñas, cuerpos del formulario, credenciales de Neon o contenido de documentos en registros de diagnóstico. Esta política no habilita publicidad, venta de datos o publicación de cuentas identificables en GitHub. Los resultados académicos que se divulguen deberán ser agregados o anonimizados, sin publicar contactos individuales.
 
-Esta versión no autoriza rostros, biometría, documentos de identidad, licencia, fotos del vehículo, GPS, rutas o viajes. Su integración necesita información y controles propios; no se interpretará la casilla de cuenta como autorización global para funciones futuras.
+La autorización de cuenta no cubre rostros, biometría, documentos de identidad, licencia, fotos del vehículo, GPS, rutas o viajes. Su integración necesita información y controles propios; no se interpretará la casilla de cuenta como autorización global para funciones futuras. Los números de documento y de licencia y los datos del automóvil solo se tratan con la autorización separada de la sección siguiente.
+
+## Solicitud de conductora
+
+Quien tenga una cuenta y quiera solicitar su habilitación como conductora en el piloto entrega, solo por escrito: nombre legal; tipo y número de documento de identidad; número, categoría y fecha de vencimiento de la licencia de conducción; y placa, marca, línea o modelo, año y color del automóvil. No se piden fotografías de documentos, captura facial, plantillas biométricas ni ubicación. Los datos no se contrastan con el RUNT ni con otra fuente.
+
+Estos datos se usan exclusivamente para revisar la solicitud, comunicar la decisión y su motivo, y atender apelaciones. Requieren una autorización propia, driver-authorization-v1, distinta de la de cuenta: se muestra completa antes de enviar, su casilla comienza desmarcada y no aceptarla impide enviar la solicitud sin afectar la cuenta de pasajera. Se guarda la versión aceptada y la fecha. Texto aprobado y evidencia en AUTORIZACION_CONDUCTORA_BORRADOR.md y AUTORIZACION_CONDUCTORA_APROBACION.json.
+
+Revisan las solicitudes Julian Hernando Perez Villamizar o John Ortiz, mediante el usuario de verificación del portal de administración. La lista muestra el número de documento enmascarado; el detalle muestra completos los números de documento y de licencia, y cada consulta del detalle y cada decisión quedan en la bitácora. Ese usuario es compartido: la bitácora no distingue cuál de las dos personas actuó.
+
+Se aceptan licencias vigentes de categorías B1, B2, B3, C1, C2 y C3 y automóviles modelo 1990 en adelante. La revisión puede aprobar, pedir correcciones o rechazar con motivo; se admiten hasta 2 apelaciones y, tras un rechazo, una solicitud nueva solo después de 30 días. Una aprobación administrativa no habilita viajes ni cambia el rol de la cuenta.
+
+Los datos de la solicitud, incluida una rechazada, se conservan mientras la cuenta esté activa y se eliminan junto con ella, o antes a solicitud de la persona, dentro de los 30 días siguientes a que se apruebe la eliminación. La eliminación la ejecuta manualmente el responsable; no existe un borrado automático ni se ha ensayado. Se almacenan en la misma base de Neon y se acceden por las mismas API en Render descritas en «Proveedores y acceso desde otros países».
 
 ## Autorización y derechos
 
@@ -43,6 +57,7 @@ Julian aceptó los siguientes plazos el 28/11/2026. Son decisiones y compromisos
 | Categoría | Plazo acordado | Pendiente de automatizar o verificar |
 |---|---|---|
 | Datos y credencial de cuenta | Mientras la cuenta esté activa; supresión o anonimización dentro de 30 días de aprobar la eliminación | Definir también cierre del piloto/inactividad y ejecutar dentro de los términos aplicables |
+| Datos de la solicitud de conductora (aceptado por Julian el 04/12/2026) | Mientras la cuenta esté activa; eliminación con la cuenta o a solicitud, dentro de 30 días de aprobarla | Procedimiento manual sin ensayar; sin borrado automático |
 | Prueba mínima de autorización | Hasta 2 años después del cierre | Validar necesidad y fundamento; acceso restringido, sin guardar contraseña |
 | Diagnóstico saneado | Hasta 90 días | Implementar rotación, borrado y acceso limitado |
 | Copias de respaldo | Hasta 30 días | Confirmar plan real de Neon y de los demás almacenes; documentar excepciones justificadas |
@@ -56,7 +71,7 @@ La base PostgreSQL la administra Neon. Su DPA describe tratamiento por cuenta de
 
 La base que recibe el piloto está en la región us-east-2 de AWS (Ohio, Estados Unidos), comprobada en el nombre del servidor el 02/12/2026. Es la base compartida de desarrollo del proyecto; no existe un entorno de piloto separado. La región de la base no demuestra que todos los procesos auxiliares se limiten a ella. [Regiones de Neon](https://neon.com/docs/introduction/regions).
 
-La API del registro y la API del portal administrativo se alojan en Render, región de Oregón, Estados Unidos, según indica John. El portal administrativo se sirve desde Vercel, que reenvía las consultas del personal autorizado a la API; por él solo pasan datos de cuenta con el contacto enmascarado. Los diagnósticos de la API quedan en el almacenamiento temporal de Render. Estas operaciones se tratan como transmisión por encargo a proveedores fuera de Colombia, informada en la autorización; no se ha formalizado un instrumento adicional. Aceptar una casilla no sustituye los acuerdos con proveedores. No se añade una autorización genérica para cualquier país o finalidad futura.
+La API del registro y la API del portal administrativo se alojan en Render, región de Oregón, Estados Unidos, según indica John. El portal administrativo se sirve desde Vercel, que reenvía las consultas del personal autorizado a la API; por él pasan datos de cuenta con el contacto enmascarado y, para el personal de verificación, los datos de las solicitudes de conductora. Los diagnósticos de la API quedan en el almacenamiento temporal de Render. Estas operaciones se tratan como transmisión por encargo a proveedores fuera de Colombia, informada en la autorización; no se ha formalizado un instrumento adicional. Aceptar una casilla no sustituye los acuerdos con proveedores. No se añade una autorización genérica para cualquier país o finalidad futura.
 
 ## Seguridad y responsabilidades operativas
 
@@ -66,7 +81,7 @@ Siguen sin ensayo comprobado el canal de incidentes, la atención de derechos y 
 
 ## Publicación y cambios
 
-La política completa puede consultarse antes de aceptar y después en https://github.com/0kamiTori/Kora/blob/main/Documentaci%C3%B3n/POLITICA_TRATAMIENTO_DATOS.md Se comunicará cualquier modificación sustancial antes de aplicarla y se obtendrá nueva autorización cuando corresponda. Cambiar de base de datos no modifica por sí mismo la finalidad aceptada. Versión v1, efectiva desde el 02/12/2026.
+La política completa puede consultarse antes de aceptar y después en https://github.com/0kamiTori/Kora/blob/main/Documentaci%C3%B3n/POLITICA_TRATAMIENTO_DATOS.md Se comunicará cualquier modificación sustancial antes de aplicarla y se obtendrá nueva autorización cuando corresponda. Cambiar de base de datos no modifica por sí mismo la finalidad aceptada. Versión v1, efectiva desde el 02/12/2026; actualización v1.1 del 04/12/2026, que añade la solicitud de conductora.
 
 La estructura considera los contenidos mínimos de política y aviso descritos por la SIC; no constituye certificación de cumplimiento ni aprobación institucional. [Orientación oficial sobre política y aviso](https://sedeelectronica.sic.gov.co/publicaciones/boletin-juridico/concepto/politicas-de-tratamiento-de-datos-personales).
 
