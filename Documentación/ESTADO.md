@@ -1,5 +1,14 @@
 # Estado del proyecto
 
+## Año modelo mínimo de 1990 CON01 R1
+
+Verificación local de esta aclaración: seis pruebas de solicitud sin PostgreSQL aprobadas, ocho de integración excluidas; Ruff y comprobación documental correctos. Se comprobó con git diff que apps/mobile y services/api/src no cambian respecto de la base f183d6b. Las pruebas del experimento retirado no se presentan como evidencia del cambio definitivo.
+
+04/12/2026 · CON01-R1. Decisión definitiva de Julian: automóviles modelo 1990 en adelante, licencias B1/B2/B3/C1/C2/C3 vigentes y ninguna exigencia de un año de experiencia o antigüedad. Reemplaza las dos interpretaciones anteriores del año mínimo. API y formulario ya cumplen el límite inferior 1990; se retiró el cambio experimental que limitaba al año actual menos uno. Solo se añade una prueba de regresión del límite y se actualiza documentación; sin cambios de código de producto, contratos, migraciones, Neon o despliegues.
+
+Se registran revisión por Julian o John con números completos y aceptación de la conservación propuesta. No se infiere confirmación de los diez puntos ni aprobación del texto final de autorización. El envío continúa sujeto a autorización propia aprobada/configurada. Sin APK nueva, datos reales, cambios de presupuesto/fechas o cierre de fase. Evidencia: CONDUCTORA_DECISIONES_2026-12-04.json. Word del registro sigue pendiente de actualización y revisión visual.
+
+
 ## Solicitud de conductora CON01
 
 03/12/2026 · CON01 · revisión 0.32. Implementada y probada en local la solicitud de conductora con datos escritos: envío desde la app, revisión en el portal, correcciones, rechazo, apelaciones y espera de 30 días; detalle en [SOLICITUD_CONDUCTORA.md](SOLICITUD_CONDUCTORA.md). El envío permanece cerrado hasta que Julian apruebe la autorización de [AUTORIZACION_CONDUCTORA_BORRADOR.md](AUTORIZACION_CONDUCTORA_BORRADOR.md) y se publique. Pendiente: migración 0005 y permisos en Neon, despliegue y prueba en teléfono. No incluye fotografías, biometría ni viajes.

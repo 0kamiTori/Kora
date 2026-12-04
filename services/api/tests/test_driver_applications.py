@@ -356,3 +356,18 @@ def test_validation_rules():
         assert failure.value.code == "VALIDATION_ERROR"
         assert list(failure.value.fields) == list(changes)
     assert all(len(pair) == 2 for pair in MESSAGES.values())
+
+
+@pytest.mark.parametrize(
+    ("year", "accepted"),
+    [(1989, False), (1990, True), (1991, True), (TODAY.year, True)],
+)
+def test_vehicle_model_year_starts_at_1990_without_one_year_age_rule(year, accepted):
+    if accepted:
+        assert (
+            validate_application(form(vehicle_year=year), TODAY)["vehicle_year"] == year
+        )
+    else:
+        with pytest.raises(DriverApplicationError) as error:
+            validate_application(form(vehicle_year=year), TODAY)
+        assert error.value.fields == {"vehicle_year": "INVALID"}

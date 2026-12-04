@@ -39,3 +39,12 @@ El portal añade db/005_solicitudes_conductora.sql (acciones nuevas de la bitác
 ## Fuera de alcance
 
 Fotografías de documentos, biometría, verificación contra RUNT u otra fuente, unicidad de placa o documento entre cuentas, retiro de la solicitud desde la app, notificaciones y viajes.
+
+
+## Aclaración definitiva del 04 de diciembre CON01 R1
+
+Julian confirma B1, B2, B3, C1, C2 y C3, rechazo de licencias vencidas y únicamente automóviles modelo **1990 en adelante**. La corrección final deja sin efecto las interpretaciones anteriores sobre un año de experiencia de la conductora o un año mínimo de antigüedad del automóvil. No se exige ninguno de esos requisitos y no se recogen fechas de experiencia o primera matrícula.
+
+El código existente ya usa 1990 como año modelo mínimo tanto en la API como en Flutter. Se conserva su validación estructural superior (año actual más uno); no se añade la restricción año actual menos uno. El cambio experimental de antigüedad se retiró antes de publicarse. No hay cambios de código de producto, campos, contratos, migraciones o datos remotos por esta aclaración; se añade una prueba del límite 1989/1990 y de que admite el modelo del año actual.
+
+Revisores confirmados: Julian o John mediante verificacion@kora.internal, con números completos de documento y licencia. Conservación propuesta aceptada; su ejecución no se implementa por este ajuste. La autorización separada sigue en revisión final. Evidencia: CONDUCTORA_DECISIONES_2026-12-04.json. Aprobar una solicitud no habilita viajes.
