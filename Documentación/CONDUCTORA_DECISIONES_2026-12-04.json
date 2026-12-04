@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-04",
+  "source": "Explicit user answers and final correction in project conversation",
+  "scope": "Partial decisions for driver application; final separate authorization remains for review",
+  "reviewers": [
+    "Julian Hernando Perez Villamizar",
+    "John Ortiz"
+  ],
+  "portal_user": "verificacion@kora.internal",
+  "document_and_license_numbers_visible_in_full": true,
+  "retention_proposal_accepted": "Rejected/withdrawn requests deleted with account or upon request, within the proposed maximum 30-day term; execution still pending",
+  "license_categories": [
+    "B1",
+    "B2",
+    "B3",
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "reject_expired_licenses": true,
+  "vehicles": "automobiles only",
+  "minimum_vehicle_model_year": 1990,
+  "minimum_vehicle_age_years": null,
+  "minimum_driver_experience_years": null,
+  "supersedes": [
+    "Earlier one-year driver-experience requirement",
+    "Earlier minimum one-year vehicle age, including model-year interpretation"
+  ],
+  "final_driver_authorization_approved": false,
+  "all_ten_points_confirmed": false,
+  "remote_database_or_configuration_changed_in_this_task": false,
+  "final_vehicle_statement_summary": "Vehicles model year 1990 onward, no minimum one-year age"
+}

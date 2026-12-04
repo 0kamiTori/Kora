@@ -1,5 +1,12 @@
 # Decisiones pendientes y recomendaciones
 
+## Año modelo mínimo de 1990 CON01 R1
+
+04/12/2026 · CON01-R1. Decisión definitiva de Julian: automóviles modelo 1990 en adelante, licencias B1/B2/B3/C1/C2/C3 vigentes y ninguna exigencia de un año de experiencia o antigüedad. Reemplaza las dos interpretaciones anteriores del año mínimo. API y formulario ya cumplen el límite inferior 1990; se retiró el cambio experimental que limitaba al año actual menos uno. Solo se añade una prueba de regresión del límite y se actualiza documentación; sin cambios de código de producto, contratos, migraciones, Neon o despliegues.
+
+Se registran revisión por Julian o John con números completos y aceptación de la conservación propuesta. No se infiere confirmación de los diez puntos ni aprobación del texto final de autorización. El envío continúa sujeto a autorización propia aprobada/configurada. Sin APK nueva, datos reales, cambios de presupuesto/fechas o cierre de fase. Evidencia: CONDUCTORA_DECISIONES_2026-12-04.json. Word del registro sigue pendiente de actualización y revisión visual.
+
+
 ## Respaldo del responsable y operación del piloto DOC26
 
 02/12/2026 · DOC26. Actualización del respaldo y preparación operativa del piloto. Los seis puntos pedidos a Julian (apertura de cuenta por invitación, texto final, condiciones de Neon/Render, atención/supresión manual, base de desarrollo compartida y respuesta genérica a no invitadas) quedan como solicitud pendiente en CONFIRMACION_RESPONSABLE_PILOTO.md y CONSENTIMIENTO_APROBACION.json. No se sustituye la aprobación del 28/11 ni se inventa una respuesta nueva de Julian. La confirmación es respaldo documental, no una bandera o nueva guarda técnica.

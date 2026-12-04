@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## 0.33 — 2026-12-04 — Requisitos definitivos de conductora CON01 R1
+
+- Confirmado el año modelo mínimo 1990, sin exigir un año de experiencia a la conductora ni un año mínimo de antigüedad al automóvil. Se conserva el código existente de API y Flutter y se añade una prueba del límite 1989/1990 y del modelo del año actual. El cambio experimental contrario se retiró antes de publicarlo.
+- Documentadas las categorías B1/B2/B3/C1/C2/C3, licencia vigente, revisores Julian/John con números completos y conservación propuesta aceptada. No se presume confirmación de los diez puntos ni aprobación de la redacción final. Sin cambios de producto, contratos, migraciones, Neon, despliegue o APK. Word pendientes de revisión visual.
+
 ## 0.32 — 2026-12-03 — Solicitud de conductora con datos escritos (CON01)
 
 - services/api: GET y PUT /api/v2/driver-application y POST /api/v2/driver-application/appeal, con sesión. Migración 0005_driver_applications (autorizaciones, solicitudes e historial). El envío exige una autorización propia, distinta del consentimiento de cuenta; sin una versión aprobada y configurada (DRIVER_AUTHORIZATION_VERSION) permanece cerrado. La API de la app no puede decidir solicitudes.
