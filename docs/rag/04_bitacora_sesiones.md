@@ -11,8 +11,8 @@
 - Decisiones: respetar reglas y autorizaciones ya confirmadas; esta historia no cambia alcance, arquitectura de producto, contratos, costos o fechas. Se conserva Word sin actualizar: conciliación histórica sigue pendiente.
 - Despliegue/dispositivo: no ejecutados. Sin acceso de escritura a Neon, migraciones, datos reales, APK o cambios de configuración remota. No se enviaron mensajes a terceros.
 - Bloqueadores: DT02 aún abierta; falta comprobar operación remota y recorrido Android/portal. La funcionalidad de producto a abordar se consultó al usuario; esta entrega se limita a sincronización y continuidad documental.
-- Publicación: preparada para commit y PR a main; añadir aquí el resultado observado de GitHub antes del cierre. No confundir preparación con integración.
-- Estado Git previo a publicación: documentos y verificador propios modificados; el archivo untracked ajeno queda fuera. Stage revisado por rutas explícitas.
+- Publicación observada: commit `0607613dfceef57c009ce338a8202bbf878309b4` subido a origin/codex/continuidad-documentacion; [PR #9](https://github.com/0kamiTori/Kora/pull/9) abierto hacia main, sin conflictos según GitHub. [Foundation 49850699450](https://github.com/0kamiTori/Kora/actions/runs/49850699450) aprobó ese commit. Esta entrada se confirma en un commit documental posterior; la integración final se consulta en el PR, sin anticipar aquí su resultado.
+- Estado Git de cierre documental: stage revisado por 14 rutas explícitas; el archivo untracked ajeno quedó fuera del commit. Los cambios propios están versionados en la rama de continuidad, cuyo HEAD exacto se obtiene con git log -1; la actualización de esta entrada no altera código ni contratos. La comprobación final de sincronía y la integración se informan al entregar.
 
 ### Top 3 siguientes tareas
 
