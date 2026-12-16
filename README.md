@@ -1,5 +1,9 @@
 # Köra
 
+**Continuidad al 16/12/2026:** [guía compartida desde GitHub](Documentación/CONTINUIDAD_GITHUB.md), [router para Codex](AGENTS.md) y [bitácora vigente](docs/rag/04_bitacora_sesiones.md). La copia de continuidad incorporó main a21b623 mediante pull sin conflictos. Hay código de registro, sesión y solicitud/revisión escrita en Flutter, API y portal; quedan pendientes cerrar apelaciones, integración remota comprobada, viajes, GPS, identidad/vida y alertas integrales. Aprobar una conductora no habilita viajes. La documentación RAG está admitida por Foundation; no requiere un servicio externo.
+
+Los apartados inferiores conservan antecedentes fechados; para decidir qué implementar, consultar el corte más reciente de la bitácora y las fuentes del router, contrastándolos con Git actual.
+
 Base Neon de desarrollo preparada: [guía DB01](Documentación/NEON_DESARROLLO.md). Conexión y migración verificadas, registro todavía cerrado.
 Sistema académico de movilidad segura para mujeres: aplicación Android con perfiles de pasajera y conductora, web administrativa y backend compartido. Repositorio [0kamiTori/Kora](https://github.com/0kamiTori/Kora).
 

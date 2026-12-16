@@ -1,5 +1,11 @@
 # Guía para desarrollar el proyecto con Codex
 
+## Continuidad vigente 16/12/2026
+
+Empezar por [CONTINUIDAD_GITHUB](CONTINUIDAD_GITHUB.md), [AGENTS](../AGENTS.md) y la entrada más reciente de [la bitácora](../docs/rag/04_bitacora_sesiones.md). El router dirige al dominio necesario y a los contratos de esta carpeta. Móvil, web y ambas API ya existen; cuenta, sesión y solicitud escrita tienen código. No reinicializar esos proyectos a partir de los encargos históricos inferiores. La siguiente historia recomendada es corregir la espera desde rechazo definitivo y probar el flujo integrado; sigue pendiente de implementación. Coordinar una historia y su contrato antes de editar en paralelo.
+
+## Guía histórica de arranque
+
 
 ## Punto de partida
 

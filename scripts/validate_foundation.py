@@ -7,6 +7,22 @@ ROOT=Path(__file__).resolve().parents[1]
 def read(path):return json.loads((ROOT/path).read_text(encoding='utf-8'))
 def check(condition,message):
  if not condition:raise ValueError(message)
+def validate_documentation_layout(root):
+ """Keep canonical sources in Documentación; allow only the RAG Markdown index."""
+ check(not (root/'Documentacion').exists() and not (root/'contracts').exists(),'Documentación fuera de carpeta canónica')
+ docs=root/'docs'
+ if not docs.exists():return
+ check(docs.is_dir() and not docs.is_symlink(),'docs debe ser una carpeta local')
+ check({p.name for p in docs.iterdir()}=={'rag'},'Solo docs/rag está autorizado fuera de Documentación')
+ rag=docs/'rag'
+ check(rag.is_dir() and not rag.is_symlink(),'docs/rag debe ser una carpeta local')
+ check(all(p.is_file() and not p.is_symlink() and p.suffix=='.md' for p in rag.iterdir()),'docs/rag solo admite archivos Markdown de recuperación')
+
+def current_markdown(root):
+ # Generated dependencies and historical snapshots are not project navigation.
+ excluded={'.git','.qa','Historial','.venv','venv','node_modules','.dart_tool','build','dist','coverage'}
+ return (f for f in root.rglob('*.md') if not excluded.intersection(f.relative_to(root).parts))
+
 def main():
  p=read('Documentación/project-plan.json');a=p['availability'];b=p['budget'];weeks=p['weeks'];phases=p['phases'];start=date.fromisoformat(p['start'])
  check(p['project_name']=='Köra','Nombre inesperado')
@@ -43,7 +59,7 @@ def main():
  check(b['computed_item_sum_cop']-b['declared_subtotal_cop']==b['reconciliation_pending_cop'],'Diferencia presupuestaria no registrada')
  check(b['declared_total_cop']==b['declared_subtotal_cop']+b['declared_contingency_cop'],'Total declarado inconsistente')
  check((ROOT/p['historical_plan']).exists(),'Falta plan histórico')
- check(not (ROOT/'docs').exists() and not (ROOT/'Documentacion').exists() and not (ROOT/'contracts').exists(),'Documentación fuera de carpeta canónica')
+ validate_documentation_layout(ROOT)
  for filename in ['VISION.md','PLAN_MOVIL.md','TRAZABILIDAD.md','ESTADO.md','DECISIONES.md','PENDIENTES.md','PRESUPUESTO.md','GUIA_CODEX.md','01_Documento_vision.docx','02_Plan_desarrollo_y_guia.docx','03_Registro_control_cambios.docx']:
   check((ROOT/'Documentación'/filename).is_file(),'Falta documento '+filename)
  vision=(ROOT/'Documentación/VISION.md').read_text(encoding='utf-8')
@@ -76,9 +92,7 @@ def main():
  for key in ['event_id','trip_id','entity_id']:UUID(event[key])
  datetime.fromisoformat(event['occurred_at'].replace('Z','+00:00'))
  check(event['type'] in schema['properties']['type']['enum'] and event['sequence']>=1 and event['entity_version']>=1,'Evento inválido')
- # Historical snapshots are preserved verbatim and are not current navigation.
- current_md=[f for f in ROOT.rglob('*.md') if not any(x in f.parts for x in ['.git','.qa','Historial'])]
- for f in current_md:
+ for f in current_markdown(ROOT):
   for target in re.findall(r'\]\(([^)]+)\)',f.read_text(encoding='utf-8')):
    if '://' in target or target.startswith('#'):continue
    check((f.parent/target.split('#')[0]).exists(),f'Enlace roto en {f.name}: {target}')

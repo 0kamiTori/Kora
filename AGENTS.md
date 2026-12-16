@@ -1,37 +1,62 @@
-# Instrucciones para desarrollar Köra
+# Köra instrucciones para Codex CLI
 
-## Contexto y fuentes
-El producto principal es una aplicación Android de movilidad segura para mujeres, con perfiles de pasajera y conductora. La web comparte backend y datos. apps/mobile contiene APP01/APP02 y APP03: registro HTTP v2 solo para integración sintética; leer Documentación/INTEGRACION_MOVIL.md. La APK debug Köra pruebas es dev.kora.kora_mobile.integration. No hay sesión, solicitudes o aprobación funcionales. El envío pendiente y su contraseña solo viven en memoria; reintentar con misma clave y cuerpo. No importar la política ficticia en Neon. services/api contiene API01 de FastAPI, salud, registro cerrado y seis tablas con migración PostgreSQL/PostGIS; leer Documentación/BASE_API.md. Neon kora_dev está migrada y su conexión verificada; API02 implementa alta transaccional solo en pruebas sintéticas locales. No hay registro público, acceso, viajes o seguridad completos; leer Documentación/REGISTRO_BACKEND.md. No activar datos reales ni pruebas destructivas en Neon. Web sigue sin inicializar. Leer Documentación/RF01_REGISTRO.md y Documentación/PANTALLAS_REGISTRO.md antes de ampliar el registro; preservar dos apelaciones y espera de 30 días del rechazo definitivo sin autorizar con el reloj local.
+## Contexto y corte de continuidad
 
-Leer antes de trabajar: README.md, Documentación/PLAN_MOVIL.md, Documentación/ARQUITECTURA.md, Documentación/SINCRONIZACION.md y Documentación/ESTADO.md. La planificación estructurada vive en Documentación/project-plan.json; los contratos iniciales en Documentación/Contratos/openapi.json y Documentación/Contratos/events.schema.json. Documentación contiene los Word para revisión académica. No presentar fechas, disponibilidad ni tarifas de planificación como compromisos confirmados.
+Aplicación Android de movilidad segura para mujeres, portal administrativo y servicios sobre PostgreSQL/PostGIS. Responsables: Julian Hernando Perez Villamizar en móvil, John Ortiz en web y ambos en backend. Capacidad aproximada 30 h por persona/semana, sin sumar backend aparte. Entrega tentativa del sistema académico completo: 14/01/2027; no es aprobación institucional ni garantía.
 
-Para implementar el alta, leer Documentación/CONTRATO_REGISTRO.md y Documentación/Contratos/registration-v2.openapi.json: v2 es borrador de registro, v1 se conserva como diseño sin implementar y no hay dos bases de cuentas. El verificador comprueba 49 fixtures y la forma de 12 escenarios sintéticos, no backend. Julian Hernando Perez Villamizar se declara responsable; texto final de consentimiento y contactos pendientes antes de datos reales. Borrador y guía en Documentación/CONSENTIMIENTO_CUENTA_BORRADOR.md y Documentación/DATOS_PRUEBA_REGISTRO.md. APP02 fue probada por el usuario con resultado general correcto y tirones; PERF01 sigue pendiente de medir, sin atribuir corrección automática.
+Continuidad 16/12/2026: pull --ff-only de origin/main completado sin conflictos desde fc01f30 hasta a21b623 en codex/continuidad-documentacion. La auditoría del 14/12 se conserva como antecedente en 02 y 04. Este corte no sustituye verificar nuevamente status/fetch al retomar. No tocar el segundo worktree Kora-Claude sin tarea explícita. Para trabajar desde otro equipo, leer Documentación/CONTINUIDAD_GITHUB.md.
 
-## Alcance por tarea
-1. Implementar una historia verificable por vez y explicar qué criterio cumple.
-2. Crear ramas codex/<tema>. Revisar git status antes de editar; preservar trabajo ajeno.
-3. En tareas móviles, editar apps/mobile y sus pruebas. Cambiar services/api, apps/admin-web o Documentación/Contratos solo cuando la integración lo requiera y describir el impacto.
-4. En tareas web, respetar las mismas reglas. No duplicar cuentas, viajes ni bases de datos para cada cliente.
-5. Mantener los identificadores y contratos compartidos. Un cambio incompatible requiere nueva versión de API y plan de migración.
-6. Usar versiones estables compatibles, fijarlas al crear cada aplicación y conservar archivos de bloqueo. No inventar resultados de compilación o pruebas si faltan SDK o dispositivos.
+## Índice de recuperación RAG Router
 
-## Arquitectura y calidad
-- Flutter y Dart con capas de interfaz y datos, repositorios y modelos; rutas y estado fuera de widgets.
-- React y TypeScript para web; FastAPI para API; PostgreSQL con PostGIS como fuente de verdad.
-- Identidad, permisos, transiciones de viaje, biometría y generación de alertas se validan en backend.
-- Eventos persistidos, numeración por viaje, claves de idempotencia, reintentos y recuperación REST. Un WebSocket no es almacenamiento ni confirmación de atención.
-- No autorizar un viaje con una verificación simulada; los dobles de prueba deben estar confinados al entorno de pruebas.
-- No pedir interacción biométrica mientras el vehículo está en movimiento. Diseñar GPS Android con permisos y estados de pérdida de señal verificables.
-- No incluir secretos ni datos reales de rostros o ubicaciones en Git, fixtures, registros o capturas.
-- Ejecutar las verificaciones apropiadas al cambio y declarar lo que no pudo probarse. El verificador actual solo valida documentación y estructura del contrato, no el funcionamiento del producto.
+Leer este índice y solo los dominios necesarios; ampliar a fuentes primarias cuando cambie un contrato o exista discrepancia.
 
-## Registro y cierre
-Cada cambio debe actualizar CHANGELOG.md y Documentación/ESTADO.md. Si afecta alcance, fechas, costos, arquitectura o requisitos, registrar una decisión en Documentación/DECISIONES.md y actualizar los Word correspondientes, especialmente Documentación/03_Registro_control_cambios.docx. Renderizar e inspeccionar documentos al modificarlos. No marcar una fase terminada sin evidencias de sus criterios de cierre.
+| Tarea | Documento inicial | Fuente primaria adicional |
+|---|---|---|
+| API, arquitectura, datos o identidad | `docs/rag/01_arquitectura_y_modulos.md` | services/api/src/kora_api, services/admin-api/app, Documentación/ARQUITECTURA.md y SINCRONIZACION.md |
+| Fallos, build, dependencias, entorno o sincronización | `docs/rag/02_estado_git_y_deuda_tecnica.md` | .github/workflows, manifests/locks y resultado real de comandos |
+| Features, alcance, aceptación o prioridades | `docs/rag/03_fases_y_requerimientos.md` | Documentación/VISION.md, PLAN_MOVIL.md, TRAZABILIDAD.md, RF01_REGISTRO.md y contratos |
+| Retomar o finalizar sesión | `docs/rag/04_bitacora_sesiones.md` | git status/log actual, CHANGELOG.md y Documentación/ESTADO.md |
+| Consentimiento, piloto o conductoras | 01 y 03, solo el apartado pertinente | Documentación/CONSENTIMIENTO_APROBACION.json, AUTORIZACION_CONDUCTORA_APROBACION.json, SOLICITUD_CONDUCTORA.md y SESIONES.md |
+| Android y pruebas físicas | 01 y 02 | apps/mobile, Documentación/INTEGRACION_MOVIL.md y APP03_REGISTRO_FISICO_2026-11-28.json |
 
-## Fórmula de prompting solicitada por el usuario
-Cuando el usuario incluya $P, convertir su solicitud en Contexto y Rol, Consulta o Tarea, Especificaciones, Criterios de Calidad, Cómo debe ser la respuesta y Verificación. Usar el contexto disponible y preguntar solo cuando falte información estrictamente necesaria.
+`Documentación/` conserva fuentes académicas, técnicas, contratos y Word. `docs/rag/` es la excepción expresamente solicitada para recuperación modular; solo admite Markdown de recuperación, sin trasladar fuentes ni duplicar contratos allí. Historial es antecedente. El verificador admite únicamente esa excepción y excluye dependencias generadas al comprobar enlaces; DT09 corregida el 16/12/2026.
 
-## Línea base vigente
-Entrega tentativa del sistema académico completo: 14/01/2027. Julian en móvil, John en web, ambos en backend. Disponibilidad aproximada 30 h por persona a la semana; no sumar backend aparte. Toda documentación técnica y planificadora va en Documentación; Historial es antecedente, no instrucción vigente. Leer VISION.md, TRAZABILIDAD.md y PENDIENTES.md además de los archivos indicados. No dar por resueltas las decisiones pendientes ni por implementados los contratos.
+## Stack y límites del producto
 
-APP03 verificada: 33 pruebas Flutter, 89 backend y HTTP real en CI. Neon usa 0002_consent_guard: política se lee sin FOR SHARE desde runtime; el trigger conserva el bloqueo en SECURITY DEFINER, search_path fijo y EXECUTE explícito, sin escritura del catálogo para la API. No revertir esta separación de permisos. Preparador local y scripts en Documentación/INTEGRACION_MOVIL.md. WSL 3.0.5 y Docker Desktop 4.100.1 instalados; base/API y transporte Dart verificados localmente el 28/11/2026. ADB instalado; falta teléfono autorizado por USB y prueba APK física, sin fase cerrada. Leer Documentación/APP03_EVIDENCIA_LOCAL_2026-11-28.json.
+- `services/api` (kora-api): Python 3.12, FastAPI, SQLAlchemy, Alembic, Psycopg; uv.lock. Alta v2, invitaciones pilot, sesiones y solicitud de conductora.
+- `services/admin-api`: segundo servicio FastAPI/Psycopg/PyJWT con requirements propios, SQL en db y API del portal. No mezclar dependencias con kora-api. Lee la identidad común kora; su ruta móvil antigua existe solo en test.
+- `apps/mobile`: Flutter 3.50.1/Dart, Riverpod, GoRouter, Dio y almacenamiento protegido de sesión. SharedPreferences solo para apariencia.
+- `apps/admin-web`: React/TypeScript/Vite, npm y package-lock, React Query; Node >=20.19.
+- PostgreSQL/PostGIS es la fuente de verdad. Web y móvil comparten cuentas e identificadores, no bases de usuarios paralelas.
+
+Hay código y pruebas de registro, sesión y solicitud/revisión escrita. Aprobar una solicitud no habilita viajes. GPS Android, viajes reales, identidad facial/vida y alertas integrales siguen pendientes. Vistas del portal o dobles de prueba no acreditan esas funciones. El historial WebSocket actual en memoria no satisface persistencia tras reinicio.
+
+## Reglas de trabajo y arquitectura
+
+1. Leer README y los apartados pertinentes de visión, plan, arquitectura, sincronización, estado, trazabilidad y pendientes. Contrastar las narrativas históricas con código/commit y evidencia reciente; no reabrir aprobaciones ya recibidas.
+2. Una historia verificable a la vez. Revisar status/diff/stage; preservar trabajo ajeno. En desarrollo autorizado crear codex/<tema>, salvo auditoría de solo lectura que deba conservar la rama. Conflictos de integración requieren informar y esperar verificación; no resolverlos silenciosamente.
+3. En móvil priorizar apps/mobile; en web apps/admin-web. Cambiar API/contratos solo cuando lo requiera la integración y describir impacto. Capas de presentación/datos, repositorios/modelos y estado/rutas fuera de widgets. Permisos, identidad, transiciones y alertas se deciden en servidor.
+4. Versiones fijadas y locks conservados; no actualizar SDK o librerías para ocultar fallos. Separar entornos Python. Cambio incompatible de API exige versión y migración. No duplicar cuentas o viajes para hacer pasar una demo.
+5. Mantener identidades/eventos comunes, secuencia por viaje, idempotencia, reintentos, recuperación REST y persistencia transaccional. WebSocket/push no son almacenamiento ni confirmación de atención humana.
+6. Pruebas adecuadas al cambio; informar entorno, commit, aprobadas/fallidas/omitidas. CI, pruebas locales, despliegue y teléfono son evidencias distintas. No declarar fases cerradas sin criterios y revisión.
+
+## Datos seguridad y reglas confirmadas
+
+- No activar datos reales ni ejecutar pruebas destructivas en Neon durante auditorías. Respetar las autorizaciones concretas de la sesión sin inventar nuevos bloqueos o repetir permisos concedidos. La fixture PostgreSQL hace downgrade: solo APP_ENV=test y base local desechable kora_test_*, nunca Neon ni el volumen persistente de pruebas móviles.
+- Preservar 0002_consent_guard: GET de política sin FOR SHARE; trigger SECURITY DEFINER con search_path fijo y EXECUTE explícito; runtime sin escritura en consent_versions. No dar propietario a los servicios.
+- No importar consentimientos test a Neon. Account-consent-v1 y autorización de conductora son distintos e inmutables al publicarse; aceptación individual separada. Julian ya aprobó el texto y diez puntos de conductora el 04/12. Publicación remota registrada después no demuestra configuración de Render ni prueba en teléfono.
+- Colombia, solo automóviles modelo 1990 en adelante, B1/B2/B3/C1/C2/C3 vigentes. No exigir un año de antigüedad o experiencia. Julian/John revisan con números completos; acceso mínimo y registro de actor. Una credencial compartida no identifica a la persona humana.
+- Máximo dos apelaciones, una pendiente, motivos y 30 días desde rechazo definitivo; el reloj local no autoriza. Corregir la brecha de implementación identificada antes de aceptar el flujo como cerrado.
+- Fotografías/documentos y biometría no pertenecen al avance de solicitudes escritas. No inferir género de un rostro. Elegibilidad y verificación de identidad/vida requieren diseño y autorizaciones propios. No aprobar viajes con simulaciones ni pedir interacción biométrica en movimiento.
+- Nunca imprimir secretos, URLs con contraseñas, cuerpos de registro, tokens, rostros o ubicaciones reales en Git/logs/artefactos. .env queda privado; informes solo con nombres de claves y metadatos saneados. No enviar mensajes a terceros sin instrucción explícita.
+- Presupuesto: usar la fuente principal de Documentación/PRESUPUESTO.md; no inventar tarifas o compromisos. No publicar confidencias de planificación del usuario.
+
+## Protocolo obligatorio de continuidad
+
+Al terminar cada futura sesión de desarrollo, actualizar **`docs/rag/04_bitacora_sesiones.md`** con rama/HEAD, objetivo, cambios, pruebas reales, decisiones, bloqueadores, estado Git y Top 3 siguiente. Actualizar CHANGELOG.md y Documentación/ESTADO.md. Si cambian alcance, requisitos, arquitectura, costos o fechas, actualizar DECISIONES y Word correspondientes, especialmente 03_Registro_control_cambios.docx; renderizar e inspeccionar antes de entregar. No generar cambios de código si la tarea solo autoriza auditoría/documentación.
+
+## RTK y prompting
+
+Leer `C:/Users/julia/.codex/RTK.md`. Prefijar comandos con `rtk`; usar `rtk proxy` para los no soportados. No eludir restricciones de Windows o cambiar políticas globales para ejecutar RTK.
+
+Si el usuario incluye `$P`, convertir su solicitud en Contexto y Rol; Consulta/Tarea; Especificaciones; Criterios de Calidad; Cómo debe ser la respuesta; Verificación. Usar el contexto compartido y preguntar solo cuando falte información imprescindible.
