@@ -1,5 +1,13 @@
 # Historial de cambios
 
+## 0.36 — 2026-12-16 — Continuidad documental compartida
+
+- Pull --ff-only desde main a21b623, sin conflictos, conservando los documentos de la auditoría y el archivo ajeno sin rastrear. Rama de trabajo codex/continuidad-documentacion.
+- AGENTS y cuatro índices docs/rag publicados con corte histórico y actualización de continuidad; guía CONTINUIDAD_GITHUB para que ambos integrantes recuperen contexto y coordinen móvil/web/backend desde el repositorio. README, índice documental y guía de Codex distinguen los antecedentes del estado actual.
+- Foundation admite únicamente Markdown de docs/rag fuera de la carpeta canónica y excluye dependencias/salidas generadas al revisar enlaces. Cuatro pruebas de regresión añadidas al workflow. DT01 y DT09 resueltas localmente.
+- Verificación local: cuatro pruebas documentales, Foundation, 49 fixtures del contrato y forma de 12 escenarios aprobados; dos pruebas del comando de autorización incorporado por pull aprobadas, una PostgreSQL excluida. Dependencias de contratos instaladas en un entorno privado separado tras detectar PyYAML ausente en el entorno del API.
+- Sin cambios de código de producto, reglas, contratos, migraciones ejecutadas, configuración remota o APK. DT02, operación remota y Word histórico siguen pendientes; no se declara cierre de fase.
+
 ## 0.35 — 2026-12-04 — Publicación de la autorización de conductora CON01 R3
 
 - services/api: comando de operador `python -m kora_api.driver_authorization publish --version … --sha256 …`, que inserta el texto aprobado en kora.driver_authorization_versions solo si su huella coincide con la registrada en la aprobación; nunca reemplaza una versión. Prueba que compara el texto del documento con la huella de AUTORIZACION_CONDUCTORA_APROBACION.json.

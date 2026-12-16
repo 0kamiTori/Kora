@@ -1,5 +1,17 @@
 # Estado del proyecto
 
+## Continuidad vigente 16/12/2026
+
+Pull --ff-only de origin/main realizado sin conflictos desde fc01f30 hasta a21b623, en codex/continuidad-documentacion. Los documentos de auditoría y el archivo ajeno sin rastrear se conservaron; el segundo worktree no se modificó. La publicación de esta rama y sus comprobaciones se registran en la bitácora. El comando de autorización de conductora ya está disponible localmente; no se ejecutó contra Neon.
+
+Se incorpora AGENTS con router y cuatro documentos de recuperación en docs/rag, excepción explícita a la carpeta canónica. [CONTINUIDAD_GITHUB](CONTINUIDAD_GITHUB.md) permite a John y Julian recuperar el mismo contexto, sincronizar con cuidado y coordinar cambios por historia. Foundation admite solo esa excepción y mantiene el rechazo de documentación paralela; cuatro pruebas de regresión incluidas en CI. README y guía de Codex enlazan el corte actual para evitar reinicializar módulos que ya existen.
+
+Verificación local: cuatro pruebas del verificador y Foundation aprobados; contrato v2 con 49 fixtures y forma de 12 escenarios aprobado en un entorno separado con versiones fijadas; dos pruebas del comando recién incorporado aprobadas y una PostgreSQL excluida. No se ejecutaron pruebas de integración contra base, despliegues o teléfono. La ausencia inicial de PyYAML se resolvió solo en el entorno privado de herramientas documentales; sin cambiar locks o dependencias de las API.
+
+DT01 y DT09 resueltas. Cuenta, sesión y solicitud escrita tienen código y evidencias parciales; la espera tras rechazo definitivo (DT02) sigue pendiente. Publicación de driver-authorization-v1 registrada en Neon el 04/12 según SOLICITUD_CONDUCTORA.md; configuración vigente de Render y recorrido físico aún no verificados en esta sesión. Viajes reales, GPS Android, identidad/vida y alertas integrales siguen pendientes. Aprobar una solicitud no habilita viajes.
+
+Esta entrega cambia continuidad y herramientas documentales; conserva reglas de producto, contratos, presupuesto y fecha tentativa. Sin APK nueva ni cierre de fase. Word académico histórico pendiente de conciliación/renderizado; se conserva sin atribuir actualización visual. Los apartados inferiores son antecedentes fechados y no sustituyen este corte.
+
 ## Aprobación del texto y diez puntos de conductora CON01 R2
 
 04/12/2026 · CON01-R2. Julian declara «Apruebo el texto y confirmo los diez puntos». Quedan aprobados el texto de autorización separado para conductora y los diez puntos con las aclaraciones finales: revisores Julian/John con números completos, conservación aceptada, B1/B2/B3/C1/C2/C3 y licencias vigentes, automóviles desde 1990, sin un año de antigüedad o experiencia; máximo dos apelaciones y espera de 30 días tras rechazo definitivo. Autoriza la migración y las rutas de solicitud. Fuente, revisión y huella en AUTORIZACION_CONDUCTORA_APROBACION.json; SHA256 del texto aprobado 4273957f791f609c12c7c4e37ac4b1afd8c6c24a54499d8aa8449f46711908d2.

@@ -1,0 +1,64 @@
+# Bitácora de continuidad de Codex
+
+## 2026-12-16 Sincronización y continuidad compartida
+
+- Zona: America/Bogota. Objetivo: incorporar main y publicar el contexto RAG para trabajar desde GitHub; sin ampliar el alcance de producto.
+- Rama inicial: codex/aprobacion-autorizacion-conductora, HEAD fc01f30471843a30200a68b613e3ad92835c69df. Rama nueva: codex/continuidad-documentacion. Base tras pull: a21b6231c7d576db96d7e16c9126a4851e847de3.
+- Fetch y comparación: 0 commits locales exclusivos / 3 remotos; sin solapamiento con AGENTS y docs/rag pendientes. Pull --ff-only origin main aprobado sin conflictos. No hubo resolución de conflictos ni cambios en el segundo worktree.
+- Preservado: documento de texto untracked ajeno, sin inspeccionar ni incluir en stage. Secretos y entornos locales no publicados.
+- Cambios: router AGENTS y cuatro documentos de auditoría/continuidad; guía CONTINUIDAD_GITHUB, enlaces y entradas vigentes en README/índice/guía/ESTADO/CHANGELOG. Foundation acepta solo Markdown docs/rag y excluye dependencias generadas de enlaces; cuatro regresiones en workflow. DT01 y DT09 resueltas.
+- Pruebas aprobadas: unittest del verificador (4); Foundation; contrato v2 (49 fixtures + forma de 12 escenarios, sin ejecutar escenarios); comando de autorización (2, 1 PostgreSQL excluida). Primer intento de contratos falló por PyYAML ausente; se resolvió en .qa/contracts-venv ignorado con requisitos exactos, sin mezclar dependencias con las API. Un intento inicial de pytest usó una ruta relativa incorrecta; corregida antes de obtener el resultado citado.
+- Decisiones: respetar reglas y autorizaciones ya confirmadas; esta historia no cambia alcance, arquitectura de producto, contratos, costos o fechas. Se conserva Word sin actualizar: conciliación histórica sigue pendiente.
+- Despliegue/dispositivo: no ejecutados. Sin acceso de escritura a Neon, migraciones, datos reales, APK o cambios de configuración remota. No se enviaron mensajes a terceros.
+- Bloqueadores: DT02 aún abierta; falta comprobar operación remota y recorrido Android/portal. La funcionalidad de producto a abordar se consultó al usuario; esta entrega se limita a sincronización y continuidad documental.
+- Publicación: preparada para commit y PR a main; añadir aquí el resultado observado de GitHub antes del cierre. No confundir preparación con integración.
+- Estado Git previo a publicación: documentos y verificador propios modificados; el archivo untracked ajeno queda fuera. Stage revisado por rutas explícitas.
+
+### Top 3 siguientes tareas
+
+1. Corregir AUD-RF02/DT02: dos apelaciones y espera de 30 días solo desde rechazo definitivo, con pruebas de servidor y cliente.
+2. Verificar permisos, configuración y sesión real para el recorrido teléfono→API→Neon→portal, sin fixtures destructivas sobre la base remota; registrar fuente de APK y evidencia separada.
+3. Acordar y construir la primera historia de viaje sobre identidad común; persistencia de eventos, GPS e identidad/vida se planifican por sus criterios y autorizaciones, no por vistas simuladas.
+
+## 2026-12-14 Auditoría de reactivación
+
+- Zona: America/Bogota. Rama conservada: `codex/aprobacion-autorizacion-conductora`.
+- HEAD: `fc01f30471843a30200a68b613e3ad92835c69df`; origin/main auditado: `a21b6231c7d576db96d7e16c9126a4851e847de3`.
+- Base de análisis: código remoto leído con git show y código local, manifests/locks, GitHub Actions, contratos y documentación por dominio.
+- Sincronización: 0 commits locales exclusivos frente a main, 3 remotos; upstream propio a la par. Antes de documentar: diff y stage vacíos; un archivo de texto untracked ajeno preservado.
+- Hallazgos: últimas ejecuciones consultadas verdes; comando driver_authorization ausente en local; publicación de driver-authorization-v1 documentada en remoto, configuración/prueba remota pendientes de verificar; espera de rechazo definitivo inconsistente; eventos WebSocket volátiles; viajes y biometría reales no integrados.
+- Entorno: .env de API presente; se revisaron únicamente nombres de variables. Otros .env de módulos no hallados en rutas auditadas; Flutter existe fuera del PATH. No se comprobaron Docker activo, SDK completo o teléfono.
+- Verificaciones: verificador documental aprobado antes de crear docs/rag. La guardia de carpeta canónica rechaza docs/ después: incompatibilidad conocida de la solicitud, registrada como DT09, sin alterar scripts. No se ejecutaron compilaciones de aplicación o pruebas de escritura en bases.
+- Archivos generados: AGENTS.md y los cuatro documentos docs/rag. Por el límite expreso de esta auditoría solo se escriben los cinco archivos solicitados; CHANGELOG.md y Documentación/ESTADO.md se conservan intactos. No hay commit/push ni actualización automática de rama en esta tarea.
+- No se alteraron .env, SDK, dependencias, locks, migraciones, contratos, despliegues, datos remotos o el segundo worktree. No se emitieron mensajes a terceros.
+- Limitaciones: evidencia CI no equivale a operación real; no se auditaron los servicios en vivo. Algunas narrativas existentes están desactualizadas. Word sin actualizar en esta ejecución de archivos Markdown.
+
+### Top 3 siguientes tareas
+
+1. Preservar documentos nuevos y el untracked ajeno; crear rama de continuidad, sincronizar los tres commits remotos tras comprobar conflictos y habilitar en el verificador la excepción exclusiva docs/rag. No reset/clean ni pull a ciegas.
+2. Corregir y probar la espera desde rechazo definitivo tras máximo dos apelaciones; cerrar el recorrido móvil→API→Neon→portal y verificar autorización/permisos antes de captura de solicitudes.
+3. Definir la primera historia de viaje sobre la identidad común, con contrato, idempotencia y permisos; evaluar viabilidad biométrica/GPS en paralelo antes de autorizar inicio. Eventos durables son dependencia de seguimiento/alertas.
+
+## Plantilla obligatoria para la próxima sesión
+
+Copiar al inicio una entrada nueva, conservar las previas y completar solo hechos observados:
+
+```text
+Fecha y zona:
+Objetivo / historia / RF-RNF-RSEG:
+Rama y HEAD inicial:
+Remoto comparado y fuente de evidencia:
+Cambios previos preservados:
+Implementado / archivos modificados:
+Decisiones y aprobaciones existentes aplicadas:
+Comandos y pruebas: aprobadas / fallidas / omitidas:
+Entorno de pruebas y control de destino:
+Despliegue / dispositivo realmente comprobados:
+Limitaciones y bloqueadores activos:
+Documentación y Word actualizados o pendientes:
+Commits / PR / artefactos y hashes:
+Estado final de git y cambios sin confirmar:
+Top 3 de la siguiente sesión:
+```
+
+Cerrar cada futura sesión de desarrollo actualizando esta bitácora, CHANGELOG y ESTADO; actualizar arquitectura/requisitos solo si cambian. Nunca introducir secretos, datos de participantes, ubicación, rostros o conversaciones privadas. No inventar aceptación académica o atribuir una aprobación nueva a un texto de solicitud.

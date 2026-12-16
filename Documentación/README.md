@@ -1,5 +1,9 @@
 # Documentación vigente de Köra
 
+**Entrada vigente 16/12/2026:** [continuar desde GitHub](CONTINUIDAD_GITHUB.md), [router de Codex](../AGENTS.md) y [bitácora de sesiones](../docs/rag/04_bitacora_sesiones.md). Las fuentes académicas y los contratos siguen en esta carpeta; `docs/rag` contiene únicamente el índice modular y la continuidad. La base local ya incorpora main a21b623. Leer [estado actualizado](ESTADO.md) antes de las narrativas históricas inferiores: cuenta, sesión y solicitud escrita tienen código; viajes, GPS y biometría reales siguen pendientes. La publicación de autorización del 04/12 consta en SOLICITUD_CONDUCTORA.md, sin acreditar por sí sola configuración de Render o prueba física.
+
+## Antecedentes y documentos por dominio
+
 04/12/2026: [autorización de conductora aprobada](AUTORIZACION_CONDUCTORA_BORRADOR.md) y [evidencia de aprobación de los diez puntos](AUTORIZACION_CONDUCTORA_APROBACION.json). Contenido aprobado; publicación técnica pendiente.
 
 
