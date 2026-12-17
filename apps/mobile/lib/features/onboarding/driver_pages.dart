@@ -51,9 +51,10 @@ class DriverStatusPage extends ConsumerWidget {
                 ReviewStage.pending =>
                   'Tu solicitud está pendiente de una decisión administrativa.',
                 ReviewStage.corrections => 'Revisa las observaciones y corrige lo solicitado antes de reenviar.',
-                ReviewStage.rejected => review.isFinalRejection
-                    ? 'Administración rechazó tu segunda apelación. Ya no puedes apelar esta solicitud.'
-                    : 'Puedes consultar el motivo y las oportunidades de revisión disponibles.',
+                ReviewStage.rejected =>
+                  review.isFinalRejection
+                      ? 'Administración rechazó tu segunda apelación. Ya no puedes apelar esta solicitud.'
+                      : 'Puedes consultar el motivo y las oportunidades de revisión disponibles.',
                 ReviewStage.appealPending =>
                   'Administración está revisando tu apelación ${review.appealsUsed} de 2. Te informaremos aquí de la decisión.',
                 ReviewStage.approved => 'Este estado corresponde a la revisión administrativa. No acredita biometría verificada ni permite viajes en esta entrega.',

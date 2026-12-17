@@ -29,7 +29,8 @@ class DriverReview {
   final bool _serverAllowsSubmission;
   final bool canAppeal;
 
-  bool get isFinalRejection => stage == ReviewStage.rejected && appealsUsed == 2;
+  bool get isFinalRejection =>
+      stage == ReviewStage.rejected && appealsUsed == 2;
 
   bool get canSubmitNewApplication =>
       _serverAllowsSubmission &&
