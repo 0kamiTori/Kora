@@ -1,5 +1,20 @@
 # Bitácora de continuidad de Codex
 
+## 2026-12-17 · Entrega verificada de APK 0.3.1
+
+- Objetivo cumplido: APK HTTPS actualizada con el cliente de apelaciones en Descargas/Kora_Apelaciones_0.3.1, con guía y Procedencia.json. Rama `codex/apelaciones-rechazo-definitivo`; commit de fuente `61075506edf86c31e897e8e11e8c25394510f936`, publicado y comparado con su SHA remoto. Este cierre solo añade evidencia documental; HEAD se obtiene con git log -1 y se comunica al entregar.
+- [Android 50136851491](https://github.com/0kamiTori/Kora/actions/runs/50136851491) aprobado: formato, análisis, 58 pruebas, dos capturas opcionales omitidas, APK sintética local y APK HTTPS. Foundation/API PostgreSQL/integración móvil/portal también aprobaron ese commit en GitHub. Local: pub get con lock, Foundation, contrato v2 y diff --check aprobados. Sin repetir pruebas destructivas o modificar Neon.
+- Artefacto HTTPS 17155368952 descargado con el conector GitHub y materializado en Descargas. ZIP SHA256 65c90e7ff410460c3dcc934f726d0ef82641807980b37676642d54215bcfc9dc igual al digest remoto. APK SHA256 6f66f7bb9e3b4a7d0a1061a765efdbba4bd00e5cbce650d3d4705157fac5ff12. Manifiesto 0.3.1-integration/código 4, package esperado, minSdk 24/targetSdk 36, Internet y HTTP global deshabilitado; URI HTTPS encontrada en Dart compilado. [Procedencia](../../Documentación/APK_APELACIONES_2026-12-17.json).
+- Certificado extraído distinto de la APK anterior guardada en este equipo; no se conoce la firma actualmente instalada en el teléfono. Guía explica conflicto de firma y pérdida de sesión/preferencias/envío local al desinstalar; no se ejecutó instalación/desinstalación. Sin verificación apksigner local por SDK ausente; comparación de certificado y digest no se describen como una comprobación criptográfica independiente.
+- Servicios de salud móvil/administrativo respondieron 200; readiness móvil respondió 200 tras el timeout inicial. No se comprobó el commit desplegado ni se desplegaron las API o el portal. DT02 continúa en PR #10 abierto. La APK no sustituye esas operaciones ni la prueba física.
+- Documentos: entrega/procedencia, ESTADO, CHANGELOG y esta bitácora actualizados. Sin cambios de alcance/requisitos/arquitectura/costos/fechas; Word conservado. Archivo personal untracked, configuraciones, scripts auxiliares y URLs temporales de descarga quedan fuera de Git. Segundo worktree intacto. Solo las rutas documentales propias se preparan para publicar este cierre y actualizar PR #10.
+
+### Top 3 siguientes tareas
+
+1. Instalar la APK en el Redmi y registrar resultado físico; conservar envíos pendientes antes de decidir reinstalar por firma.
+2. Revisar e integrar PR #10 y comprobar despliegue/configuración de ambas API y portal antes de probar toda la regla de 30 días con una cuenta autorizada.
+3. Recorrer las dos apelaciones y rechazo definitivo en teléfono/portal, separando evidencia física y de servidor de la compilación CI.
+
 ## 2026-12-17 · Preparación de APK de apelaciones
 
 - Objetivo: entregar en Descargas una APK actualizada de DT02 para el Redmi con Android 16. Rama conservada `codex/apelaciones-rechazo-definitivo`, HEAD inicial `57248ed109c589b9fdfc3a7c6472bceb1726519c`. Tras fetch: tres commits propios frente a main b6f2017, sin commits remotos exclusivos; sin conflictos que integrar. El archivo personal untracked se conserva fuera de publicación.

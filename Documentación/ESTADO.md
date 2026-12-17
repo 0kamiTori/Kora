@@ -1,10 +1,10 @@
 # Estado del proyecto
 
-## 17/12/2026 · Preparación de APK de apelaciones
+## 17/12/2026 · APK de apelaciones entregada en Descargas
 
-Se prepara Android 0.3.1+4 desde la rama `codex/apelaciones-rechazo-definitivo`, con DT02 y su ajuste de formato incorporados. El workflow genera una APK adicional para la API HTTPS del piloto, conservando la variante sintética local. [Entrega y procedencia](APK_APELACIONES_2026-12-17.md). No se requiere instalar el SDK Android completo en este equipo para usar el artefacto de CI. La compilación, descarga y huellas se registrarán al comprobarlas; esta entrada no las anticipa.
+Android 0.3.1+4 generado desde `61075506edf86c31e897e8e11e8c25394510f936` en `codex/apelaciones-rechazo-definitivo`, con DT02 y su ajuste de formato incorporados. [Android 50136851491](https://github.com/0kamiTori/Kora/actions/runs/50136851491) aprobó análisis, 58 pruebas y dos compilaciones; dos capturas opcionales omitidas. La APK HTTPS del piloto queda en Descargas/Kora_Apelaciones_0.3.1/Kora_Apelaciones_0.3.1.apk, con guía y procedencia. ZIP comparado con digest de GitHub, manifiesto y certificado inspeccionados. Certificado distinto de la entrega anterior local: puede requerir reinstalar si Android rechaza la actualización. No se instaló o desinstaló desde Codex. [Entrega, huellas y límites](APK_APELACIONES_2026-12-17.md).
 
-Las dos API respondieron a consultas de salud sin autenticación; la primera petición de readiness agotó su tiempo y el liveness posterior respondió 200. Salud no acredita que DT02 esté desplegada: el código de la corrección aún está en la rama del PR #10. No se ejecutan migraciones ni despliegues como parte de generar la APK. El recorrido físico sigue pendiente.
+Las dos API respondieron a consultas de salud sin autenticación; la primera petición de readiness agotó su tiempo, el liveness posterior respondió 200 y readiness respondió 200 al repetir. Salud no acredita que DT02 esté desplegada: el código de la corrección aún está en la rama del PR #10. No se ejecutaron migraciones ni despliegues como parte de generar la APK. El recorrido físico sigue pendiente.
 
 ## 17/12/2026 · Continuidad en GitHub
 

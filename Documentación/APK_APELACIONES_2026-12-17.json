@@ -1,0 +1,31 @@
+{
+  "version": "0.3.1+4",
+  "source_commit": "61075506edf86c31e897e8e11e8c25394510f936",
+  "workflow_run": 50136851491,
+  "artifact_id": 17155368952,
+  "artifact_name": "kora-android-pilot-debug",
+  "artifact_sha256": "65c90e7ff410460c3dcc934f726d0ef82641807980b37676642d54215bcfc9dc",
+  "apk_sha256": "6f66f7bb9e3b4a7d0a1061a765efdbba4bd00e5cbce650d3d4705157fac5ff12",
+  "apk_size_bytes": 172059808,
+  "api_base_url": "https://kora-api-vpvv.onrender.com/api/v2",
+  "synthetic_integration": false,
+  "compiled_manifest": {
+    "package": "dev.kora.kora_mobile.integration",
+    "version_code": 4,
+    "version_name": "0.3.1-integration",
+    "label": "Köra pruebas",
+    "min_sdk": 24,
+    "target_sdk": 36,
+    "cleartext_default": false,
+    "internet_permission": true,
+    "https_endpoint_present_in_compiled_dart": true,
+    "archive_integrity": "passed"
+  },
+  "signer_certificate_sha256": "4e41c58e274b8bbff53ef1fcfce04bba570a4745be7eafc4f82b4b25458771e5",
+  "previous_local_delivery_certificate_sha256": "9602828d0f61d91d40455aae341c04e3f595ab8a803ca04584701779a73504d4",
+  "same_certificate_as_previous_local_delivery": false,
+  "signature_check_scope": "Certificate extracted from APK signing block; no Android SDK signature verifier on this PC",
+  "physical_device_test": "pending",
+  "backend_dt02_deployment": "not_verified",
+  "download_folder": "Downloads/Kora_Apelaciones_0.3.1"
+}
