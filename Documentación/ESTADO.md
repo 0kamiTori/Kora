@@ -1,5 +1,13 @@
 # Estado del proyecto
 
+## 17/12/2026 · F3 · Apelaciones y rechazo definitivo
+
+DT02 corregida en la rama local `codex/apelaciones-rechazo-definitivo`, base `b6f2017`. Los dos primeros rechazos permiten apelar. Una sola apelación puede estar pendiente. El rechazo de la segunda apelación fija los 30 días de espera. La API comprueba el plazo al reenviar, conserva el expediente anterior y crea uno nuevo para la misma cuenta. Ver [reglas y estados](SOLICITUD_CONDUCTORA.md).
+
+Pruebas locales con datos sintéticos y bases PostGIS desechables. Pasaron 132 pruebas de la API móvil, 17 de la administrativa, 58 de Flutter, 25 unitarias web y 4 de solicitudes en Chromium con el adaptador de pruebas. Las dos capturas opcionales de Flutter se omitieron. Una prueba local adicional recorrió las dos API sobre la misma base, desde la solicitud inicial hasta su renovación. Detalle en la [bitácora](../docs/rag/04_bitacora_sesiones.md).
+
+Quedan pendientes el despliegue, la comprobación de permisos y configuración en Render y Neon y la validación desde teléfono y portal. F3 sigue abierta. La aprobación escrita conserva el rol de pasajera y no habilita viajes.
+
 ## Continuidad vigente 16/12/2026
 
 Pull --ff-only de origin/main realizado sin conflictos desde fc01f30 hasta a21b623, en codex/continuidad-documentacion. Los documentos de auditoría y el archivo ajeno sin rastrear se conservaron; el segundo worktree no se modificó. La publicación de esta rama y sus comprobaciones se registran en la bitácora. El comando de autorización de conductora ya está disponible localmente; no se ejecutó contra Neon.

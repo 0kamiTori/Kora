@@ -7,7 +7,24 @@
 1. La app consulta GET /api/v2/driver-application: disponibilidad, texto de autorización, estado de la revisión y última solicitud.
 2. Con la casilla de autorización marcada envía PUT /api/v2/driver-application. Queda «pendiente».
 3. En el portal, «Solicitudes de conductora» lista las solicitudes con el documento enmascarado. Verificación o administración general abre el detalle (queda en la bitácora) y aprueba, pide correcciones o rechaza con motivo.
-4. La app muestra la decisión y su motivo. Con correcciones, reenvía la misma solicitud. Con rechazo, puede apelar (POST /api/v2/driver-application/appeal) hasta 2 veces, o enviar una solicitud nueva 30 días después del rechazo.
+4. La app muestra la decisión y su motivo. Con correcciones, la solicitante reenvía la misma solicitud. Tras un rechazo puede apelar mediante POST /api/v2/driver-application/appeal. Solo el rechazo de la segunda apelación inicia el plazo de 30 días para una nueva solicitud.
+
+## Apelaciones y rechazo definitivo · 17/12/2026
+
+| Decisión o acción | Estado | Apelaciones usadas | Siguiente acción |
+|---|---|---|---|
+| Rechazo inicial | rejected | 0 | Presentar la primera apelación |
+| Primera apelación enviada | appeal_pending | 1 | Esperar decisión |
+| Primera apelación rechazada | rejected | 1 | Presentar la segunda apelación |
+| Segunda apelación enviada | appeal_pending | 2 | Esperar decisión |
+| Segunda apelación rechazada | rejected | 2 | Esperar 30 días desde esta decisión |
+| Aprobación en cualquier revisión pendiente | approved | Las ya usadas | Se cierra la revisión escrita |
+
+Cada apelación requiere un motivo de 20 a 500 caracteres. La API bloquea la fila durante la transición y registra un evento por apelación admitida. Mientras esté pendiente, otro envío se rechaza con 409. Cada rechazo administrativo requiere un motivo. Una decisión repetida sobre una revisión ya resuelta devuelve 409.
+
+Solo el rechazo definitivo genera `next_application_at` en la API móvil y `nextApplicationAt` en el portal. La fecha equivale al instante de la última decisión más 720 horas. Las fechas antiguas de rechazos apelables se ignoran y se limpian al apelar. La app muestra la hora de Colombia y consulta `can_submit` al actualizar el estado. El servidor vuelve a validar la fecha y la autorización al recibir el PUT. La nueva solicitud obtiene otro identificador, conserva la cuenta y empieza con cero apelaciones utilizadas.
+
+Para desplegar, actualizar ambas API y los clientes. No se modifica el esquema 0005 ni se requiere una actualización masiva de registros. Verificar el ciclo con una sesión autorizada y la misma cuenta en teléfono y portal antes de cerrar la entrega.
 
 ## Reglas
 

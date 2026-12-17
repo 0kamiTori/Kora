@@ -88,3 +88,31 @@ export const DOCUMENT_TYPE_LABELS: Readonly<Record<string, string>> = {
 
 export const isAwaitingDecision = (status: ApplicationStatus): boolean =>
   status === 'pending' || status === 'appeal_pending';
+
+export const MAX_APPEALS = 2;
+
+type ReviewState = Pick<DriverApplication, 'status' | 'appealsUsed'>;
+
+export function isFinalRejection(application: ReviewState): boolean {
+  return application.status === 'rejected' && application.appealsUsed === MAX_APPEALS;
+}
+
+export function applicationBadge(application: ReviewState): BadgeDescriptor {
+  if (isFinalRejection(application)) return { tone: 'danger', label: 'Rechazo definitivo' };
+  return APPLICATION_STATUS[application.status];
+}
+
+export function decisionMessage(application: ReviewState): string {
+  if (application.status === 'corrections') {
+    return 'La solicitante debe corregir y reenviar desde la app.';
+  }
+  if (isFinalRejection(application)) {
+    return 'Se agotaron las dos apelaciones. El plazo para una nueva solicitud es de 30 días desde esta decisión.';
+  }
+  if (application.status === 'rejected') {
+    return application.appealsUsed === 0
+      ? 'La solicitante puede presentar su primera apelación desde la app.'
+      : 'La solicitante puede presentar su segunda y última apelación desde la app.';
+  }
+  return application.status === 'approved' ? 'Aprobada.' : '';
+}

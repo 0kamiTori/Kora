@@ -108,7 +108,7 @@ void main() {
         appeals: 1,
         reason: 'La licencia no corresponde.',
         next: '2027-01-02T15:00:00+00:00',
-        canSubmit: false,
+        canSubmit: true, // Legacy response with a premature date and permission.
         canAppeal: true,
       ),
     );

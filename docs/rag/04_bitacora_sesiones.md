@@ -1,5 +1,22 @@
 # Bitácora de continuidad de Codex
 
+## 2026-12-17 · DT02 / AUD-RF02 · Apelaciones de conductora
+
+- Bogotá. Base `b6f2017` con PR #9 integrado, sin diferencia frente a origin/main al retomar. Rama inicial `codex/continuidad-documentacion`. Rama de trabajo `codex/apelaciones-rechazo-definitivo`. Objetivo cumplido localmente según la regla aprobada el 04/12.
+- La API administrativa guarda la fecha de nueva solicitud solo si rechaza la segunda apelación. La API móvil descarta fechas antiguas de rechazos apelables y vuelve a verificar la espera al recibir el PUT. Se conservan autorización, motivos, historial, roles y esquema 0005. Android distingue el rechazo definitivo y usa la habilitación del servidor. El portal actualiza el detalle al reabrirlo y avisa antes de decidir la última apelación.
+- Python 3.12.16 con entornos separados y PostGIS 16-3.7 de CI en contenedores temporales locales, APP_ENV=test, bases kora_test_dt02 y kora_test_dt02_admin. Pasaron pytest de services/api (132) y services/admin-api (17, aviso de obsolescencia de AnyIO en Starlette), y Ruff de los archivos modificados de services/api. Los 23 y 4 casos específicos están incluidos en esos totales.
+- Comprobación adicional con TestClient de ambas API, sesión sintética, una misma base local y reloj de prueba en el servicio de solicitudes. Alta, ingreso, tres decisiones, dos apelaciones, bloqueo de duplicados y de tercera apelación, historial, bloqueo un microsegundo antes del plazo y nueva solicitud al cumplirlo. El primer ensayo del guion local omitió la clave HMAC de prueba requerida para el ingreso. Se repitió correctamente con clave efímera. El guion auxiliar quedó fuera de Git.
+- Flutter 3.50.1, análisis sin incidencias y 58 pruebas aprobadas. Dos capturas visuales opcionales omitidas. Dos pruebas nuevas inicialmente buscaron elementos sin desplazar la lista. Tras corregir el desplazamiento pasó la batería completa.
+- Portal con Node 26.13.1, npm ci con lock, typecheck, lint, 25 pruebas Vitest y build de pruebas aprobados. Playwright de solicitudes en Chromium 1140 con datos sintéticos, 4 de 4. El instalador se bloqueó en la extracción y el primer intento no encontró el navegador. Se verificó el archivo descargado, se extrajo en .qa y se repitió correctamente con PLAYWRIGHT_BROWSERS_PATH. El instalador original se detuvo.
+- Foundation, sus cuatro pruebas y git diff --check aprobados. El verificador de registro v2 validó 49 ejemplos de esquema y la estructura de 12 escenarios, sin ejecutarlos contra los servicios.
+- Estado Git de trabajo con cambios locales sin stage ni commit. Se preservó el archivo de texto ajeno sin rastrear. No se modificó el segundo worktree. Sin despliegues, acceso a Neon, APK, prueba física ni nueva ejecución de CI. Se actualizan guía, RAG, ESTADO y CHANGELOG. Sin cambios de requisitos, alcance, arquitectura, presupuesto ni fechas que requieran modificar Word o DECISIONES.
+
+### Top 3 siguientes tareas
+
+1. Verificar en el entorno autorizado el despliegue de ambas API, los permisos, la versión de autorización y la procedencia de la APK.
+2. Validar en teléfono y portal la misma cuenta, motivos, correcciones y apelaciones con evidencias separadas y revisión de Julian y John. No ejecutar fixtures de pruebas en Neon.
+3. Preparar RF03 sobre la identidad común, con asignación única, permisos e historial persistente. El inicio operativo requiere identidad y prueba de vida vigentes.
+
 ## 2026-12-16 Sincronización y continuidad compartida
 
 - Zona: America/Bogota. Objetivo: incorporar main y publicar el contexto RAG para trabajar desde GitHub; sin ampliar el alcance de producto.

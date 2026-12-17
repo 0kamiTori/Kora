@@ -5,6 +5,7 @@ La solicitud se inserta aquí con datos sintéticos, como lo haría esa API.
 """
 import hashlib
 import uuid
+from datetime import datetime, timedelta
 
 import psycopg
 import pytest
@@ -90,6 +91,40 @@ def test_lista_y_detalle_segun_el_rol(client: TestClient):
     assert client.get(f"{URL}/no-es-uuid", headers=verifier).status_code == 404
 
 
+def test_solo_el_rechazo_de_la_segunda_apelacion_inicia_la_espera(client: TestClient):
+    from app.db import tx
+
+    key = new_application(status="appeal_pending", appeals=1)
+    verifier = admin_headers(client, "verificadora@piloto.test")
+    reason = "La licencia no corresponde a la categoría exigida."
+    first = decide(client, verifier, key, "reject", reason).json()
+    assert first["status"] == "rejected" and first["nextApplicationAt"] is None
+    with tx() as cur:
+        # Fecha asignada por una versión previa del portal.
+        cur.execute(
+            "UPDATE kora.driver_applications SET next_application_at = now() WHERE id = %s",
+            (key,),
+        )
+    detail = client.get(f"{URL}/{key}", headers=verifier).json()
+    assert detail["nextApplicationAt"] is None
+    with tx() as cur:
+        cur.execute(
+            "UPDATE kora.driver_applications SET status = 'appeal_pending', appeals_used = 2 "
+            "WHERE id = %s", (key,),
+        )
+    assert decide(client, verifier, key, "reject", " ").status_code == 422
+    assert decide(client, verifier, key, "corrections", reason).status_code == 409
+    final = decide(client, verifier, key, "reject", reason).json()
+    assert final["status"] == "rejected" and final["appealsUsed"] == 2
+    assert datetime.fromisoformat(final["nextApplicationAt"]) == (
+        datetime.fromisoformat(final["decidedAt"]) + timedelta(days=30)
+    )
+    assert decide(client, verifier, key, "reject", reason).status_code == 409
+    detail = client.get(f"{URL}/{key}", headers=verifier).json()
+    assert detail["nextApplicationAt"] == final["nextApplicationAt"]
+    assert [e["kind"] for e in detail["events"]].count("rejected") == 2
+
+
 def test_correcciones_rechazo_y_apelacion(client: TestClient):
     from app.db import tx
 
@@ -121,13 +156,11 @@ def test_correcciones_rechazo_y_apelacion(client: TestClient):
         cur.execute("UPDATE kora.driver_applications SET status = 'pending' WHERE id = %s", (key,))
     rejected = decide(client, verifier, key, "reject", "La licencia no corresponde a la categoría exigida.")
     assert rejected.json()["status"] == "rejected"
-    assert rejected.json()["nextApplicationAt"] is not None
+    assert rejected.json()["nextApplicationAt"] is None
     with tx() as cur:
-        days = cur.execute(
-            "SELECT round(extract(epoch FROM next_application_at - decided_at) / 86400) AS d "
-            "FROM kora.driver_applications WHERE id = %s", (key,),
-        ).fetchone()["d"]
-        assert days == 30
+        assert cur.execute(
+            "SELECT next_application_at FROM kora.driver_applications WHERE id = %s", (key,),
+        ).fetchone()["next_application_at"] is None
         # La app apela (lo hace services/api).
         cur.execute(
             "UPDATE kora.driver_applications SET status = 'appeal_pending', appeals_used = 1 WHERE id = %s",

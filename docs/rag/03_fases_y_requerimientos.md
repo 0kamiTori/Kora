@@ -1,5 +1,7 @@
 # Fases brechas y requerimientos
 
+**17/12/2026 · F3 en curso.** AUD-RF02/DT02 implementada y verificada localmente. La primera negativa y el rechazo de la primera apelación permiten apelar. El rechazo de la segunda inicia la espera. El siguiente paso es AUD-RF01, comprobar el mismo expediente desde el teléfono y el portal desplegado. Los cortes anteriores se conservan como antecedente.
+
 Actualización 2026-12-16: la base local ya incorpora `origin/main` a21b623; DT01 y DT09 de la auditoría están resueltas. El paso 1 del roadmap está realizado localmente y su publicación se registra en 04. La matriz y las puertas de aceptación de producto se conservan: esta sincronización no implementa viajes ni corrige todavía el rechazo definitivo. El corte inferior y sus 31 días corresponden al 14/12; al 16/12 restan 29 días calendario hasta la fecha tentativa, sin replanificación aprobada.
 
 Corte 2026-12-14: remoto a21b623, local fc01f30. Must/Should/Could son prioridades propuestas para reactivación, no nuevos compromisos de plazo o autorización de datos. Implementado, probado en CI, desplegado y aceptado en teléfono son estados distintos. No hay evidencia suficiente para declarar completadas integralmente F0–F7.

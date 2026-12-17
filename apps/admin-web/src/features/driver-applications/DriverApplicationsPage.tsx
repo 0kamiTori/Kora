@@ -7,6 +7,7 @@ import { formatDateTime } from '../../shared/utils/date.utils';
 import { ApplicationReviewDrawer } from './ApplicationReviewDrawer';
 import {
   APPLICATION_STATUS,
+  applicationBadge,
   isAwaitingDecision,
   type ApplicationStatus,
   type DriverApplication,
@@ -63,7 +64,7 @@ export function DriverApplicationsPage() {
         id: 'status',
         header: 'Estado',
         sortValue: (item) => item.status,
-        cell: (item) => <StatusBadge {...APPLICATION_STATUS[item.status]} />,
+        cell: (item) => <StatusBadge {...applicationBadge(item)} />,
       },
       {
         id: 'actions',

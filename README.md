@@ -1,5 +1,7 @@
 # Köra
 
+**17/12/2026 · F3 en curso.** [Apelaciones y rechazo definitivo](Documentación/SOLICITUD_CONDUCTORA.md) corregidos y probados localmente. Los 30 días empiezan al rechazar la segunda apelación. Falta validar el despliegue y la integración con el teléfono. Consultar el [estado vigente](Documentación/ESTADO.md) antes de retomar el desarrollo.
+
 **Continuidad al 16/12/2026:** [guía compartida desde GitHub](Documentación/CONTINUIDAD_GITHUB.md), [router para Codex](AGENTS.md) y [bitácora vigente](docs/rag/04_bitacora_sesiones.md). La copia de continuidad incorporó main a21b623 mediante pull sin conflictos. Hay código de registro, sesión y solicitud/revisión escrita en Flutter, API y portal; quedan pendientes cerrar apelaciones, integración remota comprobada, viajes, GPS, identidad/vida y alertas integrales. Aprobar una conductora no habilita viajes. La documentación RAG está admitida por Foundation; no requiere un servicio externo.
 
 Los apartados inferiores conservan antecedentes fechados; para decidir qué implementar, consultar el corte más reciente de la bitácora y las fuentes del router, contrastándolos con Git actual.

@@ -8,9 +8,12 @@ import { formatDate, formatDateTime } from '../../shared/utils/date.utils';
 import { REASON_MIN_LENGTH, validateReason } from '../../shared/utils/validators';
 import {
   APPLICATION_EVENT_LABELS,
-  APPLICATION_STATUS,
   DOCUMENT_TYPE_LABELS,
+  MAX_APPEALS,
+  applicationBadge,
+  decisionMessage,
   isAwaitingDecision,
+  isFinalRejection,
   type ApplicationDecision,
 } from './application.types';
 import { decideDriverApplication, getDriverApplication } from './applications.api';
@@ -36,7 +39,8 @@ export function ApplicationReviewDrawer({ applicationId, onClose }: ApplicationR
     enabled: applicationId !== null,
     // Cada consulta se audita: no se repite sola al volver a la pestaña.
     refetchOnWindowFocus: false,
-    staleTime: Infinity,
+    // Una apelación conserva el ID. Al reabrir se necesita la decisión vigente.
+    gcTime: 0,
   });
 
   const decision = useMutation({
@@ -88,7 +92,7 @@ export function ApplicationReviewDrawer({ applicationId, onClose }: ApplicationR
       ) : (
         <>
           <p>
-            <StatusBadge {...APPLICATION_STATUS[application.status]} />
+            <StatusBadge {...applicationBadge(application)} />
           </p>
           <dl className="kv">
             <dt>Nombre en la app</dt>
@@ -118,8 +122,10 @@ export function ApplicationReviewDrawer({ applicationId, onClose }: ApplicationR
               {formatDateTime(application.authorizedAt)}
             </dd>
             <dt>Apelaciones usadas</dt>
-            <dd>{application.appealsUsed} de 2</dd>
-            {application.nextApplicationAt && (
+            <dd>
+              {application.appealsUsed} de {MAX_APPEALS}
+            </dd>
+            {isFinalRejection(application) && application.nextApplicationAt && (
               <>
                 <dt>Puede volver a solicitar</dt>
                 <dd>{formatDateTime(application.nextApplicationAt)}</dd>
@@ -144,6 +150,12 @@ export function ApplicationReviewDrawer({ applicationId, onClose }: ApplicationR
           {isAwaitingDecision(application.status) ? (
             <form onSubmit={(event) => event.preventDefault()} noValidate>
               <h3>Decisión</h3>
+              {application.status === 'appeal_pending' && application.appealsUsed === MAX_APPEALS && (
+                <p>
+                  Esta es la última apelación. Si la rechazas, la decisión será definitiva y la
+                  solicitante deberá esperar 30 días para presentar una nueva solicitud.
+                </p>
+              )}
               <p className="muted">
                 Aprobar no habilita viajes ni cambia la cuenta: registra que los datos escritos
                 fueron revisados. No hay documentos ni biometría en esta entrega.
@@ -198,11 +210,7 @@ export function ApplicationReviewDrawer({ applicationId, onClose }: ApplicationR
             </form>
           ) : (
             <p role="status" className="muted">
-              {application.status === 'corrections'
-                ? 'La solicitante debe corregir y reenviar desde la app.'
-                : application.status === 'rejected'
-                  ? 'Rechazada. La solicitante puede apelar desde la app si le quedan oportunidades.'
-                  : 'Aprobada.'}
+              {decisionMessage(application)}
               {application.decidedBy && application.decidedAt
                 ? ` Decisión de ${application.decidedBy}, ${formatDateTime(application.decidedAt)}.`
                 : ''}

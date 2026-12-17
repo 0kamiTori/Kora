@@ -228,6 +228,7 @@ def request_sensitive_asset(
 # ----------------------- Solicitudes de conductora enviadas desde la app (RF02)
 
 APPLICATION_REAPPLY_DAYS = 30
+APPLICATION_MAX_APPEALS = 2
 APPLICATION_REASON_MAX = 500
 _APPLICATION_COLUMNS = (
     "d.id, d.account_id, d.status, d.legal_name, d.document_type, d.document_number, "
@@ -265,7 +266,11 @@ def _application_summary(row: dict) -> dict:
         "decidedAt": row["decided_at"],
         "decidedBy": row["decided_by"],
         "decisionReason": row["decision_reason"],
-        "nextApplicationAt": row["next_application_at"],
+        "nextApplicationAt": (
+            row["next_application_at"]
+            if row["status"] == "rejected" and row["appeals_used"] == APPLICATION_MAX_APPEALS
+            else None
+        ),
     }
 
 
@@ -378,7 +383,7 @@ def decide_driver_application(
             fail(404, "not_found", "Solicitud no encontrada.")
         row = one(
             cur,
-            "SELECT status FROM kora.driver_applications WHERE id = %s FOR UPDATE",
+            "SELECT status, appeals_used FROM kora.driver_applications WHERE id = %s FOR UPDATE",
             (key,),
         )
         if not row:
@@ -388,18 +393,24 @@ def decide_driver_application(
         # Una apelación se resuelve aprobando o rechazando; no vuelve a correcciones.
         if row["status"] == "appeal_pending" and body.decision == "corrections":
             fail(409, "appeal_needs_decision", "Una apelación se aprueba o se rechaza.")
+        final_rejection = (
+            status == "rejected"
+            and row["status"] == "appeal_pending"
+            and row["appeals_used"] == APPLICATION_MAX_APPEALS
+        )
         cur.execute(
-            "UPDATE kora.driver_applications SET status = %s, decided_at = now(), "
-            "decided_by = %s, decision_reason = %s, updated_at = now(), "
-            "next_application_at = CASE WHEN %s = 'rejected' "
-            "THEN now() + make_interval(days => %s) ELSE NULL END WHERE id = %s",
-            (status, admin.full_name, reason, status, APPLICATION_REAPPLY_DAYS, key),
+            "UPDATE kora.driver_applications SET status = %s, decided_at = statement_timestamp(), "
+            "decided_by = %s, decision_reason = %s, updated_at = statement_timestamp(), "
+            "next_application_at = CASE WHEN %s "
+            "THEN statement_timestamp() + make_interval(hours => %s) ELSE NULL END WHERE id = %s",
+            (status, admin.full_name, reason, final_rejection, APPLICATION_REAPPLY_DAYS * 24, key),
         )
         cur.execute(
             "INSERT INTO kora.driver_application_events "
             "(id, application_id, kind, actor, note, created_at) "
-            "VALUES (gen_random_uuid(), %s, %s, %s, %s, now())",
-            (key, kind, admin.full_name, reason),
+            "SELECT gen_random_uuid(), id, %s, %s, %s, decided_at "
+            "FROM kora.driver_applications WHERE id = %s",
+            (kind, admin.full_name, reason, key),
         )
         add_audit(
             cur, admin.actor, action, "Solicitud de conductora", key, None,

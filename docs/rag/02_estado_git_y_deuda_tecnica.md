@@ -1,5 +1,9 @@
 # Estado Git builds y deuda técnica
 
+## Actualización del 17/12/2026
+
+La base b6f2017 incorpora el PR #9. DT02 corregida y probada en la rama local `codex/apelaciones-rechazo-definitivo`. Se conservan el esquema 0005 y los campos de respuesta. Queda validar el despliegue y el recorrido en teléfono y portal. DT03 a DT08 siguen abiertas. Evidencia y límites en [bitácora](04_bitacora_sesiones.md).
+
 ## Continuidad vigente 2026-12-16
 
 - Se creó `codex/continuidad-documentacion` conservando AGENTS.md y los cuatro archivos RAG locales. El archivo untracked ajeno permanece fuera del stage y de la publicación; el segundo worktree no se modificó.

@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 0.37 — 2026-12-17 — Apelaciones y rechazo definitivo
+
+- El portal inicia la espera de 30 días únicamente al rechazar la segunda apelación. La API móvil bloquea reenvíos prematuros aunque exista una fecha antigua vencida y conserva el historial al crear otra solicitud.
+- Android muestra el rechazo definitivo y la fecha en hora colombiana. El portal distingue las oportunidades restantes y advierte al resolver la última apelación. Al reabrir el detalle vuelve a consultar el estado.
+- Pruebas locales de ambas API, Flutter y portal. Sin cambios de esquema, permisos, versiones de contrato ni despliegues.
+
 ## 0.36 — 2026-12-16 — Continuidad documental compartida
 
 - Pull --ff-only desde main a21b623, sin conflictos, conservando los documentos de la auditoría y el archivo ajeno sin rastrear. Rama de trabajo codex/continuidad-documentacion.

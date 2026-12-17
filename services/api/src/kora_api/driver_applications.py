@@ -237,18 +237,31 @@ class DriverApplicationService:
         )
         return session.scalar(query.with_for_update() if lock else query)
 
+    @staticmethod
+    def _reapply_at(application: DriverApplication | None) -> datetime | None:
+        # Older portal versions set a date on every rejection. Never use one
+        # before both appeals have been decided or before the full wait.
+        if (
+            application is None
+            or application.status != "rejected"
+            or application.appeals_used != MAX_APPEALS
+            or application.decided_at is None
+            or application.next_application_at is None
+            or application.next_application_at < application.decided_at + REAPPLY_WAIT
+        ):
+            return None
+        return application.next_application_at
+
     def _can_submit(self, application, authorization) -> bool:
         if authorization is None:
             return False
         if application is None or application.status == "corrections":
             return True
-        return (
-            application.status == "rejected"
-            and application.next_application_at is not None
-            and application.next_application_at <= self.clock()
-        )
+        reapply_at = self._reapply_at(application)
+        return reapply_at is not None and reapply_at <= self.clock()
 
     def view(self, application, authorization):
+        reapply_at = self._reapply_at(application)
         return {
             "available": authorization is not None,
             "authorization": (
@@ -268,13 +281,7 @@ class DriverApplicationService:
                 "reason": application.decision_reason
                 if application and application.status in ("corrections", "rejected")
                 else None,
-                "next_application_at": (
-                    application.next_application_at.isoformat()
-                    if application
-                    and application.status == "rejected"
-                    and application.next_application_at
-                    else None
-                ),
+                "next_application_at": reapply_at.isoformat() if reapply_at else None,
                 "can_submit": self._can_submit(application, authorization),
                 "can_appeal": application is not None
                 and application.status == "rejected"
@@ -406,6 +413,7 @@ class DriverApplicationService:
                 raise DriverApplicationError("APPLICATION_NOT_ALLOWED")
             application.status = "appeal_pending"
             application.appeals_used += 1
+            application.next_application_at = None
             application.updated_at = now
             session.add(
                 DriverApplicationEvent(
