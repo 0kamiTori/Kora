@@ -1,5 +1,11 @@
 # Estado del proyecto
 
+## 17/12/2026 · Preparación de APK de apelaciones
+
+Se prepara Android 0.3.1+4 desde la rama `codex/apelaciones-rechazo-definitivo`, con DT02 y su ajuste de formato incorporados. El workflow genera una APK adicional para la API HTTPS del piloto, conservando la variante sintética local. [Entrega y procedencia](APK_APELACIONES_2026-12-17.md). No se requiere instalar el SDK Android completo en este equipo para usar el artefacto de CI. La compilación, descarga y huellas se registrarán al comprobarlas; esta entrada no las anticipa.
+
+Las dos API respondieron a consultas de salud sin autenticación; la primera petición de readiness agotó su tiempo y el liveness posterior respondió 200. Salud no acredita que DT02 esté desplegada: el código de la corrección aún está en la rama del PR #10. No se ejecutan migraciones ni despliegues como parte de generar la APK. El recorrido físico sigue pendiente.
+
 ## 17/12/2026 · Continuidad en GitHub
 
 La rama `codex/apelaciones-rechazo-definitivo` incluye la [corrección de DT02](https://github.com/0kamiTori/Kora/commit/f70e097afea712f516e885350968686be1c3965f) y el [ajuste de formato de Android](https://github.com/0kamiTori/Kora/commit/0cb05314d44f053cf773d2acc54dc17afcc1bbf2). Los identificadores de ambos commits se comprobaron contra GitHub. Consultar el PR para conocer el estado de integración en main y la [guía de recuperación](CONTINUIDAD_GITHUB.md) para crear una copia independiente. F3 continúa abierta.

@@ -1,5 +1,20 @@
 # Bitácora de continuidad de Codex
 
+## 2026-12-17 · Preparación de APK de apelaciones
+
+- Objetivo: entregar en Descargas una APK actualizada de DT02 para el Redmi con Android 16. Rama conservada `codex/apelaciones-rechazo-definitivo`, HEAD inicial `57248ed109c589b9fdfc3a7c6472bceb1726519c`. Tras fetch: tres commits propios frente a main b6f2017, sin commits remotos exclusivos; sin conflictos que integrar. El archivo personal untracked se conserva fuera de publicación.
+- Cambio coherente: versión 0.3.1+4 y compilación adicional de CI contra la API HTTPS del piloto, conservando el artefacto de integración local. SDK Flutter fijado; sin actualizar dependencias, credenciales, reglas o contratos.
+- Entorno: Flutter 3.50.1/Dart 3.14.0 presentes; faltan cmdline-tools y SDK Android de compilación. pub get --enforce-lockfile aprobado. Se usa GitHub Actions, cuya ejecución anterior sobre 57248ed aprobó Android/API/integración/portal/Foundation; no se presenta como prueba de este cambio nuevo.
+- Servicios: liveness de API móvil y salud administrativa respondieron 200 tras un primer timeout de readiness. No acreditan revisión desplegada. PR #10 abierto; no se cambian despliegues o Neon para construir la APK.
+- Compilación/artefacto/Descargas: pendientes de verificar en una entrada de cierre. Se actualizan CHANGELOG y ESTADO. Sin cambios de alcance, arquitectura, costos, fechas o requisitos que requieran Word.
+- Estado Git: cambios propios acotados a versión, workflow y documentación; publicación de cada cambio en esta rama con comprobación SHA. Sin tocar segundo worktree, claves de firma ajenas ni archivos personales.
+
+### Top 3 siguientes tareas
+
+1. Verificar CI y artefacto HTTPS, descargar y comparar huella/manifiesto/firma, dejar la APK y guía en Descargas.
+2. Comprobar despliegue de DT02 en ambas API y portal antes de validar el flujo real.
+3. Probar instalación y recorrido de apelaciones en el Redmi, con evidencia física separada de CI.
+
 ## 2026-12-17 · Publicación de DT02 y respaldo en GitHub
 
 - Bogotá. Rama `codex/apelaciones-rechazo-definitivo`, HEAD inicial `b6f2017` al día con origin/main tras fetch. Se publicaron [DT02](https://github.com/0kamiTori/Kora/commit/f70e097afea712f516e885350968686be1c3965f) en 22 rutas y [el ajuste de formato](https://github.com/0kamiTori/Kora/commit/0cb05314d44f053cf773d2acc54dc17afcc1bbf2) en tres archivos Dart. En cada push se comprobó la igualdad del SHA local y remoto. Se conservó fuera de Git el archivo personal sin rastrear.

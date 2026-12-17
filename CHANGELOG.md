@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 0.38 — 2026-12-17 — APK de pruebas de apelaciones
+
+- Android pasa a 0.3.1+4 para distinguir la nueva entrega de pruebas con DT02. Se conservan dependencias, identificador debug y reglas de servidor.
+- El workflow Android conserva la APK de integración local y genera además `kora-android-pilot-debug`, conectada a la API HTTPS registrada del piloto y con modo sintético desactivado. Ambas son compilaciones debug; no contienen credenciales PostgreSQL.
+- Compilación y entrega en Descargas en preparación; evidencia final en APK_APELACIONES_2026-12-17.md. Esta APK no despliega las dos API ni sustituye la comprobación integral con teléfono/portal.
+
 ## 2026-12-17 — Publicación y respaldo de cambios
 
 - Se publicó DT02 en la rama `codex/apelaciones-rechazo-definitivo` y se corrigió el formato Dart que detectó GitHub Actions.
