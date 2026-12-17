@@ -44,7 +44,7 @@ Alta: política → aceptación expresa → validación en API → transacción 
 
 Sesión: token aleatorio; la base guarda su SHA256 y expiración/revocación; Android usa almacenamiento protegido, no guarda contraseña. Recuperación/cambio de contraseña, verificación del buzón y cierre global de sesiones no están implementados según `Documentación/SESIONES.md`.
 
-Conductora: autorización separada, datos escritos, revisión por Julian o John. Categorías B1/B2/B3/C1/C2/C3; licencia vigente; automóvil desde 1990. Sin mínimo de experiencia o de un año de antigüedad. Dos apelaciones; la regla de espera tras rechazo definitivo tiene una brecha en código (02). Sin fotografías, GPS ni biometría en este avance.
+Conductora: autorización separada, datos escritos, revisión por Julian o John. Categorías B1/B2/B3/C1/C2/C3; licencia vigente; automóvil desde 1990. Sin mínimo de experiencia o de un año de antigüedad. DT02 corregida localmente el 17/12. Solo el rechazo de la segunda apelación inicia los 30 días de espera. Ver [solicitud de conductora](../../Documentación/SOLICITUD_CONDUCTORA.md). Sin fotografías, GPS ni biometría en este avance.
 
 ## Configuración y límites
 

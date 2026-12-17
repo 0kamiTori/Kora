@@ -274,6 +274,43 @@ void main() {
     }
   });
 
+  testWidgets('an old date cannot bypass the remaining appeal', (tester) async {
+    await launch(
+      tester,
+      const DriverStatusPage(),
+      review: DriverReview(
+        stage: ReviewStage.rejected,
+        appealsUsed: 1,
+        nextApplicationAt: DateTime.utc(2020),
+        canSubmitNewApplication: true,
+        canAppeal: true,
+      ),
+    );
+    await reveal(tester, find.byKey(const Key('status-appeal')));
+    expect(find.text('Presentar apelación 2 de 2'), findsOneWidget);
+    expect(find.textContaining('A partir del'), findsNothing);
+    expect(find.byKey(const Key('status-request')), findsNothing);
+  });
+
+  testWidgets('only server clearance opens a new application after rejection', (
+    tester,
+  ) async {
+    await launch(
+      tester,
+      const DriverStatusPage(),
+      review: DriverReview(
+        stage: ReviewStage.rejected,
+        appealsUsed: 2,
+        nextApplicationAt: DateTime.utc(2026, 12, 26, 15),
+        canSubmitNewApplication: true,
+      ),
+    );
+    expect(find.text('Rechazo definitivo'), findsOneWidget);
+    await reveal(tester, find.byKey(const Key('status-request')));
+    expect(find.text('Preparar nueva solicitud'), findsOneWidget);
+    expect(find.byKey(const Key('status-appeal')), findsNothing);
+  });
+
   testWidgets('30 day wait shows server date without local unlock', (
     tester,
   ) async {

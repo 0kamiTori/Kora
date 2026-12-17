@@ -1,5 +1,23 @@
 # Estado del proyecto
 
+## 17/12/2026 · APK de apelaciones entregada en Descargas
+
+Android 0.3.1+4 generado desde `61075506edf86c31e897e8e11e8c25394510f936` en `codex/apelaciones-rechazo-definitivo`, con DT02 y su ajuste de formato incorporados. [Android 50136851491](https://github.com/0kamiTori/Kora/actions/runs/50136851491) aprobó análisis, 58 pruebas y dos compilaciones; dos capturas opcionales omitidas. La APK HTTPS del piloto queda en Descargas/Kora_Apelaciones_0.3.1/Kora_Apelaciones_0.3.1.apk, con guía y procedencia. ZIP comparado con digest de GitHub, manifiesto y certificado inspeccionados. Certificado distinto de la entrega anterior local: puede requerir reinstalar si Android rechaza la actualización. No se instaló o desinstaló desde Codex. [Entrega, huellas y límites](APK_APELACIONES_2026-12-17.md).
+
+Las dos API respondieron a consultas de salud sin autenticación; la primera petición de readiness agotó su tiempo, el liveness posterior respondió 200 y readiness respondió 200 al repetir. Salud no acredita que DT02 esté desplegada: el código de la corrección aún está en la rama del PR #10. No se ejecutaron migraciones ni despliegues como parte de generar la APK. El recorrido físico sigue pendiente.
+
+## 17/12/2026 · Continuidad en GitHub
+
+La rama `codex/apelaciones-rechazo-definitivo` incluye la [corrección de DT02](https://github.com/0kamiTori/Kora/commit/f70e097afea712f516e885350968686be1c3965f) y el [ajuste de formato de Android](https://github.com/0kamiTori/Kora/commit/0cb05314d44f053cf773d2acc54dc17afcc1bbf2). Los identificadores de ambos commits se comprobaron contra GitHub. Consultar el PR para conocer el estado de integración en main y la [guía de recuperación](CONTINUIDAD_GITHUB.md) para crear una copia independiente. F3 continúa abierta.
+
+## 17/12/2026 · F3 · Apelaciones y rechazo definitivo
+
+DT02 corregida en la rama local `codex/apelaciones-rechazo-definitivo`, base `b6f2017`. Los dos primeros rechazos permiten apelar. Una sola apelación puede estar pendiente. El rechazo de la segunda apelación fija los 30 días de espera. La API comprueba el plazo al reenviar, conserva el expediente anterior y crea uno nuevo para la misma cuenta. Ver [reglas y estados](SOLICITUD_CONDUCTORA.md).
+
+Pruebas locales con datos sintéticos y bases PostGIS desechables. Pasaron 132 pruebas de la API móvil, 17 de la administrativa, 58 de Flutter, 25 unitarias web y 4 de solicitudes en Chromium con el adaptador de pruebas. Las dos capturas opcionales de Flutter se omitieron. Una prueba local adicional recorrió las dos API sobre la misma base, desde la solicitud inicial hasta su renovación. Detalle en la [bitácora](../docs/rag/04_bitacora_sesiones.md).
+
+Quedan pendientes el despliegue, la comprobación de permisos y configuración en Render y Neon y la validación desde teléfono y portal. F3 sigue abierta. La aprobación escrita conserva el rol de pasajera y no habilita viajes.
+
 ## Continuidad vigente 16/12/2026
 
 Pull --ff-only de origin/main realizado sin conflictos desde fc01f30 hasta a21b623, en codex/continuidad-documentacion. Los documentos de auditoría y el archivo ajeno sin rastrear se conservaron; el segundo worktree no se modificó. La publicación de esta rama y sus comprobaciones se registran en la bitácora. El comando de autorización de conductora ya está disponible localmente; no se ejecutó contra Neon.

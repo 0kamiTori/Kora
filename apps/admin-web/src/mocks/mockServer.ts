@@ -4,7 +4,10 @@
  * NO es el backend: sirve para desarrollar y probar el portal sin él.
  */
 import type { AppAccountsResponse } from '../features/accounts/account.types';
-import type { DriverApplicationsResponse } from '../features/driver-applications/application.types';
+import {
+  MAX_APPEALS,
+  type DriverApplicationsResponse,
+} from '../features/driver-applications/application.types';
 import type { LoginResponse, Permission } from '../features/auth/auth.types';
 import type { SensitiveAsset } from '../features/drivers/driver.types';
 import {
@@ -484,15 +487,18 @@ const routes: Route[] = [
         reject: ['rejected', 'rejected', 'driver_application.rejected'],
       } as const;
       const [status, kind, action] = outcome[decision];
+      const finalRejection =
+        status === 'rejected' &&
+        application.status === 'appeal_pending' &&
+        application.appealsUsed === MAX_APPEALS;
       application.status = status;
       application.decidedAt = now.toISOString();
       application.updatedAt = now.toISOString();
       application.decidedBy = actor.name;
       application.decisionReason = reason || null;
-      application.nextApplicationAt =
-        status === 'rejected'
-          ? new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000).toISOString()
-          : null;
+      application.nextApplicationAt = finalRejection
+        ? new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000).toISOString()
+        : null;
       application.events.push({
         id: `SE-${application.events.length + 1}`,
         kind,

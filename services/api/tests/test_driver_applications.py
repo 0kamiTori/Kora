@@ -5,7 +5,7 @@ portal does with its own role; the API under test never takes them.
 """
 
 import hashlib
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from uuid import uuid4
 
 import pytest
@@ -14,9 +14,11 @@ from test_pilot_registration import FIXED, pilot, post  # noqa: F401
 from test_sessions import PASSWORD, auth, offline_client, sign_in
 
 from kora_api.driver_applications import (
+    MAX_APPEALS,
     MESSAGES,
     REAPPLY_WAIT,
     DriverApplicationError,
+    DriverApplicationService,
     validate_application,
 )
 from kora_api.models import (
@@ -96,7 +98,12 @@ def driver(pilot, postgres_engine):  # noqa: F811
                     decision_reason=reason,
                     decided_at=at,
                     decided_by="Verificación",
-                    next_application_at=at + REAPPLY_WAIT
+                    next_application_at=sa.case(
+                        (
+                            DriverApplication.appeals_used == MAX_APPEALS,
+                            at + REAPPLY_WAIT,
+                        )
+                    )
                     if status == "rejected"
                     else None,
                 )
@@ -199,11 +206,13 @@ def test_rejection_allows_two_appeals_and_then_a_waiting_period(driver):
 
     assert appeal().json()["code"] == "APPLICATION_NOT_ALLOWED"
     for used in (1, 2):
-        decide("rejected", "La licencia no corresponde a la categoría exigida.")
+        at = FIXED + timedelta(days=used)
+        client.app.state.drivers.clock = lambda: at
+        decide("rejected", "La licencia no corresponde a la categoría exigida.", at)
         review = get(client, token).json()["review"]
         assert review["stage"] == "rejected" and review["can_appeal"] is True
         assert review["can_submit"] is False
-        assert review["next_application_at"] == (FIXED + REAPPLY_WAIT).isoformat()
+        assert review["next_application_at"] is None
         sent = appeal()
         assert sent.status_code == 200, sent.text
         assert sent.json()["review"] == {
@@ -215,18 +224,91 @@ def test_rejection_allows_two_appeals_and_then_a_waiting_period(driver):
             "can_appeal": False,
         }
         assert appeal().json()["code"] == "APPLICATION_NOT_ALLOWED"
-    decide("rejected", "Decisión definitiva tras la segunda apelación.")
+    decision = FIXED + timedelta(days=3)
+    deadline = decision + timedelta(days=30)
+    client.app.state.drivers.clock = lambda: decision
+    decide("rejected", "Decisión definitiva tras la segunda apelación.", decision)
     final = get(client, token).json()["review"]
+    assert datetime.fromisoformat(final["next_application_at"]) == deadline
     assert final["can_appeal"] is False and final["appeals_used"] == 2
     assert appeal().status_code == 409
+    client.app.state.drivers.clock = lambda: deadline - timedelta(microseconds=1)
+    assert get(client, token).json()["review"]["can_submit"] is False
     assert send().json()["code"] == "APPLICATION_NOT_ALLOWED"
     # The device clock is irrelevant: only the server date opens a new application.
-    client.app.state.drivers.clock = lambda: FIXED + REAPPLY_WAIT
+    client.app.state.drivers.clock = lambda: deadline
     assert get(client, token).json()["review"]["can_submit"] is True
     renewed = send()
     assert renewed.status_code == 200
     assert renewed.json()["application"]["id"] != first
     assert renewed.json()["review"]["appeals_used"] == 0
+
+
+@pytest.mark.parametrize("used", [0, 1])
+@pytest.mark.postgres
+def test_old_expired_date_cannot_bypass_appeals(driver, postgres_engine, used):
+    client, token, send, _, _ = driver
+    key = send().json()["application"]["id"]
+    with postgres_engine.begin() as connection:
+        connection.execute(
+            sa.update(DriverApplication)
+            .where(DriverApplication.id == key)
+            .values(
+                status="rejected",
+                appeals_used=used,
+                decided_at=FIXED,
+                next_application_at=FIXED + REAPPLY_WAIT,
+            )
+        )
+    client.app.state.drivers.clock = lambda: FIXED + timedelta(days=31)
+    review = get(client, token).json()["review"]
+    assert review["next_application_at"] is None and review["can_appeal"]
+    assert not review["can_submit"]
+    assert send().status_code == 409
+    result = client.post(
+        URL + "/appeal",
+        json={"reason": "Solicito revisar la decisión."},
+        headers=auth(token),
+    )
+    assert result.json()["review"]["appeals_used"] == used + 1
+    with postgres_engine.connect() as connection:
+        assert (
+            connection.scalar(
+                sa.select(DriverApplication.next_application_at).where(
+                    DriverApplication.id == key
+                )
+            )
+            is None
+        )
+
+
+@pytest.mark.parametrize(
+    ("stage", "used", "days", "allowed"),
+    [
+        ("rejected", 0, 30, False),
+        ("rejected", 1, 30, False),
+        ("appeal_pending", 2, 30, False),
+        ("approved", 2, 30, False),
+        ("rejected", 2, None, False),
+        ("rejected", 2, 29, False),
+        ("rejected", 2, 30, True),
+    ],
+)
+def test_reapply_requires_final_decision_and_full_wait(stage, used, days, allowed):
+    service = DriverApplicationService(None, None, None)
+    deadline = FIXED + timedelta(days=30)
+    application = DriverApplication(
+        status=stage,
+        appeals_used=used,
+        decided_at=FIXED,
+        next_application_at=FIXED + timedelta(days=days) if days else None,
+    )
+    authorization = DriverAuthorizationVersion()
+    service.clock = lambda: deadline - timedelta(microseconds=1)
+    assert not service._can_submit(application, authorization)
+    service.clock = lambda: deadline
+    assert service._can_submit(application, authorization) is allowed
+    assert not service._can_submit(application, None)
 
 
 @pytest.mark.postgres

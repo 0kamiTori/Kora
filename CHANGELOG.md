@@ -1,5 +1,22 @@
 # Historial de cambios
 
+## 0.38 — 2026-12-17 — APK de pruebas de apelaciones
+
+- Android pasa a 0.3.1+4 para distinguir la nueva entrega de pruebas con DT02. Se conservan dependencias, identificador debug y reglas de servidor.
+- El workflow Android conserva la APK de integración local y genera además `kora-android-pilot-debug`, conectada a la API HTTPS registrada del piloto y con modo sintético desactivado. Ambas son compilaciones debug; no contienen credenciales PostgreSQL.
+- Android 50136851491 aprobado sobre 6107550: 58 pruebas, dos capturas opcionales omitidas y dos APK compiladas. La variante HTTPS se descargó en Descargas/Kora_Apelaciones_0.3.1; ZIP verificado contra GitHub y APK/manifiesto/certificado inspeccionados. Huellas y límites en APK_APELACIONES_2026-12-17.md/json. Certificado distinto de la entrega 0.3.0 local; se adjunta guía de instalación condicional sin desinstalar desde Codex. Esta APK no despliega las dos API ni sustituye la comprobación integral con teléfono/portal.
+
+## 2026-12-17 — Publicación y respaldo de cambios
+
+- Se publicó DT02 en la rama `codex/apelaciones-rechazo-definitivo` y se corrigió el formato Dart que detectó GitHub Actions.
+- AGENTS.md y la [guía de continuidad](Documentación/CONTINUIDAD_GITHUB.md) recogen cómo publicar cada cambio, comprobar el commit remoto y restaurar el historial de una rama en otra carpeta.
+
+## 0.37 — 2026-12-17 — Apelaciones y rechazo definitivo
+
+- El portal inicia la espera de 30 días únicamente al rechazar la segunda apelación. La API móvil bloquea reenvíos prematuros aunque exista una fecha antigua vencida y conserva el historial al crear otra solicitud.
+- Android muestra el rechazo definitivo y la fecha en hora colombiana. El portal distingue las oportunidades restantes y advierte al resolver la última apelación. Al reabrir el detalle vuelve a consultar el estado.
+- Pruebas locales de ambas API, Flutter y portal. Sin cambios de esquema, permisos, versiones de contrato ni despliegues.
+
 ## 0.36 — 2026-12-16 — Continuidad documental compartida
 
 - Pull --ff-only desde main a21b623, sin conflictos, conservando los documentos de la auditoría y el archivo ajeno sin rastrear. Rama de trabajo codex/continuidad-documentacion.

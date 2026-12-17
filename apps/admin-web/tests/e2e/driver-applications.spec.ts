@@ -36,6 +36,21 @@ test.describe('driver applications', () => {
     await expect(drawer.getByRole('button', { name: 'Aprobar' })).toHaveCount(0);
   });
 
+  test('initial rejection offers an appeal without a waiting date', async ({ page }) => {
+    await login(page, USERS.verifier);
+    await mainNavigation(page).getByRole('link', { name: 'Solicitudes de conductora' }).click();
+    const row = page
+      .getByRole('table', { name: table })
+      .getByRole('row', { name: /Lucía Ejemplo/ });
+    await row.getByRole('button', { name: /Revisar/ }).click();
+    const drawer = page.getByRole('dialog', { name: 'Solicitud de conductora' });
+    await drawer.getByRole('textbox').fill('La licencia no corresponde a la categoría exigida.');
+    await drawer.getByRole('button', { name: 'Rechazar' }).click();
+    await expect(drawer).toContainText('puede presentar su primera apelación');
+    await expect(drawer).not.toContainText('Puede volver a solicitar');
+    await expect(drawer.getByRole('button', { name: 'Rechazar' })).toHaveCount(0);
+  });
+
   test('operations sees the list but cannot open an application', async ({ page }) => {
     await login(page, USERS.operator);
     await mainNavigation(page).getByRole('link', { name: 'Solicitudes de conductora' }).click();

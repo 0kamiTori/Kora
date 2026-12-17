@@ -51,8 +51,12 @@ class DriverStatusPage extends ConsumerWidget {
                 ReviewStage.pending =>
                   'Tu solicitud está pendiente de una decisión administrativa.',
                 ReviewStage.corrections => 'Revisa las observaciones y corrige lo solicitado antes de reenviar.',
-                ReviewStage.rejected => 'Puedes consultar el motivo y las oportunidades de revisión disponibles.',
-                ReviewStage.appealPending => 'Espera la respuesta de administración antes de presentar otra apelación.',
+                ReviewStage.rejected =>
+                  review.isFinalRejection
+                      ? 'Administración rechazó tu segunda apelación. Ya no puedes apelar esta solicitud.'
+                      : 'Puedes consultar el motivo y las oportunidades de revisión disponibles.',
+                ReviewStage.appealPending =>
+                  'Administración está revisando tu apelación ${review.appealsUsed} de 2. Te informaremos aquí de la decisión.',
                 ReviewStage.approved => 'Este estado corresponde a la revisión administrativa. No acredita biometría verificada ni permite viajes en esta entrega.',
               }, style: const TextStyle(color: KoraColors.muted)),
               if (review.reason case final reason?) ...[
@@ -91,14 +95,15 @@ class DriverStatusPage extends ConsumerWidget {
               ],
             ),
           ),
-        if (review.stage == ReviewStage.rejected &&
-            (review.appealsUsed == 2 || review.nextApplicationAt != null))
+        if (review.isFinalRejection)
           OnboardingCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Podrás volver a solicitarlo',
+                  review.canSubmitNewApplication
+                      ? 'Ya puedes presentar una nueva solicitud'
+                      : 'Cuándo puedes volver a solicitarlo',
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 const SizedBox(height: 10),
@@ -109,7 +114,7 @@ class DriverStatusPage extends ConsumerWidget {
                 ),
                 const SizedBox(height: 8),
                 const Text(
-                  'Espera de 30 días desde el rechazo. Tu cuenta de pasajera se conserva.',
+                  'El plazo de 30 días cuenta desde el rechazo definitivo. Conservas tu cuenta de pasajera.',
                   style: TextStyle(color: KoraColors.muted),
                 ),
               ],
@@ -210,8 +215,10 @@ class _DriverAppealPageState extends ConsumerState<DriverAppealPage> {
                     ? 'Puedes presentar la apelación ${review.appealsUsed + 1} de 2.'
                     : review.stage == ReviewStage.appealPending
                     ? 'Ya hay una apelación pendiente. Espera su resolución.'
-                    : review.appealsUsed == 2
+                    : review.isFinalRejection
                     ? 'Has utilizado las dos oportunidades. Consulta cuándo puedes iniciar una nueva solicitud.'
+                    : review.stage == ReviewStage.approved
+                    ? 'Tu solicitud ya fue aprobada.'
                     : 'Necesitas una solicitud rechazada y disponibilidad confirmada para apelar.',
                 style: const TextStyle(color: KoraColors.muted),
               ),
@@ -258,7 +265,7 @@ class _DriverAppealPageState extends ConsumerState<DriverAppealPage> {
             ),
           ),
         const OnboardingNotice(
-          text: 'Tu motivo es obligatorio. Los reintentos de conexión no consumirán oportunidades adicionales. La respuesta de administración también incluirá un motivo.',
+          text: 'Explica tu motivo en 20 a 500 caracteres. Si pierdes la conexión, actualiza el estado antes de volver a enviar la apelación.',
         ),
         FilledButton(
           key: const Key('appeal-submit'),

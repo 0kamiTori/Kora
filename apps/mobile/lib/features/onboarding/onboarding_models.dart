@@ -15,9 +15,10 @@ class DriverReview {
     this.appealsUsed = 0,
     this.reason,
     this.nextApplicationAt,
-    this.canSubmitNewApplication = false,
+    bool canSubmitNewApplication = false,
     this.canAppeal = false,
-  }) : assert(appealsUsed >= 0 && appealsUsed <= 2);
+  }) : _serverAllowsSubmission = canSubmitNewApplication,
+       assert(appealsUsed >= 0 && appealsUsed <= 2);
 
   final ReviewStage stage;
   final int appealsUsed;
@@ -25,8 +26,17 @@ class DriverReview {
 
   /// Supplied by the backend after final rejection; never inferred from device time.
   final DateTime? nextApplicationAt;
-  final bool canSubmitNewApplication;
+  final bool _serverAllowsSubmission;
   final bool canAppeal;
+
+  bool get isFinalRejection =>
+      stage == ReviewStage.rejected && appealsUsed == 2;
+
+  bool get canSubmitNewApplication =>
+      _serverAllowsSubmission &&
+      (stage == ReviewStage.draft ||
+          stage == ReviewStage.corrections ||
+          (isFinalRejection && nextApplicationAt != null));
 
   bool get allowsAppeal =>
       stage == ReviewStage.rejected && appealsUsed < 2 && canAppeal;
@@ -37,7 +47,7 @@ class DriverReview {
     ReviewStage.pending => 'Estamos revisando tu solicitud',
     ReviewStage.corrections => 'Hay detalles por corregir',
     ReviewStage.rejected =>
-      appealsUsed == 2 ? 'Revisión finalizada' : 'Tu solicitud fue rechazada',
+      isFinalRejection ? 'Rechazo definitivo' : 'Tu solicitud fue rechazada',
     ReviewStage.appealPending => 'Tu apelación está en revisión',
     ReviewStage.approved => 'Aprobación administrativa',
   };

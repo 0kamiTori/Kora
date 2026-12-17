@@ -39,3 +39,11 @@ jobs:
           path: apps/mobile/build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
           retention-days: 14
+      - name: Build APK for the HTTPS pilot API
+        run: flutter build apk --debug --dart-define=KORA_API_BASE_URL=https://kora-api-vpvv.onrender.com/api/v2 --dart-define=KORA_SYNTHETIC_INTEGRATION=false
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kora-android-pilot-debug
+          path: apps/mobile/build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
