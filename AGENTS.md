@@ -4,7 +4,7 @@
 
 Aplicación Android de movilidad segura para mujeres, portal administrativo y servicios sobre PostgreSQL/PostGIS. Responsables: Julian Hernando Perez Villamizar en móvil, John Ortiz en web y ambos en backend. Capacidad aproximada 30 h por persona/semana, sin sumar backend aparte. Entrega tentativa del sistema académico completo: 14/01/2027; no es aprobación institucional ni garantía.
 
-Continuidad 16/12/2026: pull --ff-only de origin/main completado sin conflictos desde fc01f30 hasta a21b623 en codex/continuidad-documentacion. La auditoría del 14/12 se conserva como antecedente en 02 y 04. Este corte no sustituye verificar nuevamente status/fetch al retomar. No tocar el segundo worktree Kora-Claude sin tarea explícita. Para trabajar desde otro equipo, leer Documentación/CONTINUIDAD_GITHUB.md.
+Continuidad del 17/12/2026. El PR #9 quedó integrado en b6f2017. DT02 se publicó en la rama codex/apelaciones-rechazo-definitivo. Verificar status, fetch y la última entrada de la bitácora al retomar. No tocar el segundo worktree Kora-Claude sin tarea explícita. Para trabajar desde otro equipo, leer Documentación/CONTINUIDAD_GITHUB.md.
 
 ## Índice de recuperación RAG Router
 
@@ -46,12 +46,14 @@ Hay código y pruebas de registro, sesión y solicitud/revisión escrita. Aproba
 - Preservar 0002_consent_guard: GET de política sin FOR SHARE; trigger SECURITY DEFINER con search_path fijo y EXECUTE explícito; runtime sin escritura en consent_versions. No dar propietario a los servicios.
 - No importar consentimientos test a Neon. Account-consent-v1 y autorización de conductora son distintos e inmutables al publicarse; aceptación individual separada. Julian ya aprobó el texto y diez puntos de conductora el 04/12. Publicación remota registrada después no demuestra configuración de Render ni prueba en teléfono.
 - Colombia, solo automóviles modelo 1990 en adelante, B1/B2/B3/C1/C2/C3 vigentes. No exigir un año de antigüedad o experiencia. Julian/John revisan con números completos; acceso mínimo y registro de actor. Una credencial compartida no identifica a la persona humana.
-- Máximo dos apelaciones, una pendiente, motivos y 30 días desde rechazo definitivo; el reloj local no autoriza. Corregir la brecha de implementación identificada antes de aceptar el flujo como cerrado.
+- Máximo dos apelaciones, una pendiente y motivo obligatorio. Solo el rechazo de la segunda apelación inicia los 30 días de espera. El servidor decide cuándo puede presentarse una nueva solicitud. Falta validar el recorrido desplegado en teléfono y portal.
 - Fotografías/documentos y biometría no pertenecen al avance de solicitudes escritas. No inferir género de un rostro. Elegibilidad y verificación de identidad/vida requieren diseño y autorizaciones propios. No aprobar viajes con simulaciones ni pedir interacción biométrica en movimiento.
 - Nunca imprimir secretos, URLs con contraseñas, cuerpos de registro, tokens, rostros o ubicaciones reales en Git/logs/artefactos. .env queda privado; informes solo con nombres de claves y metadatos saneados. No enviar mensajes a terceros sin instrucción explícita.
 - Presupuesto: usar la fuente principal de Documentación/PRESUPUESTO.md; no inventar tarifas o compromisos. No publicar confidencias de planificación del usuario.
 
 ## Protocolo obligatorio de continuidad
+
+Desde el 17/12/2026, por petición del usuario, registrar cada cambio propio del proyecto en un commit descriptivo y subirlo a la rama de trabajo en GitHub al terminar cada cambio coherente. Revisar antes el diff, las pruebas y las rutas preparadas. Excluir secretos, archivos personales, trabajo ajeno y artefactos locales. Verificar que el SHA remoto coincida con el local, abrir o actualizar el PR hacia main e informar el enlace y el estado de las comprobaciones. Si falla la publicación, conservar el commit, informar qué falta y no forzar la rama. Seguir [la guía de publicación y recuperación](Documentación/CONTINUIDAD_GITHUB.md). La publicación de la rama y la integración en main son pasos separados.
 
 Al terminar cada futura sesión de desarrollo, actualizar **`docs/rag/04_bitacora_sesiones.md`** con rama/HEAD, objetivo, cambios, pruebas reales, decisiones, bloqueadores, estado Git y Top 3 siguiente. Actualizar CHANGELOG.md y Documentación/ESTADO.md. Si cambian alcance, requisitos, arquitectura, costos o fechas, actualizar DECISIONES y Word correspondientes, especialmente 03_Registro_control_cambios.docx; renderizar e inspeccionar antes de entregar. No generar cambios de código si la tarea solo autoriza auditoría/documentación.
 

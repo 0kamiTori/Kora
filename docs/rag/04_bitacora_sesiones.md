@@ -1,5 +1,18 @@
 # Bitácora de continuidad de Codex
 
+## 2026-12-17 · Publicación de DT02 y respaldo en GitHub
+
+- Bogotá. Rama `codex/apelaciones-rechazo-definitivo`, HEAD inicial `b6f2017` al día con origin/main tras fetch. Se publicaron [DT02](https://github.com/0kamiTori/Kora/commit/f70e097afea712f516e885350968686be1c3965f) en 22 rutas y [el ajuste de formato](https://github.com/0kamiTori/Kora/commit/0cb05314d44f053cf773d2acc54dc17afcc1bbf2) en tres archivos Dart. En cada push se comprobó la igualdad del SHA local y remoto. Se conservó fuera de Git el archivo personal sin rastrear.
+- El primer push pasó Foundation, API PostgreSQL, integración móvil y portal. [Android](https://github.com/0kamiTori/Kora/actions/runs/50124503901) se detuvo en el formato. Se reprodujo el error y se aplicó el formateador del SDK fijado. Resultado local posterior de dart format, 35 archivos sin diferencias. Análisis de Flutter sin incidencias. Consultar [Android tras el ajuste](https://github.com/0kamiTori/Kora/actions/runs/50124982042) y los controles del PR para el resultado vigente.
+- La preferencia del usuario queda en AGENTS.md y [CONTINUIDAD_GITHUB](../../Documentación/CONTINUIDAD_GITHUB.md). Cada cambio propio se registra, publica y verifica en su rama. La guía explica cómo guardar el historial de esa rama y recuperarlo en una carpeta nueva. El identificador de esta actualización documental se consulta con `rtk git log -1` en su revisión y se comunica al entregar.
+- Sin cambios de producto adicionales, migraciones, despliegues manuales, datos reales ni prueba física. No cambian el alcance, los requisitos, la arquitectura, los costos ni las fechas. Se mantienen las evidencias locales de la entrada siguiente.
+
+### Top 3 siguientes tareas
+
+1. Revisar el PR y comprobar la integración de DT02 antes de preparar el despliegue.
+2. Verificar configuración y permisos de las dos API y completar AUD-RF01 con teléfono y portal.
+3. Preparar RF03 con identidad común, asignación única e historial persistente.
+
 ## 2026-12-17 · DT02 / AUD-RF02 · Apelaciones de conductora
 
 - Bogotá. Base `b6f2017` con PR #9 integrado, sin diferencia frente a origin/main al retomar. Rama inicial `codex/continuidad-documentacion`. Rama de trabajo `codex/apelaciones-rechazo-definitivo`. Objetivo cumplido localmente según la regla aprobada el 04/12.

@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## 2026-12-17 — Publicación y respaldo de cambios
+
+- Se publicó DT02 en la rama `codex/apelaciones-rechazo-definitivo` y se corrigió el formato Dart que detectó GitHub Actions.
+- AGENTS.md y la [guía de continuidad](Documentación/CONTINUIDAD_GITHUB.md) recogen cómo publicar cada cambio, comprobar el commit remoto y restaurar el historial de una rama en otra carpeta.
+
 ## 0.37 — 2026-12-17 — Apelaciones y rechazo definitivo
 
 - El portal inicia la espera de 30 días únicamente al rechazar la segunda apelación. La API móvil bloquea reenvíos prematuros aunque exista una fecha antigua vencida y conserva el historial al crear otra solicitud.

@@ -1,5 +1,9 @@
 # Estado del proyecto
 
+## 17/12/2026 · Continuidad en GitHub
+
+La rama `codex/apelaciones-rechazo-definitivo` incluye la [corrección de DT02](https://github.com/0kamiTori/Kora/commit/f70e097afea712f516e885350968686be1c3965f) y el [ajuste de formato de Android](https://github.com/0kamiTori/Kora/commit/0cb05314d44f053cf773d2acc54dc17afcc1bbf2). Los identificadores de ambos commits se comprobaron contra GitHub. Consultar el PR para conocer el estado de integración en main y la [guía de recuperación](CONTINUIDAD_GITHUB.md) para crear una copia independiente. F3 continúa abierta.
+
 ## 17/12/2026 · F3 · Apelaciones y rechazo definitivo
 
 DT02 corregida en la rama local `codex/apelaciones-rechazo-definitivo`, base `b6f2017`. Los dos primeros rechazos permiten apelar. Una sola apelación puede estar pendiente. El rechazo de la segunda apelación fija los 30 días de espera. La API comprueba el plazo al reenviar, conserva el expediente anterior y crea uno nuevo para la misma cuenta. Ver [reglas y estados](SOLICITUD_CONDUCTORA.md).
